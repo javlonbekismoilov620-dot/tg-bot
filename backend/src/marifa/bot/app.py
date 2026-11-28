@@ -12,7 +12,13 @@ from aiogram.exceptions import TelegramAPIError
 from aiogram.fsm.storage.base import BaseStorage
 from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.fsm.storage.redis import RedisStorage
-from aiogram.types import BotCommand, BotCommandScopeAllPrivateChats
+from aiogram.types import (
+    BotCommand,
+    BotCommandScopeAllPrivateChats,
+    MenuButtonCommands,
+    MenuButtonWebApp,
+    WebAppInfo,
+)
 from aiogram.utils.callback_answer import CallbackAnswerMiddleware
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -62,13 +68,19 @@ def build_dispatcher(
     return dp
 
 
-async def configure_bot_profile(bot: Bot) -> None:
-    """Buyruqlar menyusi va bot tavsifi (o‘zbek tilida). Xato bo‘lsa ishga tushish to‘xtamaydi."""
+async def configure_bot_profile(bot: Bot, settings: Settings) -> None:
+    """Buyruqlar menyusi, tavsif va Mini App tugmasi. Xato bo‘lsa ishga tushish to‘xtamaydi."""
     commands = [BotCommand(command=name, description=desc) for name, desc in texts.COMMANDS]
+    menu_button: MenuButtonWebApp | MenuButtonCommands = MenuButtonCommands()
+    if settings.miniapp_url:
+        menu_button = MenuButtonWebApp(
+            text=texts.MENU_BUTTON_APP, web_app=WebAppInfo(url=settings.miniapp_url)
+        )
     try:
         await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
         await bot.set_my_short_description(texts.fmt(texts.BOT_SHORT_DESCRIPTION))
         await bot.set_my_description(texts.fmt(texts.BOT_DESCRIPTION))
+        await bot.set_chat_menu_button(menu_button=menu_button)
     except TelegramAPIError as exc:
         log.warning("bot_profile_update_failed", error=str(exc))
 
@@ -103,7 +115,7 @@ async def run_polling() -> None:
     try:
         me = await bot.get_me()
         log.info("bot_starting", username=me.username, environment=settings.environment.value)
-        await configure_bot_profile(bot)
+        await configure_bot_profile(bot, settings)
         await bot.delete_webhook(drop_pending_updates=False)
         reminders = asyncio.create_task(reminder_loop(bot, sessionmaker, settings))
         try:

@@ -18,9 +18,58 @@
 | 4 | Marra, tangalar, yutuqlar | “Marralarim” (bir nechta parallel maqsad, progress paneli), davr yakunida mukofot, streak, 10 ta yutuq va badge, XP, kunlik vazifalar, kunlik ishlab topish chegarasi, tanga do‘koni | ✅ Tayyor |
 | 5 | Reyting, viktorina, hamjamiyat | Rozilik asosidagi reytinglar, sharhlar va ovozlar, viktorinalar, klublar, marafonlar, shikoyat va moderatsiya, referral tizimi | ✅ Tayyor |
 | 6 | AI tavsiyachi | Provider-agnostik adapter (API kalitlari faqat serverda), 5 savollik suhbat, 3–5 tavsiya + sabab; API bo‘lmasa qoidaviy tavsiyalar | ✅ Tayyor |
-| 7 | Premium Mini App | React + TS + Tailwind + Framer Motion, “Liquid Glass” dizayn tizimi, qorong‘i/yorug‘ rejim, Telegram tema ranglari bilan moslashuv; katalog, javon, profil, statistika grafiklari | ⏭ Keyingi |
-| 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova yuklash, nashrlar va “O‘zbek tilidagi kitoblar” katalogi, foydalanuvchilar, tangalar, yutuqlar, viktorinalar, marafonlar, shikoyatlar, xabar tarqatish; Sentry; kesh | |
+| 7 | Premium Mini App | React + TS + Tailwind + Framer Motion, “Liquid Glass” dizayn tizimi, qorong‘i/yorug‘ rejim, Telegram tema ranglari bilan moslashuv; katalog, javon, profil, statistika grafiklari | ✅ Tayyor |
+| 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova yuklash, nashrlar va “O‘zbek tilidagi kitoblar” katalogi, foydalanuvchilar, tangalar, yutuqlar, viktorinalar, marafonlar, shikoyatlar, xabar tarqatish; Sentry; kesh | ⏭ Keyingi |
 | 9 | Testlar, deploy, production | Webhook rejimi, zaxira nusxa va tiklash, yuklama testi, monitoring, deploy qo‘llanmasi | |
+
+---
+
+## Sprint 7 hisoboti — 2026-yil 28-noyabr
+
+### Bajarildi
+* **`miniapp/`** — React 19 + TypeScript (strict) + Tailwind 4 + Framer Motion + TanStack Query,
+  Vite bilan yig‘iladi (JS 142 KB gzip).
+* **“Liquid Glass” dizayn tizimi:** shaffof “shisha” kartalar (`backdrop-filter`), fondagi yumshoq
+  rangli dog‘lar, suzuvchi pastki tab-bar, bahor (spring) animatsiyalari, haptika. Ranglar
+  Telegram tema parametrlaridan olinadi — foydalanuvchining yorug‘/qorong‘i va istalgan rangli
+  mavzusiga avtomatik moslashadi; xavfsiz hududlar (notch, home indicator) hisobga olinadi;
+  `prefers-reduced-motion` hurmat qilinadi.
+* **Sahifalar (12):** bosh sahifa (daraja va XP, tangalar, seriya, asosiy marra halqasi, o‘qilayotgan
+  kitoblar va tezkor qayd, kun kitobi, kunlik vazifalar), kutubxona (lotin/kirill qidiruv, janrlar,
+  to‘plamlar, sahifalash), kitob (javon holati, sevimli, baho, o‘qish qaydi, qonuniy manbalar,
+  sharhlar), muallif, javon (5 bo‘lim), statistika (hafta/oy/yil grafigi, seriya, janr, marralar),
+  marralar (yaratish va o‘chirish), yutuqlar, reyting, profil (maxfiylik va eslatma sozlamalari),
+  tangalar tarixi, AI tavsiya (5 savol).
+* **Telegram integratsiyasi:** `initData` har so‘rovda serverda tekshiriladi; tizim “Orqaga”
+  tugmasi ichki sahifalarda; chuqur havolalar (`startapp=book_12`, `recommend`, `stats`);
+  ro‘yxatdan o‘tmagan yoki Telegram’dan tashqarida ochilgan holatlar uchun halol ekranlar.
+* **Grafik:** bitta rangli ustunlar, 4px yumaloq uchlar, sokin to‘r; ustunni bosganda kun va qiymat
+  sarlavhada ko‘rsatiladi; ekran o‘quvchilari uchun yashirin jadval.
+* **Backend:** API Mini App’ni `/app/` ostida beradi (qat’iy CSP, hash’langan fayllar uchun uzoq
+  kesh); bot menyu tugmasi va «📱 Ilovani ochish» (`MINIAPP_URL`); javon amali `notices`
+  qaytaradi; tanga tarixida `label`, kitobda `language_name`; `export-openapi` buyrug‘i.
+* **Shartnoma testi:** `miniapp/openapi.json` joriy API bilan mos kelishi va TypeScript turlarida
+  barcha sxemalar borligi tekshiriladi; Mini App matnlari o‘zbek tipografiyasi va frontendda
+  maxfiy kalit yo‘qligi testlanadi.
+* **Deploy:** Docker multi-stage (Node → Mini App, Python → bot/API), `.dockerignore`, CI’da Mini App
+  tip tekshiruvi va build.
+* Haqiqiy API va to‘ldirilgan DB bilan Playwright orqali to‘liq o‘tish: konsol xatosi va
+  muvaffaqiyatsiz so‘rov yo‘q. 263 ta backend testi (+10).
+
+### Testlar va ko‘rib chiqish topgan xatolar
+* Kutubxona standart holatda «Ommabop» to‘plamini ochardi — yangi katalogda u bo‘sh (to‘plam faqat
+  haqiqiy ko‘rishlardan). Endi standart — «Yangi», bo‘sh to‘plamlarda sababi tushuntiriladi.
+* Grafik tooltip’i ekran chetidan chiqib ketardi — qiymat sarlavhaga ko‘chirildi; o‘q shkalasi
+  aniqroq (masalan, 54 → 60, avval 100 edi).
+* Kichik muqovalarda nomlar so‘z o‘rtasidan bo‘linardi — kichik muqovada nomning bosh harfi.
+* `.env`dagi bo‘sh `MINIAPP_DIR=` Docker image’dagi qiymatni bekor qilib, ilova berilmay qolardi —
+  compose’da aniq qiymat, `.env.example`da izoh.
+* Sprint 5 migratsiyasi formatlanmagan holda commit qilingan edi (CI lint) — tuzatildi.
+
+### Cheklovlar
+* Sharh yozish va viktorina hozircha botda (API tayyor, Mini App ekranlari keyingi bosqichda).
+* Docker image bu muhitda yig‘ib ko‘rilmadi (Docker daemon yo‘q); compose konfiguratsiyasi
+  tekshirildi, Mini App va backend alohida yig‘ilib sinaldi.
 
 ---
 

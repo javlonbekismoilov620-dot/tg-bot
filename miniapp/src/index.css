@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/*
+ * “Liquid Glass” dizayn tizimi. Ranglar Telegram tema parametrlaridan olinadi
+ * (telegram-web-app.js ularni --tg-theme-* sifatida o‘rnatadi), shuning uchun ilova
+ * foydalanuvchining Telegram mavzusiga (yorug‘/qorong‘i, istalgan rang) moslashadi.
+ */
+:root {
+  --bg: var(--tg-theme-bg-color, #f4f3f8);
+  --surface: var(--tg-theme-section-bg-color, var(--tg-theme-secondary-bg-color, #ffffff));
+  --text: var(--tg-theme-text-color, #16141f);
+  --muted: var(--tg-theme-hint-color, #7a7790);
+  --accent: var(--tg-theme-button-color, #6c5cf5);
+  --accent-text: var(--tg-theme-button-text-color, #ffffff);
+  --link: var(--tg-theme-link-color, var(--accent));
+  --danger: var(--tg-theme-destructive-text-color, #e5484d);
+  --success: #2fa66a;
+  --gold: #d99a1e;
+
+  --glass: color-mix(in srgb, var(--surface) 68%, transparent);
+  --glass-strong: color-mix(in srgb, var(--surface) 86%, transparent);
+  --glass-border: color-mix(in srgb, var(--text) 9%, transparent);
+  --glass-highlight: color-mix(in srgb, #ffffff 55%, transparent);
+  --hairline: color-mix(in srgb, var(--text) 8%, transparent);
+  --soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --shadow: 0 10px 30px -12px color-mix(in srgb, #1b1530 28%, transparent);
+
+  --safe-top: max(env(safe-area-inset-top), var(--tg-content-safe-area-inset-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px));
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: var(--tg-theme-bg-color, #0f0e15);
+  --surface: var(--tg-theme-section-bg-color, var(--tg-theme-secondary-bg-color, #1b1a24));
+  --text: var(--tg-theme-text-color, #f3f2f8);
+  --muted: var(--tg-theme-hint-color, #8f8ca3);
+  --glass: color-mix(in srgb, var(--surface) 58%, transparent);
+  --glass-strong: color-mix(in srgb, var(--surface) 82%, transparent);
+  --glass-border: color-mix(in srgb, #ffffff 9%, transparent);
+  --glass-highlight: color-mix(in srgb, #ffffff 12%, transparent);
+  --hairline: color-mix(in srgb, #ffffff 8%, transparent);
+  --soft: color-mix(in srgb, var(--accent) 20%, transparent);
+  --shadow: 0 12px 32px -14px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--accent-text);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-gold: var(--gold);
+  --color-soft: var(--soft);
+  --color-hairline: var(--hairline);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* Fondagi yumshoq “suyuq” dog‘lar — shisha kartalar ortida rang beradi. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ambient::before,
+.ambient::after {
+  content: "";
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+}
+.ambient::before {
+  top: -30vmax;
+  left: -25vmax;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 65%);
+}
+.ambient::after {
+  bottom: -35vmax;
+  right: -30vmax;
+  background: radial-gradient(circle, color-mix(in srgb, #22b8cf 35%, transparent), transparent 65%);
+}
+:root[data-theme="dark"] .ambient::before,
+:root[data-theme="dark"] .ambient::after {
+  opacity: 0.35;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+}
+.glass-strong {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--shadow);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

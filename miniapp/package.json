@@ -1,0 +1,35 @@
+{
+  "name": "marifa-miniapp",
+  "private": true,
+  "version": "0.7.0",
+  "type": "module",
+  "description": "MARIFA — Telegram Mini App (React + TypeScript + Tailwind + Framer Motion)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "preview": "vite preview",
+    "gen:api": "openapi-typescript ./openapi.json -o ./src/api/schema.d.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.80.7",
+    "framer-motion": "12.18.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-router-dom": "7.6.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.10",
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
+    "@vitejs/plugin-react": "4.5.2",
+    "openapi-typescript": "7.8.0",
+    "tailwindcss": "4.1.10",
+    "typescript": "5.8.3",
+    "vite": "6.3.5"
+  },
+  "overrides": {
+    "motion-dom": "12.18.1",
+    "motion-utils": "12.18.1"
+  }
+}

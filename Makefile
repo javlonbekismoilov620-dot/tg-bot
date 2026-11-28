@@ -1,6 +1,7 @@
-.PHONY: install lint format test migrate seed import revision bot api up down logs
+.PHONY: install lint format test migrate seed import revision bot api up down logs miniapp-install miniapp-dev miniapp-build openapi
 
 BACKEND := cd backend &&
+MINIAPP := cd miniapp &&
 
 install:  ## Bog‘liqliklarni o‘rnatish
 	$(BACKEND) uv sync
@@ -43,3 +44,16 @@ down:
 
 logs:
 	docker compose logs -f bot api
+
+miniapp-install:  ## Mini App bog‘liqliklari (Node 22)
+	$(MINIAPP) npm ci
+
+miniapp-dev:  ## Mini App’ni lokal ishga tushirish (API — make api)
+	$(MINIAPP) npm run dev
+
+miniapp-build:  ## Mini App’ni yig‘ish (tip tekshiruvi + production build → miniapp/dist)
+	$(MINIAPP) npm run build
+
+openapi:  ## API sxemasini eksport qilish va Mini App TypeScript turlarini yangilash
+	$(BACKEND) uv run python -m marifa.cli export-openapi
+	$(MINIAPP) npm run gen:api

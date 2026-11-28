@@ -19,6 +19,7 @@ from marifa.api.schemas import (
     CategoryWithCountOut,
     SourceOut,
 )
+from marifa.bot import texts
 from marifa.core.timeutils import local_today
 from marifa.db.models import Book
 from marifa.services import catalog, shelf, users
@@ -101,6 +102,9 @@ async def read_book(
         original_title=book.original_title,
         description=book.description,
         language=book.language,
+        language_name=texts.LANGUAGE_NAMES.get(book.language, book.language)
+        if book.language
+        else None,
         page_count=book.page_count,
         isbn=book.isbn,
         publisher=book.publisher.name if book.publisher else None,

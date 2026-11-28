@@ -42,3 +42,19 @@ jobs:
           uv run ruff format --check src tests migrations
       - name: Tests
         run: uv run pytest
+
+  miniapp:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: miniapp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: miniapp/package-lock.json
+      - run: npm ci
+      - name: Typecheck + build
+        run: npm run build

@@ -29,4 +29,7 @@ async def show_main_menu(
     progress = await main_goal_progress(session, user, settings)
     tasks = await daily_tasks.today(session, user.id, local_today(settings.tz))
     extra = texts.MAIN_MENU_TASKS_LINE.format(done=sum(t.done for t in tasks), total=len(tasks))
-    await ui.render(event, screens.main_menu(user, progress, utcnow(), settings.tz, extra))
+    screen = screens.main_menu(
+        user, progress, utcnow(), settings.tz, extra, miniapp_url=settings.miniapp_url
+    )
+    await ui.render(event, screen)

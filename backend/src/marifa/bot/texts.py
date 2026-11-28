@@ -246,6 +246,8 @@ MENU_PROFILE = "👤 Mening profilim"
 MENU_STATS = "📊 Statistikam"
 MENU_READERS = "👥 Kitobxonlar"
 MENU_SETTINGS = "⚙️ Sozlamalar"
+BTN_OPEN_APP = "📱 Ilovani ochish"
+MENU_BUTTON_APP = "Ilova"
 
 UPCOMING = (
     "{title}\n\n"

@@ -18,7 +18,7 @@ htmlcov/
 dist/
 build/
 
-# Node (Mini App — Sprint 7)
+# Node (Mini App)
 node_modules/
 
 # IDE va tizim
@@ -29,3 +29,7 @@ node_modules/
 # Lokal ma’lumotlar
 *.log
 backups/
+*.rdb
+
+# TypeScript
+*.tsbuildinfo

@@ -17,7 +17,8 @@ AI tavsiyachi va kitobxonlar hamjamiyati — barchasi Telegram ichida, to‘liq 
 | 4 | Marralar, tanga iqtisodiyoti, XP, 10 yutuq, kunlik vazifalar, do‘kon, eslatmalar | ✅ |
 | 5 | Reytinglar, sharhlar va moderatsiya, viktorinalar, klublar, marafonlar, referral | ✅ |
 | 6 | AI kitob tavsiyachisi (Claude yoki kalitsiz qoidaviy), 5 savol, sabablar, kun kitobi | ✅ |
-| 7–9 | Mini App, admin panel, deploy | 🗺 |
+| 7 | Premium Telegram Mini App: “Liquid Glass” dizayn, 12 ta sahifa, Telegram mavzusiga moslashuv | ✅ |
+| 8–9 | Admin panel, deploy | 🗺 |
 
 Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (har bir sprint hisoboti shu yerda).
 
@@ -57,7 +58,18 @@ make bot           # bot (polling)
 make api           # API: http://localhost:8000/docs
 ```
 
-Botga `/start` yuboring. Admin statistikasi: `/admin`. O‘z kitoblaringizni qo‘shish: [docs/CATALOG.md](docs/CATALOG.md).
+Botga `/start` yuboring. Admin statistikasi: `/admin`.
+
+### 4. Telegram Mini App
+```bash
+make miniapp-install   # Node 22
+make miniapp-build     # → miniapp/dist (API uni /app/ ostida beradi, MINIAPP_DIR)
+make miniapp-dev       # lokal ishlab chiqish: http://localhost:5173/app/ (API’ga proksi)
+```
+Telegram’da ochish uchun ilova **HTTPS** manzilda bo‘lishi kerak (masalan, `https://app.marifa.uz/app/`):
+`.env` → `MINIAPP_URL=...`. Bot ishga tushganda menyu tugmasini o‘zi o‘rnatadi va bosh menyuga
+«📱 Ilovani ochish» tugmasi qo‘shiladi. Ixtiyoriy: @BotFather → `/newapp` orqali to‘g‘ridan-to‘g‘ri
+havola (`t.me/<bot>/app?startapp=book_12`). Docker image Mini App’ni avtomatik yig‘adi. O‘z kitoblaringizni qo‘shish: [docs/CATALOG.md](docs/CATALOG.md).
 
 ## Testlar
 
@@ -86,7 +98,9 @@ Bot oqimlari Telegram serverisiz, foydalanuvchi kabi tugmalarni matni bo‘yicha
 | `TIMEZONE` | | Standart: `Asia/Tashkent` |
 | `RATE_LIMIT_EVENTS`, `RATE_LIMIT_WINDOW_SECONDS` | | Standart: 10 soniyada 20 so‘rov |
 | `INIT_DATA_TTL_SECONDS` | | Mini App initData muddati (standart: 24 soat) |
-| `API_CORS_ORIGINS` | | Mini App domeni(lar)i |
+| `API_CORS_ORIGINS` | | Boshqa domendagi frontendlar (Mini App API bilan bir domenda — kerak emas) |
+| `MINIAPP_URL` | | Mini App’ning HTTPS manzili — bot tugmalari uchun |
+| `MINIAPP_DIR` | | Yig‘ilgan Mini App (`miniapp/dist`); Docker’da avtomatik |
 | `BOT_USERNAME` | | API’dagi taklif havolalari uchun |
 | `AI_PROVIDER` | | `anthropic` yoki `none` (standart) — kalitsiz ham qoidaviy tavsiyalar ishlaydi |
 | `ANTHROPIC_API_KEY` | AI uchun | Faqat serverda saqlanadi |

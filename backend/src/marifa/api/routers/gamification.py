@@ -9,7 +9,8 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from marifa.api.deps import CurrentUserDep, SessionDep, SettingsDep
-from marifa.core.enums import GoalPeriod, GoalUnit
+from marifa.bot import texts
+from marifa.core.enums import CoinReason, GoalPeriod, GoalUnit
 from marifa.core.goals import GoalValidationError, validate_custom_goal
 from marifa.core.shop import SHOP_ITEMS, ItemKind
 from marifa.core.timeutils import local_today
@@ -30,7 +31,7 @@ from marifa.services.exceptions import InsufficientCoinsError, InvalidInputError
 router = APIRouter(prefix="/api/v1", tags=["gamification"])
 
 
-class GoalOut(BaseModel):
+class ActiveGoalOut(BaseModel):
     id: int
     period: str
     unit: str
@@ -41,7 +42,7 @@ class GoalOut(BaseModel):
 
 
 class GoalsOut(BaseModel):
-    items: list[GoalOut]
+    items: list[ActiveGoalOut]
     completed_total: int
 
 
@@ -75,6 +76,8 @@ class TransactionOut(BaseModel):
     amount: int
     balance_after: int
     reason: str
+    #: Sababning o‘zbekcha nomi (bot bilan bir xil).
+    label: str
     description: str | None
     created_at: datetime
 
@@ -117,7 +120,7 @@ async def list_goals(
     for goal in await goals.list_active(session, current.user.id):
         p = await reading_stats.goal_progress(session, goal, today, settings.tz)
         items.append(
-            GoalOut(
+            ActiveGoalOut(
                 id=goal.id, period=goal.period, unit=goal.unit, target=goal.target,
                 current=p.current, percent=p.percent, done=p.done,
             )
@@ -177,6 +180,13 @@ async def today_tasks(
     ]  # fmt: skip
 
 
+def _reason_label(reason: str) -> str:
+    try:
+        return texts.COIN_REASONS[CoinReason(reason)]
+    except (ValueError, KeyError):
+        return reason
+
+
 @router.get("/coins", response_model=CoinsOut)
 async def read_coins(current: CurrentUserDep, session: SessionDep) -> CoinsOut:
     txs = await coins.recent_transactions(session, current.user.id, limit=20)
@@ -185,7 +195,7 @@ async def read_coins(current: CurrentUserDep, session: SessionDep) -> CoinsOut:
         transactions=[
             TransactionOut(
                 amount=t.amount, balance_after=t.balance_after, reason=t.reason,
-                description=t.description, created_at=t.created_at,
+                label=_reason_label(t.reason), description=t.description, created_at=t.created_at,
             )
             for t in txs
         ],

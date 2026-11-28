@@ -15,6 +15,7 @@ from marifa.api.schemas import (
     ShelfEntryOut,
     ShelfPageOut,
     ShelfUpdateIn,
+    ShelfUpdateOut,
     StatsOut,
     StreakOut,
 )
@@ -67,14 +68,14 @@ async def list_shelf(
     )
 
 
-@router.put("/shelf/{book_id}", response_model=ShelfEntryOut)
+@router.put("/shelf/{book_id}", response_model=ShelfUpdateOut)
 async def update_shelf(
     book_id: int,
     body: ShelfUpdateIn,
     current: CurrentUserDep,
     session: SessionDep,
     settings: SettingsDep,
-) -> ShelfEntryOut:
+) -> ShelfUpdateOut:
     user = current.user
     today = local_today(settings.tz)
     events: list[Event] = []
@@ -100,12 +101,12 @@ async def update_shelf(
     except InvalidInputError as exc:
         raise _bad_request(str(exc)) from exc
 
-    await rewards.process(session, user, events, today=today, tz=settings.tz)
+    outcome = await rewards.process(session, user, events, today=today, tz=settings.tz)
     entry = await shelf.get_entry(session, user.id, book_id)
     book = await catalog.get_book(session, book_id)
     if entry is None or book is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not on shelf")
-    return _entry_out(entry, book)
+    return ShelfUpdateOut(**_entry_out(entry, book).model_dump(), notices=outcome.notices)
 
 
 @router.delete("/shelf/{book_id}", status_code=status.HTTP_204_NO_CONTENT)

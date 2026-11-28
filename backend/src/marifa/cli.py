@@ -69,6 +69,31 @@ async def _import_quiz(data: dict, update: bool) -> int:  # type: ignore[type-ar
     return 0
 
 
+#: Mini App TypeScript turlari shu fayldan yasaladi (`npm run gen:api`).
+DEFAULT_OPENAPI = Path(__file__).resolve().parents[3] / "miniapp" / "openapi.json"
+
+
+def openapi_spec() -> dict:  # type: ignore[type-arg]
+    """API sxemasi (Mini App bilan shartnoma). Maxfiy sozlamalar kerak emas — vaqtinchalik qiymatlar."""
+    from marifa.api.app import create_app
+    from marifa.config import Settings
+
+    settings = Settings(
+        bot_token="0:openapi-export",  # type: ignore[arg-type]  # noqa: S106 — soxta, tarmoqqa chiqmaydi
+        secret_key="openapi-export-" + "x" * 32,  # type: ignore[arg-type]
+        app_name="MARIFA",
+        ai_provider="none",
+        miniapp_dir=None,
+    )
+    spec = create_app(settings).openapi()
+    spec["info"].pop("version", None)  # versiya o‘zgarishi shartnomani o‘zgartirmaydi
+    return spec
+
+
+def dump_openapi(spec: dict) -> str:  # type: ignore[type-arg]
+    return json.dumps(spec, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="marifa", description="MARIFA boshqaruv buyruqlari")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -83,7 +108,14 @@ def main(argv: list[str] | None = None) -> int:
     quiz_parser.add_argument("path", nargs="?", type=Path, default=DEFAULT_QUIZ)
     quiz_parser.add_argument("--update", action="store_true")
 
+    openapi = commands.add_parser("export-openapi", help="API sxemasini Mini App uchun yozish")
+    openapi.add_argument("path", nargs="?", type=Path, default=DEFAULT_OPENAPI)
+
     args = parser.parse_args(argv)
+    if args.command == "export-openapi":
+        args.path.write_text(dump_openapi(openapi_spec()), encoding="utf-8")
+        print(f"✅ {args.path}")
+        return 0
     if args.command == "import-catalog":
         return asyncio.run(_import_catalog(args.path, args.update))
     if args.command == "import-quiz":

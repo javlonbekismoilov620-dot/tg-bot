@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from aiogram.types import InlineKeyboardMarkup, LinkPreviewOptions
+from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, LinkPreviewOptions, WebAppInfo
 
 from marifa.bot import texts
 from marifa.bot.callbacks import Act, AdminCb, CoinCb, NavCb, OnbCb, Section, SetCb
@@ -218,7 +218,13 @@ def goal_with_progress(progress: GoalProgress) -> str:
 
 
 def main_menu(
-    user: User, progress: GoalProgress | None, now: datetime, tz: ZoneInfo, extra: str = ""
+    user: User,
+    progress: GoalProgress | None,
+    now: datetime,
+    tz: ZoneInfo,
+    extra: str = "",
+    *,
+    miniapp_url: str | None = None,
 ) -> Screen:
     level = level_for_xp(user.xp).level
     goal_line = (
@@ -232,6 +238,8 @@ def main_menu(
         goal_line=goal_line,
     )
     kb = builder()
+    if miniapp_url:
+        kb.row(InlineKeyboardButton(text=texts.BTN_OPEN_APP, web_app=WebAppInfo(url=miniapp_url)))
     for row in MENU_LAYOUT:
         kb.row(*(button(label, NavCb(to=section)) for label, section in row))
     return Screen(text, kb.as_markup())

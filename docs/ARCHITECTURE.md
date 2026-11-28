@@ -90,7 +90,7 @@ Update → UserContext → Throttling (rate limit) → DbSession (tranzaksiya)
 | DB | PostgreSQL 16 | Tranzaksiyalar, CHECK/partial index, JSONB, `pg_trgm` trigram qidiruvi (xatolarga chidamli) |
 | ORM / migratsiya | SQLAlchemy 2 (async) + Alembic | Parametrlangan so‘rovlar (SQL injection’dan himoya), versiyalangan sxema |
 | Kesh / holat | Redis | FSM holatlari, rate limit, keyin — reyting keshi va navbatlar |
-| Frontend (Sprint 7) | React + TypeScript + Tailwind + Framer Motion | Telegram Mini App uchun premium “Liquid Glass” interfeysi |
+| Frontend | React 19 + TypeScript + Tailwind 4 + Framer Motion, Vite, TanStack Query | Telegram Mini App uchun premium “Liquid Glass” interfeysi |
 | Paket boshqaruvi | uv (`uv.lock`) | Takrorlanuvchan, tez o‘rnatish |
 | Sifat | ruff, pytest, GitHub Actions | Har bir push’da lint + testlar haqiqiy PostgreSQL’da |
 | Deploy | Docker Compose | Bitta buyruq bilan Postgres + Redis + migratsiya + bot + API |
@@ -143,7 +143,7 @@ tg-bot/
 │   │       ├── schemas.py
 │   │       └── routers/        # health, me, catalog, admin
 │   └── tests/                  # 221 ta test: unit, servis (PostgreSQL), bot e2e, API
-└── miniapp/                    # (Sprint 7’da yaratiladi) React + TS + Tailwind + Framer Motion
+└── miniapp/                    # Telegram Mini App: React + TS + Tailwind + Framer Motion (src/pages, src/ui, src/api)
 ```
 
 ## 5. Bot ↔ Mini App integratsiyasi
@@ -154,10 +154,17 @@ tg-bot/
   bo‘yicha HMAC-SHA256 imzoni `hmac.compare_digest` bilan tekshiradi, `auth_date` muddatini
   (standart 24 soat) va kelajak sanani rad etadi. Foydalanuvchi faqat imzolangan `user` maydonidan
   aniqlanadi. Sessiya cookie’lari yo‘q — har so‘rov o‘z-o‘zidan tasdiqlanadi (CSRF xavfi yo‘q).
-* **Ochish.** Bot menyu tugmasi va inline `web_app` tugmalari Mini App’ni ochadi; `start_param`
-  orqali chuqur havolalar (`book_123`, `club_7`) to‘g‘ridan-to‘g‘ri kerakli sahifaga olib boradi.
-* **Bildirishnomalar.** Mini App’da sodir bo‘lgan muhim voqealar (yutuq ochildi, marra bajarildi)
-  server tomonidagi bildirishnoma servisi orqali bot xabari sifatida yuboriladi.
+* **Ochish.** `MINIAPP_URL` berilsa, bot ishga tushganda chat menyu tugmasini (`MenuButtonWebApp`)
+  o‘rnatadi va bosh menyuga «📱 Ilovani ochish» (`web_app`) tugmasini qo‘shadi. `startapp`
+  parametri orqali chuqur havolalar: `book_123` (kitob sahifasi), `recommend`, `stats`.
+* **Yetkazib berish.** Mini App API bilan **bir domenda** `/app/` ostida beriladi (FastAPI
+  `StaticFiles`, `MINIAPP_DIR`): CORS kerak emas, CSP `connect-src 'self'`. Vite fayl nomlariga hash
+  qo‘shadi — `assets/` bir yilga keshlanadi, `index.html` esa har safar tekshiriladi (`no-cache`).
+* **Mukofotlar.** Mini App’dagi amallar (o‘qish qaydi, kitobni tugatish) bot bilan bir xil
+  `rewards.process` orqali o‘tadi; API javobidagi `notices` ilovada xabar (toast) va haptika bilan
+  ko‘rsatiladi.
+* **Shartnoma.** `miniapp/openapi.json` (API sxemasi) → `openapi-typescript` → `schema.d.ts`.
+  Backend testi sxema eskirmaganini tekshiradi (`make openapi` bilan yangilanadi).
 * **Admin.** Admin panel — Mini App ichidagi alohida, kod bo‘yicha ajratilgan (`/admin`) bo‘lim;
   har bir admin endpoint serverda `require_role(...)` bilan tekshiriladi. Frontend’dagi yashirish —
   faqat qulaylik, himoya emas.
@@ -183,6 +190,7 @@ tg-bot/
 | AI kaliti va xarajati | Kalit faqat serverda (`SecretStr`), kunlik limit, AI faqat katalogdagi nomzodlardan tanlaydi (ID tekshiruvi), rad etish/xatoda qoidaviy zaxira | ✅ |
 | Kontent moderatsiyasi, shikoyatlar | Spam filtri, kunlik limit, 3 shikoyatda avtomatik yashirish, `/moderation` navbati, audit | ✅ |
 | Zaxira nusxalar | `pg_dump` cron + saqlash siyosati, tiklash mashqi | ⏳ Sprint 9 |
+| Mini App sahifasi | Qat’iy CSP (skript — faqat o‘zimiz va telegram.org), `frame-ancestors` — faqat Telegram, frontendda maxfiy kalit yo‘q (test) | ✅ |
 | Xatolarni kuzatish | Sentry (ixtiyoriy `SENTRY_DSN`) | ⏳ Sprint 8 |
 | Webhook | `secret_token` sarlavhasi tekshiruvi | ⏳ Sprint 9 |
 

@@ -16,7 +16,7 @@ Development rejimida interaktiv hujjat: `http://localhost:8000/docs` (production
 | GET | `/api/v1/authors` | ochiq | Mualliflar (alifbo bo‘yicha, kitoblar soni bilan) |
 | GET | `/api/v1/authors/{id}` | ochiq | Muallif va uning kitoblari |
 | GET | `/api/v1/shelf?section=` | foydalanuvchi | Javon bo‘limi (`reading`, `want`, `finished`, `later`, `favorites`) + bo‘limlar soni |
-| PUT | `/api/v1/shelf/{book_id}` | foydalanuvchi | `status`, `is_favorite`, `rating` (1–5, tugatilganda), `note` |
+| PUT | `/api/v1/shelf/{book_id}` | foydalanuvchi | `status`, `is_favorite`, `rating` (1–5, tugatilganda), `note`; javobda `notices` — berilgan mukofotlar |
 | DELETE | `/api/v1/shelf/{book_id}` | foydalanuvchi | Javondan olib tashlash |
 | POST | `/api/v1/reading-logs` | foydalanuvchi | `book_id?`, `pages` (≤1000), `minutes` (≤600) |
 | GET | `/api/v1/stats?range=week\|month\|year\|all` | foydalanuvchi | Statistika, grafik qatori, seriya, maqsadlar progressi |
@@ -24,7 +24,7 @@ Development rejimida interaktiv hujjat: `http://localhost:8000/docs` (production
 | DELETE | `/api/v1/goals/{id}` | foydalanuvchi | Marrani arxivlash |
 | GET | `/api/v1/achievements` | foydalanuvchi | 10 ta yutuq: progress va ochilgan sana |
 | GET | `/api/v1/tasks/today` | foydalanuvchi | Bugungi 5 vazifa holati |
-| GET | `/api/v1/coins` | foydalanuvchi | Balans va so‘nggi tranzaksiyalar |
+| GET | `/api/v1/coins` | foydalanuvchi | Balans va so‘nggi tranzaksiyalar (`label` — sababning o‘zbekcha nomi) |
 | GET | `/api/v1/shop` | foydalanuvchi | Buyumlar: olingan / taqilgan |
 | POST | `/api/v1/shop/{code}/buy`, `/equip` | foydalanuvchi | Xarid (409 — tanga yetmaydi), taqish/yechish |
 | PATCH | `/api/v1/me/settings` | foydalanuvchi | Ism, eslatma vaqti (`HH:MM` / `off`), maxfiylik |
@@ -41,6 +41,11 @@ Development rejimida interaktiv hujjat: `http://localhost:8000/docs` (production
 | GET | `/api/v1/recommendations/{id}` | foydalanuvchi | Saqlangan tavsiya (faqat egasi, aks holda 404) |
 | GET | `/api/v1/recommendations/daily` | foydalanuvchi | Kun kitobi (yoki `null`) |
 | GET | `/api/v1/admin/stats` | admin+ | Platforma ko‘rsatkichlari |
+
+Mini App: `GET /app/` — yig‘ilgan React ilovasi (`MINIAPP_DIR` berilganda), qat’iy CSP bilan.
+
+Shartnoma: `miniapp/openapi.json` — Mini App TypeScript turlari shu fayldan yasaladi
+(`make openapi`); backend testi uning joriy API bilan mosligini tekshiradi.
 
 Xatolar: `401` — initData yo‘q, imzo noto‘g‘ri yoki muddati o‘tgan; `403` — hisob cheklangan
 yoki rol yetarli emas.

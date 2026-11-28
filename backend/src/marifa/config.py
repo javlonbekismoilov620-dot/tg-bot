@@ -67,6 +67,13 @@ class Settings(BaseSettings):
     # --- API ---
     api_cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
 
+    # --- Telegram Mini App ---
+    #: Mini App’ning ommaviy HTTPS manzili (masalan, `https://app.marifa.uz/app/`). Berilsa — bot
+    #: menyu tugmasi va bosh menyuda «📱 Ilovani ochish» paydo bo‘ladi.
+    miniapp_url: str | None = None
+    #: Yig‘ilgan Mini App fayllari (`miniapp/dist`). Berilsa — API ularni `/app/` ostida beradi.
+    miniapp_dir: str | None = None
+
     @field_validator("admin_ids", mode="before")
     @classmethod
     def _parse_admin_ids(cls, value: object) -> object:
@@ -81,6 +88,19 @@ class Settings(BaseSettings):
     def _parse_origins(cls, value: object) -> object:
         if isinstance(value, str):
             return [part.strip() for part in value.split(",") if part.strip()]
+        return value
+
+    @field_validator("miniapp_url", "miniapp_dir", mode="before")
+    @classmethod
+    def _empty_to_none(cls, value: object) -> object:
+        return None if isinstance(value, str) and not value.strip() else value
+
+    @field_validator("miniapp_url")
+    @classmethod
+    def _validate_miniapp_url(cls, value: str | None) -> str | None:
+        # Telegram WebApp tugmalari faqat HTTPS manzillarni qabul qiladi.
+        if value is not None and not value.startswith("https://"):
+            raise ValueError("MINIAPP_URL https:// bilan boshlanishi kerak")
         return value
 
     @field_validator("timezone")

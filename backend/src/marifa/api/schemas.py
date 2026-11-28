@@ -78,6 +78,8 @@ class BookDetailOut(BookSummaryOut):
     original_title: str | None
     description: str | None
     language: str | None
+    #: Tilning o‘zbekcha nomi (bot bilan bir xil), masalan «arab tili».
+    language_name: str | None = None
     page_count: int | None
     isbn: str | None
     publisher: str | None
@@ -140,6 +142,11 @@ class ShelfEntryOut(BaseModel):
     note: str | None
     started_at: datetime | None
     finished_at: datetime | None
+
+
+class ShelfUpdateOut(ShelfEntryOut):
+    #: Shu amal uchun berilgan mukofotlar (tanga, XP, yutuq, vazifa) — foydalanuvchiga ko‘rsatiladi.
+    notices: list[str] = []
 
 
 class ShelfPageOut(BaseModel):

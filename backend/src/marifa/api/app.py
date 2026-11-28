@@ -9,6 +9,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from marifa import __version__
+from marifa.api.miniapp import mount_miniapp
 from marifa.api.routers import (
     admin,
     catalog,
@@ -76,4 +77,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(community.router)
     app.include_router(recommendations.router)
     app.include_router(admin.router)
+    mount_miniapp(app, settings.miniapp_dir)
     return app
