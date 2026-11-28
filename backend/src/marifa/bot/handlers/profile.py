@@ -9,10 +9,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from marifa.bot import ui
 from marifa.bot.callbacks import NavCb, Section
 from marifa.bot.filters.access import OnboardedFilter
+from marifa.bot.handlers.common import main_goal_progress
 from marifa.bot.views import screens
 from marifa.config import Settings
+from marifa.core.timeutils import local_today
 from marifa.db.models import User
-from marifa.services import goals, users
+from marifa.services import reading_stats, users
 
 router = Router(name="profile")
 router.message.filter(OnboardedFilter())
@@ -23,8 +25,13 @@ async def _show(
     event: Message | CallbackQuery, user: User, session: AsyncSession, settings: Settings
 ) -> None:
     full = await users.load_with_favorites(session, user.id)
-    goal = await goals.get_active_goal(session, user.id)
-    await ui.render(event, screens.profile(full, goal, full.favorite_categories, settings.tz))
+    progress = await main_goal_progress(session, user, settings)
+    totals = await reading_stats.totals(session, user.id, settings.tz)
+    streak = await reading_stats.streak(session, user.id, local_today(settings.tz))
+    screen = screens.profile(
+        full, progress, full.favorite_categories, settings.tz, totals=totals, streak=streak.current
+    )
+    await ui.render(event, screen)
 
 
 @router.message(Command("profile"))

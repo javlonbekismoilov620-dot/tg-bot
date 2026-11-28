@@ -134,3 +134,24 @@ def harness(_dispatcher: tuple[Dispatcher, MemoryStorage], settings: Settings) -
         default=DefaultBotProperties(parse_mode=ParseMode.HTML),
     )
     return BotHarness(dp, bot, fake)
+
+
+# ───────────────────────────── API klienti ─────────────────────────────
+
+import httpx  # noqa: E402
+from fastapi import FastAPI  # noqa: E402
+
+from marifa.api.app import create_app  # noqa: E402
+
+
+@pytest_asyncio.fixture(loop_scope="session")
+async def client(
+    settings: Settings, sessionmaker: async_sessionmaker[AsyncSession]
+) -> AsyncIterator[httpx.AsyncClient]:
+    app: FastAPI = create_app(settings)
+    # lifespan o‘rniga test DB’siga ulangan holatni beramiz
+    app.state.settings = settings
+    app.state.sessionmaker = sessionmaker
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+        yield c

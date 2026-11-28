@@ -152,6 +152,7 @@ ASK_GOAL_TARGET = (
 GOAL_TARGET_INVALID = "⚠️ Iltimos, {low}–{high} oralig‘idagi butun son yozing."
 
 PERIOD_BUTTONS = {
+    GoalPeriod.DAY: "☀️ Kunlik",
     GoalPeriod.WEEK: "📅 Haftalik",
     GoalPeriod.MONTH: "🗓 Oylik",
     GoalPeriod.YEAR: "📆 Yillik",
@@ -161,6 +162,7 @@ UNIT_BUTTONS = {
     GoalUnit.PAGES: "📄 Sahifalar soni",
 }
 PERIOD_QUESTION_PREFIX = {
+    GoalPeriod.DAY: "Bir kunda",
     GoalPeriod.WEEK: "Bir haftada",
     GoalPeriod.MONTH: "Bir oyda",
     GoalPeriod.YEAR: "Bir yilda",
@@ -170,6 +172,7 @@ UNIT_QUESTION_SUFFIX = {
     GoalUnit.PAGES: "necha sahifa o‘qimoqchisiz?",
 }
 PERIOD_GOAL_PREFIX = {
+    GoalPeriod.DAY: "Kuniga",
     GoalPeriod.WEEK: "Haftasiga",
     GoalPeriod.MONTH: "Oyiga",
     GoalPeriod.YEAR: "Yiliga",
@@ -285,6 +288,7 @@ PROFILE = (
     "👤 <b>{name}</b>{username}\n\n"
     "{level_emoji} <b>{level_title}</b>  ·  {level_number}-daraja\n"
     "{bar}  {xp} XP{next_level}\n\n"
+    "{reading}"
     "🪙 Kitob tangalari: <b>{coins}</b>\n"
     "🎯 Maqsad: {goal}\n"
     "📚 Sevimli janrlar: {genres}\n"
@@ -429,6 +433,8 @@ LIBRARY_EMPTY = "📚 <b>Kutubxona</b>\n\nKatalog hozircha bo‘sh — kitoblar 
 BTN_NEW = "🆕 Yangi qo‘shilganlar"
 BTN_POPULAR = "🔥 Eng mashhurlari"
 BTN_TRENDING = "📈 Trenddagi"
+BTN_MOST_READ = "✅ Ko‘p o‘qilganlar"
+BTN_TOP_RATED = "⭐ Yuqori baholanganlar"
 BTN_AUTHORS = "✍️ Mualliflar"
 BTN_SEARCH = "🔍 Kitob izlash"
 BTN_LIBRARY = "📚 Kutubxona"
@@ -445,11 +451,15 @@ COLLECTION_TITLES = {
     "new": "🆕 <b>Yangi qo‘shilganlar</b>",
     "pop": "🔥 <b>Eng mashhurlari</b>",
     "trend": "📈 <b>Trenddagi kitoblar</b>",
+    "read": "✅ <b>Ko‘p o‘qilganlar</b>",
+    "rated": "⭐ <b>Eng yuqori baholanganlar</b>",
 }
 COLLECTION_NOTES = {
     "new": "",
     "pop": "\n<i>Kitob sahifasini ochgan kitobxonlar soni bo‘yicha.</i>",
     "trend": "\n<i>So‘nggi 7 kunda eng ko‘p qiziqish uyg‘otganlar.</i>",
+    "read": "\n<i>Kitobxonlar o‘qib tugatgan kitoblar soni bo‘yicha.</i>",
+    "rated": "\n<i>Kitobni tugatgan kitobxonlar bergan o‘rtacha baho bo‘yicha.</i>",
 }
 COLLECTION_EMPTY = {
     "new": "Katalog hozircha bo‘sh.",
@@ -460,6 +470,14 @@ COLLECTION_EMPTY = {
     "trend": (
         "So‘nggi 7 kunda hali hech bir kitob ko‘rilmagan. Kutubxonani ko‘zdan kechiring — "
         "trend aynan sizdan boshlanadi."
+    ),
+    "read": (
+        "Hali hech kim kitobni tugatgani haqida belgi qo‘ymagan. O‘qib bo‘lgan kitobingizni "
+        "javonda «✅ Tugatdim» deb belgilang."
+    ),
+    "rated": (
+        "Hali baholar yo‘q. Kitobni tugatgach, uni 1–5 yulduz bilan baholang — ro‘yxat shu "
+        "asosda tuziladi."
     ),
 }
 
@@ -538,3 +556,136 @@ SEARCH_EMPTY = (
 SEARCH_TOO_SHORT = "Kamida 2 ta harf yozing — masalan, kitob nomining bir qismini."
 SEARCH_EXPIRED = "Bu qidiruv natijalari eskirgan. Iltimos, qaytadan izlang."
 BTN_NEW_SEARCH = "🔍 Yangi qidiruv"
+
+# ───────────────────────────── Javon ─────────────────────────────
+
+SHELF_STATUS = {
+    "reading": "📖 Hozir o‘qiyapman",
+    "want": "📌 O‘qimoqchiman",
+    "finished": "✅ Tugatdim",
+    "later": "⏳ Keyinroq o‘qiyman",
+    "favorites": "❤️ Sevimlilarim",
+}
+SHELF_STATUS_SHORT = {
+    "reading": "o‘qiyapman",
+    "want": "o‘qimoqchiman",
+    "finished": "tugatdim",
+    "later": "keyinroq o‘qiyman",
+}
+BTN_MY_SHELF = "🗂 Mening javonim"
+SHELF_HOME = "🗂 <b>Mening javonim</b>\n\n{lines}\n\n<i>Bo‘limni tanlang.</i>"
+SHELF_HOME_EMPTY = (
+    "🗂 <b>Mening javonim</b>\n\n"
+    "Javoningiz hozircha bo‘sh. Kutubxonadan kitob tanlab, «➕ Javonga qo‘shish» tugmasini bosing."
+)
+SHELF_LINE = "{label} — <b>{count}</b>"
+SHELF_SECTION_EMPTY = "Bu bo‘limda hozircha kitob yo‘q."
+
+BOOK_RATING = "⭐ {avg} · {count} ta baho"
+BOOK_READERS = "📗 {count} kishi o‘qigan"
+BOOK_READING_NOW = "📖 {count} kishi o‘qiyapti"
+BOOK_SHELF = "\n\n🗂 <b>Javoningizda:</b> {status}{progress}{favorite}{rating}{note}"
+BOOK_SHELF_PROGRESS = " · {page}-sahifa"
+BOOK_SHELF_PROGRESS_OF = " · {page}/{total} sahifa"
+BOOK_SHELF_FAVORITE = "\n❤️ Sevimlilaringizda"
+BOOK_SHELF_RATING = "\n⭐ Bahoyingiz: {stars}"
+BOOK_SHELF_NOTE = "\n📝 <i>{note}</i>"
+
+BTN_ADD_TO_SHELF = "➕ Javonga qo‘shish"
+BTN_SHELF_STATUS = "{status} ✏️"
+BTN_FAVORITE_ON = "❤️ Sevimli"
+BTN_FAVORITE_OFF = "🤍 Sevimlilarga"
+BTN_LOG_READING = "📖 O‘qiganimni qayd etish"
+BTN_RATE = "⭐ Baholash"
+BTN_NOTE = "📝 Qayd"
+BTN_REMOVE = "🗑 Javondan olib tashlash"
+
+PICK_STATUS = "🗂 <b>{title}</b>\n\nKitobni javoningizning qaysi bo‘limiga qo‘yamiz?"
+REMOVE_CONFIRM = (
+    "🗑 <b>{title}</b> javoningizdan olib tashlansinmi?\n\n"
+    "Holat, bahoyingiz va shaxsiy qaydingiz o‘chiriladi. O‘qish qaydlaringiz statistikada qoladi."
+)
+BTN_REMOVE_YES = "🗑 Ha, olib tashlash"
+BTN_REMOVE_NO = "❌ Yo‘q"
+REMOVED = "Kitob javondan olib tashlandi."
+
+RATE_PROMPT = "⭐ <b>{title}</b>\n\nKitob sizga qanchalik yoqdi?"
+FINISHED_RATE_PROMPT = (
+    "🎉 <b>Tabriklaymiz!</b> «{title}» tugatildi.\n\nKitob sizga qanchalik yoqdi?"
+)
+BTN_RATE_LATER = "Keyinroq"
+RATED = "✅ Bahoyingiz saqlandi"
+STARS = {1: "⭐", 2: "⭐⭐", 3: "⭐⭐⭐", 4: "⭐⭐⭐⭐", 5: "⭐⭐⭐⭐⭐"}
+
+NOTE_PROMPT = (
+    "📝 <b>{title}</b>\n\n"
+    "Bu kitob haqidagi shaxsiy fikringizni yozing — uni faqat siz ko‘rasiz.\n"
+    "<i>Ko‘pi bilan {max} belgi.</i>{current}"
+)
+NOTE_CURRENT = "\n\nHozirgi qayd:\n<blockquote>{note}</blockquote>"
+NOTE_INVALID = "⚠️ Qayd bo‘sh bo‘lmasligi va {max} belgidan oshmasligi kerak."
+NOTE_SAVED = "✅ Qaydingiz saqlandi"
+
+# ───────────────────────────── O‘qish qaydi ─────────────────────────────
+
+LOG_PICK_BOOK = (
+    "📖 <b>O‘qishni qayd etish</b>\n\n"
+    "Qaysi kitobni o‘qidingiz? Katalogda bo‘lmagan kitob uchun «Boshqa kitob»ni tanlang."
+)
+BTN_LOG_OTHER = "📚 Boshqa kitob"
+LOG_ASK_PAGES = (
+    "📖 <b>{title}</b>\n\n"
+    "Bugun nechta sahifa o‘qidingiz?\n"
+    "<i>Tugmani tanlang yoki sonni yozib yuboring (1–{max}).</i>"
+)
+LOG_OTHER_TITLE = "Boshqa kitob"
+LOG_PAGES_INVALID = "⚠️ Iltimos, 1–{max} oralig‘idagi butun son yozing."
+LOG_ASK_MINUTES = "⏱ <b>{pages} sahifa</b> — ajoyib!\n\nQancha vaqt o‘qidingiz?"
+BTN_MINUTES_SKIP = "⏭ Ko‘rsatmayman"
+LOG_SAVED = "✅ Qayd etildi: {pages} sahifa{minutes}. Bugun jami: <b>{today}</b> sahifa."
+LOG_SAVED_MINUTES = " · {minutes}"
+MINUTES_LABEL = "{n} daqiqa"
+HOURS_LABEL = "{h} soat"
+HOURS_MINUTES_LABEL = "{h} soat {m} daqiqa"
+
+# ───────────────────────────── Statistika ─────────────────────────────
+
+STATS_TITLES = {
+    "week": "Bu hafta",
+    "month": "Bu oy",
+    "year": "Bu yil",
+    "all": "Barcha vaqt",
+}
+STATS_TABS = {"week": "Hafta", "month": "Oy", "year": "Yil", "all": "Umumiy"}
+STATS = (
+    "📊 <b>Statistikam</b>  ·  {title}\n\n"
+    "📄 Sahifalar: <b>{pages}</b>\n"
+    "⏱ O‘qish vaqti: <b>{minutes}</b>\n"
+    "✅ Tugatilgan kitoblar: <b>{books}</b>\n"
+    "{days}"
+    "🔥 Uzluksiz o‘qish: <b>{streak}</b> kun  ·  eng yaxshisi: {best}\n"
+    "🏷 Eng ko‘p o‘qilgan janr: {genre}"
+    "{chart}"
+    "{goals}"
+)
+STATS_DAYS = "📅 O‘qilgan kunlar: <b>{days}</b>/{elapsed}\n"
+STATS_DAYS_ALL = "📅 O‘qilgan kunlar: <b>{days}</b>\n"
+STATS_NO_GENRE = "—"
+STATS_CHART = "\n\n<pre>{rows}</pre>"
+STATS_EMPTY_HINT = (
+    "\n\n<i>Hali qaydlar yo‘q. Kitob o‘qiganingizda «➕ O‘qishni qayd etish»ni bosing — "
+    "grafiklar shu asosda chiziladi.</i>"
+)
+STATS_GOAL = "\n\n🎯 {goal}: <b>{current}/{target}</b> ({percent}%)\n{bar}"
+STATS_GOAL_DONE = " ✅"
+BTN_LOG = "➕ O‘qishni qayd etish"
+WEEKDAYS_SHORT = ("Du", "Se", "Ch", "Pa", "Ju", "Sh", "Ya")
+MONTHS_SHORT = ("Yan", "Fev", "Mar", "Apr", "May", "Iyn", "Iyl", "Avg", "Sen", "Okt", "Noy", "Dek")
+WEEK_LABEL = "{n}-hafta"
+
+PROFILE_READING = (
+    "📚 O‘qilgan kitoblar: <b>{books}</b>\n"
+    "📄 O‘qilgan sahifalar: <b>{pages}</b>\n"
+    "🔥 Uzluksiz o‘qish: <b>{streak}</b> kun\n"
+)
+GOAL_WITH_PROGRESS = "{goal} — {current}/{target}"

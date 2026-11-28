@@ -12,7 +12,7 @@ from marifa.bot.callbacks import Act
 from marifa.bot.keyboards.common import MakeCb, builder, button, nav_row
 from marifa.bot.views.format import goal_text
 from marifa.core.enums import GoalPeriod, GoalUnit, ReadingInterest
-from marifa.core.goals import GOAL_PRESETS
+from marifa.core.goals import GOAL_PRESETS, allowed_units
 from marifa.db.models import Category
 
 
@@ -92,14 +92,16 @@ def period_keyboard(make_cb: MakeCb, *, back: CallbackData) -> InlineKeyboardMar
     kb = builder()
     for period in GoalPeriod:
         kb.add(button(texts.PERIOD_BUTTONS[period], make_cb(Act.PERIOD, period.value)))
-    kb.adjust(3)
+    kb.adjust(2)
     kb.row(*nav_row(back, home=False))
     return kb.as_markup()
 
 
-def unit_keyboard(make_cb: MakeCb, *, back: CallbackData) -> InlineKeyboardMarkup:
+def unit_keyboard(
+    make_cb: MakeCb, *, back: CallbackData, period: GoalPeriod | None = None
+) -> InlineKeyboardMarkup:
     kb = builder()
-    for unit in GoalUnit:
+    for unit in allowed_units(period) if period is not None else tuple(GoalUnit):
         kb.add(button(texts.UNIT_BUTTONS[unit], make_cb(Act.UNIT, unit.value)))
     kb.adjust(2)
     kb.row(*nav_row(back, home=False))

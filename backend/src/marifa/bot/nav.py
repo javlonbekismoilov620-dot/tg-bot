@@ -12,7 +12,7 @@ from enum import StrEnum
 
 from aiogram.filters.callback_data import CallbackData
 
-from marifa.bot.callbacks import AuthorCb, BookCb, LibCb, SearchCb
+from marifa.bot.callbacks import AuthorCb, BookCb, LibCb, SearchCb, StatsCb
 
 
 class OriginKind(StrEnum):
@@ -21,10 +21,14 @@ class OriginKind(StrEnum):
     NEW = "new"
     POPULAR = "pop"
     TRENDING = "trend"
+    MOST_READ = "read"
+    TOP_RATED = "rated"
     AUTHORS = "authors"
     SEARCH = "search"
     AUTHOR = "author"
     BOOK = "book"
+    SHELF = "shelf"  # id — javon bo‘limi indeksi
+    STATS = "stats"
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,7 +53,14 @@ class Origin:
         match self.kind:
             case OriginKind.CATEGORY:
                 return LibCb(v="cat", id=self.id, p=self.page)
-            case OriginKind.NEW | OriginKind.POPULAR | OriginKind.TRENDING | OriginKind.AUTHORS:
+            case (
+                OriginKind.NEW
+                | OriginKind.POPULAR
+                | OriginKind.TRENDING
+                | OriginKind.MOST_READ
+                | OriginKind.TOP_RATED
+                | OriginKind.AUTHORS
+            ):
                 return LibCb(v=self.kind.value, p=self.page)
             case OriginKind.SEARCH:
                 return SearchCb(id=self.id, p=self.page)
@@ -57,5 +68,9 @@ class Origin:
                 return AuthorCb(id=self.id)
             case OriginKind.BOOK:
                 return BookCb(id=self.id)
+            case OriginKind.SHELF:
+                return LibCb(v="sh", id=self.id, p=self.page)
+            case OriginKind.STATS:
+                return StatsCb()
             case _:
                 return LibCb(v="home")

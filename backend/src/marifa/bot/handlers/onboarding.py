@@ -30,6 +30,7 @@ from marifa.core.goals import (
     PRESETS_BY_CODE,
     GoalSpec,
     GoalValidationError,
+    allowed_units,
     validate_custom_goal,
 )
 from marifa.core.validation import normalize_display_name, parse_positive_int
@@ -89,7 +90,10 @@ async def go_goal_period(event: Event, state: FSMContext) -> None:
 
 async def go_goal_unit(event: Event, state: FSMContext) -> None:
     await state.set_state(OnboardingSG.goal_unit)
-    await ui.render(event, screens.ask_goal_unit(screens.onb_cb))
+    period = (await state.get_data()).get("goal_period")
+    await ui.render(
+        event, screens.ask_goal_unit(screens.onb_cb, GoalPeriod(period) if period else None)
+    )
 
 
 async def go_goal_target(event: Event, state: FSMContext) -> None:
@@ -290,7 +294,8 @@ async def on_goal_period(callback: CallbackQuery, callback_data: OnbCb, state: F
 
 @router.callback_query(OnboardingSG.goal_unit, _is(Act.UNIT))
 async def on_goal_unit(callback: CallbackQuery, callback_data: OnbCb, state: FSMContext) -> None:
-    if callback_data.val not in {item.value for item in GoalUnit}:
+    period = (await state.get_data()).get("goal_period")
+    if period is None or callback_data.val not in allowed_units(GoalPeriod(period)):
         return
     await state.update_data(goal_unit=callback_data.val)
     await go_goal_target(callback, state)

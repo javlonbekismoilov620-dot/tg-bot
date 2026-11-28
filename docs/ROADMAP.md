@@ -14,13 +14,45 @@
 |---|---|---|---|
 | 1 | Ishlaydigan bot va ro‘yxatdan o‘tish | Onboarding (5 qadam), bosh menyu, profil, sozlamalar, tanga ledgeri + ro‘yxatdan o‘tish bonusi, RBAC, admin statistikasi, Mini App uchun xavfsiz API asosi | ✅ Tayyor |
 | 2 | Kutubxona va qidiruv | Kitoblar, mualliflar, nashriyotlar, teglar; lotin/kirill qidiruvi (pg_trgm); saralashlar; kitob va muallif sahifalari; huquqiy manbalar modeli; boshlang‘ich katalog | ✅ Tayyor |
-| 3 | Javon va statistika | 5 bo‘limli shaxsiy javon, o‘qish jurnali (sahifa/daqiqa), tugatilgan kitobni baholash (1–5), “Ko‘p o‘qilganlar” va “Eng yuqori baholanganlar” saralashlari, haftalik/oylik/yillik statistika, profilda real ko‘rsatkichlar | ⏭ Keyingi |
-| 4 | Marra, tangalar, yutuqlar | “Marralarim” (bir nechta parallel maqsad, progress paneli), davr yakunida mukofot, streak, 10 ta yutuq va badge, XP, kunlik vazifalar, kunlik ishlab topish chegarasi, tanga do‘koni | |
+| 3 | Javon va statistika | 5 bo‘limli shaxsiy javon, o‘qish jurnali (sahifa/daqiqa), tugatilgan kitobni baholash (1–5), “Ko‘p o‘qilganlar” va “Eng yuqori baholanganlar” saralashlari, haftalik/oylik/yillik statistika, profilda real ko‘rsatkichlar | ✅ Tayyor |
+| 4 | Marra, tangalar, yutuqlar | “Marralarim” (bir nechta parallel maqsad, progress paneli), davr yakunida mukofot, streak, 10 ta yutuq va badge, XP, kunlik vazifalar, kunlik ishlab topish chegarasi, tanga do‘koni | ⏭ Keyingi |
 | 5 | Reyting, viktorina, hamjamiyat | Rozilik asosidagi reytinglar, sharhlar va ovozlar, viktorinalar, klublar, marafonlar, shikoyat va moderatsiya, referral tizimi | |
 | 6 | AI tavsiyachi | Provider-agnostik adapter (API kalitlari faqat serverda), 5 savollik suhbat, 3–5 tavsiya + sabab; API bo‘lmasa qoidaviy tavsiyalar | |
 | 7 | Premium Mini App | React + TS + Tailwind + Framer Motion, “Liquid Glass” dizayn tizimi, qorong‘i/yorug‘ rejim, Telegram tema ranglari bilan moslashuv; katalog, javon, profil, statistika grafiklari | |
 | 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova yuklash, nashrlar va “O‘zbek tilidagi kitoblar” katalogi, foydalanuvchilar, tangalar, yutuqlar, viktorinalar, marafonlar, shikoyatlar, xabar tarqatish; Sentry; kesh | |
 | 9 | Testlar, deploy, production | Webhook rejimi, zaxira nusxa va tiklash, yuklama testi, monitoring, deploy qo‘llanmasi | |
+
+---
+
+## Sprint 3 hisoboti — 2026-yil 28-noyabr
+
+### Bajarildi
+* **Shaxsiy javon** (5 bo‘lim): 📖 Hozir o‘qiyapman, 📌 O‘qimoqchiman, ✅ Tugatdim, ⏳ Keyinroq o‘qiyman,
+  ❤️ Sevimlilarim. Kutubxona bosh sahifasi va statistikadan kirish; bo‘lim sahifalari sahifalash bilan.
+* **Kitob kartochkasida javon amallari:** javonga qo‘shish/holatni o‘zgartirish, sevimli,
+  o‘qishni qayd etish, shaxsiy qayd (faqat egasiga ko‘rinadi), 1–5 yulduzli baho (faqat tugatilgan
+  kitobga), tasdiq bilan olib tashlash. Kartochkada: o‘rtacha baho, o‘qiganlar va hozir o‘qiyotganlar.
+* **O‘qish qaydi:** kitob → sahifalar (tugma yoki matn, 1–1000) → vaqt (tugmalar yoki o‘tkazib yuborish).
+  Katalogda yo‘q kitob uchun ham («Boshqa kitob»). Qayd kitobni avtomatik «o‘qiyapman»ga o‘tkazadi.
+* **📊 Statistikam:** hafta / oy / yil / umumiy — sahifalar, vaqt, tugatilgan kitoblar, o‘qilgan kunlar,
+  uzluksiz o‘qish (joriy va eng yaxshi), eng ko‘p o‘qilgan janr, Unicode grafiklar (kunlar,
+  haftalar, oylar), barcha faol maqsadlar progressi. Bo‘sh holatda yo‘l-yo‘riq.
+* **Profil va bosh menyu** endi real ko‘rsatkichlar: o‘qilgan kitoblar, sahifalar, uzluksiz o‘qish,
+  maqsad progressi («Yiliga 12 ta kitob — 4/12»).
+* **Yangi saralashlar:** ✅ Ko‘p o‘qilganlar, ⭐ Eng yuqori baholanganlar — faqat javon ma’lumotidan.
+* **Kunlik maqsad** («Kuniga 30 sahifa»); kunlik maqsad faqat sahifalarda.
+* **Domen hodisalari** (kitob tugatildi, o‘qish qayd etildi, qayd yozildi) — Sprint 4 gamifikatsiyasi
+  shu hodisalarga ulanadi.
+* **API:** `GET /shelf`, `PUT/DELETE /shelf/{book_id}`, `POST /reading-logs`, `GET /stats`;
+  kitob sahifasida baholar va foydalanuvchining javon holati.
+* Migratsiya `0003`: `shelf_entries`, `reading_logs` (DB darajasida chegaralar: sahifa ≤ 1000,
+  vaqt ≤ 600 daqiqa, baho 1–5, bitta kitob — bitta yozuv).
+* 185 ta test (+19).
+
+### Testlar topgan va tuzatilgan xatolar
+* Kitob javonga to‘g‘ridan-to‘g‘ri «✅ Tugatdim» holatida qo‘shilganda tugatilgan sana va
+  «kitob tugatildi» hodisasi yo‘qolardi — statistika, maqsad va mukofotlar uni ko‘rmasdi.
+* `profile()` ichida o‘zgaruvchi nomi to‘qnashuvi (daraja progressi maqsad progressini yashirardi).
 
 ---
 

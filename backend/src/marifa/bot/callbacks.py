@@ -70,6 +70,28 @@ class SearchCb(CallbackData, prefix="sr"):
     p: int = 0
 
 
+class ShelfCb(CallbackData, prefix="sh"):
+    """Kitob kartochkasidagi javon amallari. `o` — kartochka qayerdan ochilgani."""
+
+    a: str
+    b: int
+    v: str = ""
+    o: str = ""
+
+
+class LogCb(CallbackData, prefix="lg"):
+    """O‘qish qaydi: `pick` (kitob tanlash), `start`, `pg` (sahifa), `min` (daqiqa)."""
+
+    a: str
+    b: int = 0
+    v: str = ""
+    o: str = ""
+
+
+class StatsCb(CallbackData, prefix="st"):
+    r: str = "week"
+
+
 class Act(StrEnum):
     """Onboarding va sozlamalardagi umumiy harakatlar."""
 

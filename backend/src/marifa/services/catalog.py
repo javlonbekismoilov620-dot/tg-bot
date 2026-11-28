@@ -30,6 +30,8 @@ from marifa.db.models import (
     BookView,
     Category,
     SearchQuery,
+    ShelfEntry,
+    ShelfStatus,
 )
 
 PAGE_SIZE = 8
@@ -38,12 +40,17 @@ SEARCH_MIN_LENGTH = 2
 SEARCH_MAX_LENGTH = 64
 #: pg_trgm `word_similarity` chegarasi: “qodiry” → “Qodiriy”, “dostoevskiy” → “Dostoyevskiy”.
 SIMILARITY_THRESHOLD = 0.55
+#: “Eng yuqori baholanganlar”ga kirish uchun minimal baholar soni (bitta baho bilan cho‘qqiga
+#: chiqib qolmaslik uchun platforma o‘sishi bilan oshiriladi).
+MIN_RATINGS_FOR_TOP = 1
 
 
 class BookSort(StrEnum):
     NEW = "new"
     POPULAR = "popular"
     TRENDING = "trending"
+    MOST_READ = "most_read"
+    TOP_RATED = "top_rated"
 
 
 @dataclass(frozen=True, slots=True)
@@ -155,6 +162,31 @@ async def list_books(
     stmt = select(Book).where(Book.is_published)
     if sort is BookSort.NEW:
         stmt = stmt.order_by(Book.created_at.desc(), Book.id.desc())
+    elif sort is BookSort.MOST_READ:
+        readers = (
+            select(ShelfEntry.book_id, func.count(ShelfEntry.id).label("readers"))
+            .where(ShelfEntry.status == ShelfStatus.FINISHED)
+            .group_by(ShelfEntry.book_id)
+            .subquery()
+        )
+        stmt = stmt.join(readers, readers.c.book_id == Book.id).order_by(
+            readers.c.readers.desc(), Book.title
+        )
+    elif sort is BookSort.TOP_RATED:
+        ratings = (
+            select(
+                ShelfEntry.book_id,
+                func.avg(ShelfEntry.rating).label("avg"),
+                func.count(ShelfEntry.rating).label("votes"),
+            )
+            .where(ShelfEntry.rating.is_not(None))
+            .group_by(ShelfEntry.book_id)
+            .having(func.count(ShelfEntry.rating) >= MIN_RATINGS_FOR_TOP)
+            .subquery()
+        )
+        stmt = stmt.join(ratings, ratings.c.book_id == Book.id).order_by(
+            ratings.c.avg.desc(), ratings.c.votes.desc(), Book.title
+        )
     else:
         since = today - timedelta(days=TRENDING_DAYS - 1) if sort is BookSort.TRENDING else None
         viewers = _viewers(since)

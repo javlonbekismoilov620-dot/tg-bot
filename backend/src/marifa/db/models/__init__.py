@@ -17,6 +17,7 @@ from marifa.db.models.catalog import (
 from marifa.db.models.category import Category
 from marifa.db.models.coin import CoinTransaction
 from marifa.db.models.goal import ReadingGoal
+from marifa.db.models.reading import ReadingLog, ShelfEntry, ShelfStatus
 from marifa.db.models.user import AccountTombstone, User, UserFavoriteCategory
 
 __all__ = [
@@ -33,7 +34,10 @@ __all__ = [
     "CoinTransaction",
     "Publisher",
     "ReadingGoal",
+    "ReadingLog",
     "SearchQuery",
+    "ShelfEntry",
+    "ShelfStatus",
     "SourceKind",
     "Tag",
     "User",

@@ -43,6 +43,7 @@ class ReadingInterest(StrEnum):
 
 
 class GoalPeriod(StrEnum):
+    DAY = "day"
     WEEK = "week"
     MONTH = "month"
     YEAR = "year"

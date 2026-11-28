@@ -82,6 +82,14 @@ class BookDetailOut(BookSummaryOut):
     tags: list[str]
     sources: list[SourceOut]
     viewers: int
+    readers: int = 0
+    reading_now: int = 0
+    rating_avg: float | None = None
+    rating_count: int = 0
+    my_status: str | None = None
+    my_rating: int | None = None
+    my_favorite: bool = False
+    my_current_page: int = 0
 
 
 class AuthorOut(BaseModel):
@@ -118,3 +126,69 @@ class AuthorPageOut(BaseModel):
 
 class CategoryWithCountOut(CategoryOut):
     book_count: int
+
+
+class ShelfEntryOut(BaseModel):
+    book: BookSummaryOut
+    status: str
+    is_favorite: bool
+    current_page: int
+    rating: int | None
+    note: str | None
+    started_at: datetime | None
+    finished_at: datetime | None
+
+
+class ShelfPageOut(BaseModel):
+    items: list[ShelfEntryOut]
+    page: int
+    pages: int
+    total: int
+    counts: dict[str, int]
+
+
+class ShelfUpdateIn(BaseModel):
+    status: str | None = None
+    is_favorite: bool | None = None
+    rating: int | None = None
+    note: str | None = None
+
+
+class ReadingLogIn(BaseModel):
+    book_id: int | None = None
+    pages: int = 0
+    minutes: int = 0
+
+
+class ReadingLogOut(BaseModel):
+    pages_today: int
+    notices: list[str]
+
+
+class GoalProgressOut(BaseModel):
+    period: str
+    unit: str
+    target: int
+    current: int
+    percent: int
+    done: bool
+
+
+class StreakOut(BaseModel):
+    current: int
+    best: int
+    read_today: bool
+
+
+class StatsOut(BaseModel):
+    range: str
+    start: str | None
+    end: str | None
+    pages: int
+    minutes: int
+    books_finished: int
+    reading_days: int
+    top_category: str | None
+    streak: StreakOut
+    series: list[int]
+    goals: list[GoalProgressOut]

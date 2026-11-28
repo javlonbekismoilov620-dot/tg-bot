@@ -11,10 +11,15 @@ Development rejimida interaktiv hujjat: `http://localhost:8000/docs` (production
 | GET | `/health/ready` | ochiq | DB ulanishi tekshiruvi (503 — tayyor emas) |
 | GET | `/api/v1/me` | foydalanuvchi | Profil: ism, daraja, tangalar, qiziqishlar, janrlar, maqsad, maxfiylik. Birinchi kirishda foydalanuvchi ro‘yxatga olinadi |
 | GET | `/api/v1/categories` | ochiq | Faol janrlar va ulardagi kitoblar soni |
-| GET | `/api/v1/books` | ochiq | `q` (qidiruv, lotin/kirill), `category`, `sort=new\|popular\|trending`, `page`, `page_size ≤ 50` |
+| GET | `/api/v1/books` | ochiq | `q` (qidiruv, lotin/kirill), `category`, `sort=new\|popular\|trending\|most_read\|top_rated`, `page`, `page_size ≤ 50` |
 | GET | `/api/v1/books/{id}` | ochiq / foydalanuvchi | Kitob sahifasi; avtorizatsiya bo‘lsa ko‘rish qayd etiladi (noto‘g‘ri initData → 401) |
 | GET | `/api/v1/authors` | ochiq | Mualliflar (alifbo bo‘yicha, kitoblar soni bilan) |
 | GET | `/api/v1/authors/{id}` | ochiq | Muallif va uning kitoblari |
+| GET | `/api/v1/shelf?section=` | foydalanuvchi | Javon bo‘limi (`reading`, `want`, `finished`, `later`, `favorites`) + bo‘limlar soni |
+| PUT | `/api/v1/shelf/{book_id}` | foydalanuvchi | `status`, `is_favorite`, `rating` (1–5, tugatilganda), `note` |
+| DELETE | `/api/v1/shelf/{book_id}` | foydalanuvchi | Javondan olib tashlash |
+| POST | `/api/v1/reading-logs` | foydalanuvchi | `book_id?`, `pages` (≤1000), `minutes` (≤600) |
+| GET | `/api/v1/stats?range=week\|month\|year\|all` | foydalanuvchi | Statistika, grafik qatori, seriya, maqsadlar progressi |
 | GET | `/api/v1/admin/stats` | admin+ | Platforma ko‘rsatkichlari |
 
 Xatolar: `401` — initData yo‘q, imzo noto‘g‘ri yoki muddati o‘tgan; `403` — hisob cheklangan
@@ -25,7 +30,6 @@ yoki rol yetarli emas.
 | Sprint | Endpointlar |
 |---|---|
 | 1→3 | `PATCH /me` (ism, qiziqishlar, janrlar, maxfiylik), `POST /me/onboarding`, `DELETE /me` |
-| 3 | `sort=most_read\|top_rated`, `GET/POST/PATCH/DELETE /shelf`, `POST /reading-logs`, `GET /stats?range=week\|month\|year`, `GET/POST /notes` |
 | 4 | `GET/POST/PATCH /goals`, `GET /coins`, `GET /coins/transactions?cursor=`, `GET /achievements`, `GET /tasks/today`, `GET /shop`, `POST /shop/{item}/purchase` |
 | 5 | `GET /leaderboards/{period}/{metric}`, `GET/POST /books/{id}/reviews`, `POST /reviews/{id}/vote`, `POST /reports`, `GET /quizzes/today`, `POST /quizzes/{id}/attempts`, `GET/POST /clubs`, `POST /clubs/{id}/join` |
 | 6 | `POST /recommendations` (javoblar → 3–5 kitob + sabab) |

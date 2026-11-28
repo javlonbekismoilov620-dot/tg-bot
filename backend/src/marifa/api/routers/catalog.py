@@ -21,7 +21,7 @@ from marifa.api.schemas import (
 )
 from marifa.core.timeutils import local_today
 from marifa.db.models import Book
-from marifa.services import catalog, users
+from marifa.services import catalog, shelf, users
 from marifa.services.catalog import BookSort
 
 router = APIRouter(prefix="/api/v1", tags=["catalog"])
@@ -56,7 +56,7 @@ async def list_books(
     settings: SettingsDep,
     q: Annotated[str | None, Query(max_length=catalog.SEARCH_MAX_LENGTH)] = None,
     category: int | None = None,
-    sort: Literal["new", "popular", "trending"] = "new",
+    sort: Literal["new", "popular", "trending", "most_read", "top_rated"] = "new",
     page: Annotated[int, Query(ge=0, le=10_000)] = 0,
     page_size: Annotated[int, Query(ge=1, le=50)] = 20,
 ) -> BookPageOut:
@@ -94,6 +94,8 @@ async def read_book(
             session, user_id=current.user.id, book_id=book.id, today=local_today(settings.tz)
         )
     summary = _summary(book)
+    stats = await shelf.book_reader_stats(session, book.id)
+    entry = await shelf.get_entry(session, current.user.id, book.id) if current else None
     return BookDetailOut(
         **summary.model_dump(),
         original_title=book.original_title,
@@ -110,6 +112,14 @@ async def read_book(
             SourceOut(kind=s.kind, label=s.label, url=s.url) for s in catalog.active_sources(book)
         ],
         viewers=await catalog.book_viewers(session, book.id),
+        readers=stats.readers,
+        reading_now=stats.reading_now,
+        rating_avg=round(stats.rating_avg, 2) if stats.rating_avg is not None else None,
+        rating_count=stats.rating_count,
+        my_status=entry.status if entry else None,
+        my_rating=entry.rating if entry else None,
+        my_favorite=entry.is_favorite if entry else False,
+        my_current_page=entry.current_page if entry else 0,
     )
 
 

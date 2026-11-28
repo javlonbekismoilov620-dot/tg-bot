@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
-from aiogram.types import CallbackQuery
+from aiogram.types import CallbackQuery, Message
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from marifa.bot import texts, ui
@@ -15,13 +15,19 @@ from marifa.bot.views import library as views
 from marifa.config import Settings
 from marifa.core.timeutils import local_today
 from marifa.db.models import User
-from marifa.services import catalog, users
+from marifa.services import catalog, shelf, users
 from marifa.services.catalog import BookSort
 
 router = Router(name="library")
 router.callback_query.filter(OnboardedFilter())
 
-_SORTS = {"new": BookSort.NEW, "pop": BookSort.POPULAR, "trend": BookSort.TRENDING}
+_SORTS = {
+    "new": BookSort.NEW,
+    "pop": BookSort.POPULAR,
+    "trend": BookSort.TRENDING,
+    "read": BookSort.MOST_READ,
+    "rated": BookSort.TOP_RATED,
+}
 
 
 async def show_library(callback: CallbackQuery, user: User, session: AsyncSession) -> None:
@@ -74,30 +80,55 @@ async def on_authors(callback: CallbackQuery, callback_data: LibCb, session: Asy
     await ui.render(callback, views.authors_list(page))
 
 
+async def show_book(
+    event: CallbackQuery | Message,
+    *,
+    user: User,
+    session: AsyncSession,
+    settings: Settings,
+    book_id: int,
+    origin: Origin,
+    notice: str | None = None,
+    record_view: bool = False,
+) -> None:
+    """Kitob kartochkasi (javon holati, baholar va qonuniy manbalar bilan)."""
+    book = await catalog.get_book(session, book_id)
+    if book is None:
+        await ui.render(event, views.not_found(texts.BOOK_NOT_FOUND))
+        return
+    if record_view:
+        await catalog.record_view(
+            session, user_id=user.id, book_id=book.id, today=local_today(settings.tz)
+        )
+    screen = views.book_card(
+        book,
+        viewers=await catalog.book_viewers(session, book.id),
+        sources=catalog.active_sources(book),
+        origin=origin,
+        entry=await shelf.get_entry(session, user.id, book.id),
+        readers=await shelf.book_reader_stats(session, book.id),
+    )
+    await ui.render(event, ui.with_notice(screen, notice) if notice else screen)
+
+
 @router.callback_query(BookCb.filter())
 async def on_book(
     callback: CallbackQuery,
     callback_data: BookCb,
+    state: FSMContext,
     user: User,
     session: AsyncSession,
     settings: Settings,
 ) -> None:
-    book = await catalog.get_book(session, callback_data.id)
-    if book is None:
-        await ui.render(callback, views.not_found(texts.BOOK_NOT_FOUND))
-        return
-    await catalog.record_view(
-        session, user_id=user.id, book_id=book.id, today=local_today(settings.tz)
-    )
-    viewers = await catalog.book_viewers(session, book.id)
-    await ui.render(
+    await state.clear()
+    await show_book(
         callback,
-        views.book_card(
-            book,
-            viewers=viewers,
-            sources=catalog.active_sources(book),
-            origin=Origin.decode(callback_data.o),
-        ),
+        user=user,
+        session=session,
+        settings=settings,
+        book_id=callback_data.id,
+        origin=Origin.decode(callback_data.o),
+        record_view=True,
     )
 
 

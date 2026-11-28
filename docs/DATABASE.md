@@ -152,6 +152,16 @@ mos → o‘xshashlik → alifbo.
 **Mashhurlik.** `book_views` — foydalanuvchi + kitob + kun bo‘yicha bitta yozuv. “Eng
 mashhurlari” — noyob kitobxonlar (barcha vaqt), “Trenddagi” — so‘nggi 7 kun.
 
+### Javon va o‘qish jurnali (Sprint 3)
+
+| Jadval | Asosiy maydonlar | Cheklovlar |
+|---|---|---|
+| `shelf_entries` | `user_id`, `book_id`, `status` (want/reading/finished/later), `is_favorite`, `current_page`, `rating`, `note`, `started_at`, `finished_at` | UNIQUE(user, book), baho 1–5, holat ro‘yxatdan |
+| `reading_logs` | `user_id`, `book_id?`, `logged_on`, `pages`, `minutes` | sahifa 0–1000, daqiqa 0–600, bo‘sh qayd yo‘q |
+
+Statistika va maqsad progressi shu ikki jadvaldan Toshkent vaqti bo‘yicha hisoblanadi
+(`services/reading_stats.py`): hafta — dushanbadan, davr kaliti — `2026-W48`, `2026-11`, `2026`.
+
 ### Muhim cheklovlar
 
 | Cheklov | Maqsadi |
@@ -170,7 +180,6 @@ mashhurlari” — noyob kitobxonlar (barcha vaqt), “Trenddagi” — so‘ngg
 
 | Sprint | Jadvallar |
 |---|---|
-| 3 — Javon va statistika | `shelf_entries` (holat: o‘qimoqchiman / o‘qiyapman / tugatdim / keyinroq; sevimli; joriy sahifa; baho 1–5), `reading_logs` (sana, sahifa, daqiqa), `notes` |
 | 4 — Gamifikatsiya | `achievements`, `user_achievements`, `goal_periods` (bajarilgan davrlar), `xp_events`, `daily_tasks`, `user_task_completions`, `shop_items`, `purchases` |
 | 5 — Hamjamiyat | `reviews`, `review_votes`, `quizzes`, `quiz_questions`, `quiz_options`, `quiz_attempts`, `clubs`, `club_members`, `marathons`, `marathon_participants`, `reports`, `moderation_actions`, `referrals` |
 | 6 — AI | `recommendation_requests`, `recommendation_items` (sabab bilan), `ai_provider_usage` |

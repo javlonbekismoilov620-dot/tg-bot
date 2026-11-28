@@ -27,7 +27,6 @@ UPCOMING_SECTIONS = frozenset(
         Section.RECOMMEND,
         Section.GOALS,
         Section.ACHIEVEMENTS,
-        Section.STATS,
         Section.READERS,
     }
 )

@@ -51,3 +51,12 @@ async def clear_goal(session: AsyncSession, user_id: int) -> None:
         .values(is_active=False, archived_at=utcnow())
     )
     await session.flush()
+
+
+async def list_active(session: AsyncSession, user_id: int) -> list[ReadingGoal]:
+    """Barcha faol maqsadlar: avval kunlik, keyin haftalik, oylik, yillik."""
+    order = {"day": 0, "week": 1, "month": 2, "year": 3}
+    result = await session.execute(
+        select(ReadingGoal).where(ReadingGoal.user_id == user_id, ReadingGoal.is_active)
+    )
+    return sorted(result.scalars().all(), key=lambda g: (order.get(g.period, 9), g.unit, g.id))

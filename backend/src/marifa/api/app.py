@@ -9,7 +9,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from marifa import __version__
-from marifa.api.routers import admin, catalog, health, me
+from marifa.api.routers import admin, catalog, health, me, reading
 from marifa.config import Settings, get_settings
 from marifa.db.session import create_engine, create_sessionmaker
 from marifa.logging import setup_logging
@@ -58,5 +58,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router)
     app.include_router(me.router)
     app.include_router(catalog.router)
+    app.include_router(reading.router)
     app.include_router(admin.router)
     return app

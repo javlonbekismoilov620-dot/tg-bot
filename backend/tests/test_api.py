@@ -1,30 +1,11 @@
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
-
 import httpx
-import pytest_asyncio
-from fastapi import FastAPI
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from marifa.api.app import create_app
-from marifa.config import Settings
 from marifa.db.models import User
 from tests.test_telegram_auth import make_init_data
-
-
-@pytest_asyncio.fixture(loop_scope="session")
-async def client(
-    settings: Settings, sessionmaker: async_sessionmaker[AsyncSession]
-) -> AsyncIterator[httpx.AsyncClient]:
-    app: FastAPI = create_app(settings)
-    # lifespan o‘rniga test DB’siga ulangan holatni beramiz
-    app.state.settings = settings
-    app.state.sessionmaker = sessionmaker
-    transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
-        yield c
 
 
 def auth(user_id: int = 777) -> dict[str, str]:

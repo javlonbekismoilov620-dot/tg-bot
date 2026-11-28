@@ -13,8 +13,9 @@ from marifa.bot.keyboards.common import builder, button, nav_row
 from marifa.bot.nav import Origin, OriginKind
 from marifa.bot.views.format import e, format_number
 from marifa.bot.views.screens import Screen
-from marifa.db.models import Author, Book, BookSource, Category
+from marifa.db.models import Author, Book, BookSource, Category, ShelfEntry
 from marifa.services.catalog import AuthorRow, LibraryOverview, Page
+from marifa.services.shelf import BookReaderStats
 
 BUTTON_MAX = 56
 
@@ -67,9 +68,13 @@ def library_home(
         kb.row(*nav_row())
         return Screen(texts.LIBRARY_EMPTY, kb.as_markup())
 
+    kb.row(button(texts.BTN_MY_SHELF, LibCb(v="shelf")))
     kb.row(button(texts.BTN_NEW, LibCb(v="new")), button(texts.BTN_POPULAR, LibCb(v="pop")))
     kb.row(
-        button(texts.BTN_TRENDING, LibCb(v="trend")), button(texts.BTN_AUTHORS, LibCb(v="authors"))
+        button(texts.BTN_TRENDING, LibCb(v="trend")), button(texts.BTN_MOST_READ, LibCb(v="read"))
+    )
+    kb.row(
+        button(texts.BTN_TOP_RATED, LibCb(v="rated")), button(texts.BTN_AUTHORS, LibCb(v="authors"))
     )
 
     visible = [c for c in categories if counts.get(c.id)]
@@ -141,6 +146,8 @@ _COLLECTION_ORIGINS = {
     "new": OriginKind.NEW,
     "pop": OriginKind.POPULAR,
     "trend": OriginKind.TRENDING,
+    "read": OriginKind.MOST_READ,
+    "rated": OriginKind.TOP_RATED,
 }
 
 
@@ -179,7 +186,17 @@ def authors_list(page: Page[AuthorRow]) -> Screen:
 # ───────────────────────────── Kitob va muallif sahifalari ─────────────────────────────
 
 
-def book_card(book: Book, *, viewers: int, sources: Sequence[BookSource], origin: Origin) -> Screen:
+def book_card(
+    book: Book,
+    *,
+    viewers: int,
+    sources: Sequence[BookSource],
+    origin: Origin,
+    entry: ShelfEntry | None = None,
+    readers: BookReaderStats | None = None,
+) -> Screen:
+    from marifa.bot.views.reading import readers_line, shelf_block, shelf_buttons
+
     facts: list[str] = []
     if book.categories:
         facts.append(
@@ -214,11 +231,15 @@ def book_card(book: Book, *, viewers: int, sources: Sequence[BookSource], origin
             if book.tags
             else ""
         ),
-        viewers=texts.BOOK_VIEWERS.format(count=format_number(viewers)) if viewers else "",
+        viewers=(texts.BOOK_VIEWERS.format(count=format_number(viewers)) if viewers else "")
+        + readers_line(readers)
+        + shelf_block(entry, book),
         sources_note=texts.BOOK_HAS_SOURCES if sources else texts.BOOK_NO_SOURCES,
     )
 
     kb = builder()
+    for row in shelf_buttons(book, entry, origin):
+        kb.row(*row)
     for source in sources:
         template = texts.SOURCE_BUTTONS.get(source.kind, "{label}")
         kb.row(

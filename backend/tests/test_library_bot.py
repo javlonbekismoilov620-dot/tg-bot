@@ -29,8 +29,9 @@ async def test_library_home(harness: BotHarness) -> None:
     assert "49 ta kitob  ·  42 ta muallif" in text
     labels = h.labels(UID)
     # onboarding’da tanlangan janrlar (Badiiy adabiyot, Tarix) birinchi o‘rinda va ⭐ bilan
-    genre_labels = [label for label in labels if label.startswith(("⭐", "📖", "🇺🇿", "🌍"))]
-    assert genre_labels[:2] == ["⭐ Badiiy adabiyot", "⭐ Tarix"]
+    genres = labels[labels.index(texts.BTN_AUTHORS) + 1 :]
+    assert genres[:3] == ["⭐ Badiiy adabiyot", "⭐ Tarix", "🇺🇿 O‘zbek adabiyoti"]
+    assert labels[0] == texts.BTN_MY_SHELF
     assert texts.BTN_SEARCH in labels and texts.BTN_HOME in labels
 
 

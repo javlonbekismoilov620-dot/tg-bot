@@ -19,7 +19,12 @@ from marifa.bot.views import screens
 from marifa.config import Settings
 from marifa.core.catalog import MAX_FAVORITE_CATEGORIES, MIN_FAVORITE_CATEGORIES
 from marifa.core.enums import GoalPeriod, GoalUnit, ReadingInterest
-from marifa.core.goals import PRESETS_BY_CODE, GoalValidationError, validate_custom_goal
+from marifa.core.goals import (
+    PRESETS_BY_CODE,
+    GoalValidationError,
+    allowed_units,
+    validate_custom_goal,
+)
 from marifa.core.validation import parse_positive_int
 from marifa.db.models import User
 from marifa.logging import get_logger
@@ -262,14 +267,15 @@ async def on_goal_period(callback: CallbackQuery, callback_data: SetCb, state: F
         return
     await state.update_data(goal_period=callback_data.val)
     await state.set_state(SettingsSG.goal_unit)
-    await ui.render(callback, screens.ask_goal_unit(screens.set_cb))
+    await ui.render(callback, screens.ask_goal_unit(screens.set_cb, GoalPeriod(callback_data.val)))
 
 
 @router.callback_query(SettingsSG.goal_unit, _is(Act.UNIT))
 async def on_goal_unit(callback: CallbackQuery, callback_data: SetCb, state: FSMContext) -> None:
-    if callback_data.val not in {item.value for item in GoalUnit}:
-        return
     data = await state.get_data()
+    period = data.get("goal_period")
+    if period is not None and callback_data.val not in allowed_units(GoalPeriod(period)):
+        return
     if data.get("goal_period") is None:
         await state.set_state(SettingsSG.goal_period)
         await ui.render(callback, screens.ask_goal_period(screens.set_cb))
@@ -325,7 +331,10 @@ async def on_goal_back(
         await ui.render(callback, screens.ask_goal_period(screens.set_cb))
     elif callback_data.val == "goal_unit":
         await state.set_state(SettingsSG.goal_unit)
-        await ui.render(callback, screens.ask_goal_unit(screens.set_cb))
+        period = (await state.get_data()).get("goal_period")
+        await ui.render(
+            callback, screens.ask_goal_unit(screens.set_cb, GoalPeriod(period) if period else None)
+        )
     else:
         await state.set_state(SettingsSG.goal)
         await ui.render(

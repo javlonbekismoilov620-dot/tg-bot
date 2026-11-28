@@ -35,6 +35,7 @@ PRESETS_BY_CODE: dict[str, GoalPreset] = {preset.code: preset for preset in GOAL
 
 #: Shaxsiy maqsad uchun ruxsat etilgan oraliqlar (real hayotga mos chegaralar).
 TARGET_LIMITS: dict[tuple[GoalPeriod, GoalUnit], tuple[int, int]] = {
+    (GoalPeriod.DAY, GoalUnit.PAGES): (5, 500),
     (GoalPeriod.WEEK, GoalUnit.BOOKS): (1, 10),
     (GoalPeriod.MONTH, GoalUnit.BOOKS): (1, 30),
     (GoalPeriod.YEAR, GoalUnit.BOOKS): (1, 365),
@@ -42,6 +43,11 @@ TARGET_LIMITS: dict[tuple[GoalPeriod, GoalUnit], tuple[int, int]] = {
     (GoalPeriod.MONTH, GoalUnit.PAGES): (10, 12_000),
     (GoalPeriod.YEAR, GoalUnit.PAGES): (100, 150_000),
 }
+
+
+def allowed_units(period: GoalPeriod) -> tuple[GoalUnit, ...]:
+    """Kunlik maqsad faqat sahifalarda (kuniga kitob — real maqsad emas)."""
+    return tuple(unit for unit in GoalUnit if (period, unit) in TARGET_LIMITS)
 
 
 class GoalValidationError(ValueError):
@@ -52,6 +58,8 @@ class GoalValidationError(ValueError):
 
 
 def validate_custom_goal(period: GoalPeriod, unit: GoalUnit, target: int) -> GoalSpec:
+    if (period, unit) not in TARGET_LIMITS:
+        raise GoalValidationError(0, 0)
     low, high = TARGET_LIMITS[(period, unit)]
     if not low <= target <= high:
         raise GoalValidationError(low, high)

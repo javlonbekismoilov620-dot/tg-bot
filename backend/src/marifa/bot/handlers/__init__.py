@@ -15,9 +15,12 @@ from marifa.bot.handlers import (
     menu,
     onboarding,
     profile,
+    reading_log,
     search,
     settings,
+    shelf,
     start,
+    stats,
 )
 
 
@@ -33,6 +36,9 @@ def build_root_router() -> Router:
         admin.router,
         menu.router,
         library.router,
+        shelf.router,
+        reading_log.router,
+        stats.router,
         profile.router,
         coins.router,
         settings.router,

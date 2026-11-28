@@ -23,3 +23,12 @@ class SettingsSG(StatesGroup):
     goal_period = State()
     goal_unit = State()
     goal_target = State()
+
+
+class ShelfSG(StatesGroup):
+    note = State()
+
+
+class LogSG(StatesGroup):
+    pages = State()
+    minutes = State()

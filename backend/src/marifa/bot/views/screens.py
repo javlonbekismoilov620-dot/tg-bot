@@ -18,6 +18,7 @@ from marifa.bot.views.format import (
     format_number,
     genres_text,
     goal_or_empty,
+    goal_text,
     interests_text,
     privacy_line,
     progress_bar,
@@ -31,6 +32,7 @@ from marifa.core.goals import TARGET_LIMITS
 from marifa.core.levels import level_for_xp
 from marifa.core.timeutils import format_uz_date, format_uz_short, part_of_day
 from marifa.db.models import Category, CoinTransaction, ReadingGoal, User
+from marifa.services.reading_stats import GoalProgress, Totals
 from marifa.services.stats import PlatformStats
 
 
@@ -129,14 +131,15 @@ def ask_goal_period(factory: MakeCb) -> Screen:
     )
 
 
-def ask_goal_unit(factory: MakeCb) -> Screen:
+def ask_goal_unit(factory: MakeCb, period: GoalPeriod | None = None) -> Screen:
     return Screen(
         texts.ASK_GOAL_UNIT,
-        pickers.unit_keyboard(factory, back=factory(Act.BACK, "goal_period")),
+        pickers.unit_keyboard(factory, back=factory(Act.BACK, "goal_period"), period=period),
     )
 
 
 _TARGET_EXAMPLES: dict[tuple[GoalPeriod, GoalUnit], int] = {
+    (GoalPeriod.DAY, GoalUnit.PAGES): 20,
     (GoalPeriod.WEEK, GoalUnit.BOOKS): 1,
     (GoalPeriod.MONTH, GoalUnit.BOOKS): 3,
     (GoalPeriod.YEAR, GoalUnit.BOOKS): 20,
@@ -204,9 +207,22 @@ SECTION_TITLES: dict[Section, str] = {
 }
 
 
-def main_menu(user: User, goal: ReadingGoal | None, now: datetime, tz: ZoneInfo) -> Screen:
+def goal_with_progress(progress: GoalProgress) -> str:
+    goal = progress.goal
+    return texts.GOAL_WITH_PROGRESS.format(
+        goal=goal_text(goal.period, goal.unit, goal.target),
+        current=format_number(progress.current),
+        target=format_number(progress.target),
+    )
+
+
+def main_menu(
+    user: User, progress: GoalProgress | None, now: datetime, tz: ZoneInfo, extra: str = ""
+) -> Screen:
     level = level_for_xp(user.xp).level
-    goal_line = texts.MAIN_MENU_GOAL_LINE.format(goal=goal_or_empty(goal)) if goal else ""
+    goal_line = (
+        texts.MAIN_MENU_GOAL_LINE.format(goal=goal_with_progress(progress)) if progress else ""
+    ) + extra
     text = texts.MAIN_MENU.format(
         greeting=texts.GREETINGS[part_of_day(now, tz)],
         name=e(user.name),
@@ -230,7 +246,13 @@ def upcoming(section: Section) -> Screen:
 
 
 def profile(
-    user: User, goal: ReadingGoal | None, categories: Sequence[Category], tz: ZoneInfo
+    user: User,
+    goal_progress: GoalProgress | None,
+    categories: Sequence[Category],
+    tz: ZoneInfo,
+    *,
+    totals: Totals,
+    streak: int,
 ) -> Screen:
     progress = level_for_xp(user.xp)
     if progress.next_level is None:
@@ -249,7 +271,12 @@ def profile(
         xp=format_number(progress.xp),
         next_level=next_level,
         coins=format_number(user.coin_balance),
-        goal=goal_or_empty(goal),
+        reading=texts.PROFILE_READING.format(
+            books=format_number(totals.books_finished),
+            pages=format_number(totals.pages),
+            streak=streak,
+        ),
+        goal=goal_with_progress(goal_progress) if goal_progress else texts.GOAL_NOT_SET,
         genres=genres_text(categories),
         interests=interests_text(user.interests),
         privacy=privacy_line(user.is_profile_public),
