@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timedelta
 from enum import StrEnum
 
 from sqlalchemy import delete, func, select
@@ -91,14 +91,27 @@ async def set_status(
     if status is ShelfStatus.READING and entry.started_at is None:
         entry.started_at = now
     if status is ShelfStatus.FINISHED and previous != ShelfStatus.FINISHED:
+        entry.verified = await _has_reading_evidence(session, entry, now)
         entry.finished_at = now
         entry.started_at = entry.started_at or now
         if book.page_count:
             entry.current_page = book.page_count
         # Mukofot idempotent — qayta “tugatish” ikkinchi marta mukofot bermaydi.
-        events.append(BookFinished(user_id=user_id, book_id=book_id))
+        events.append(BookFinished(user_id=user_id, book_id=book_id, verified=entry.verified))
     await session.flush()
     return ShelfChange(entry=entry, events=events)
+
+
+async def _has_reading_evidence(session: AsyncSession, entry: ShelfEntry, now: datetime) -> bool:
+    """O‘qish dalili: shu kitob bo‘yicha qayd yoki kamida 1 kun “o‘qiyapman” holatida bo‘lgani."""
+    if entry.started_at is not None and now - entry.started_at >= timedelta(days=1):
+        return True
+    logs = await session.scalar(
+        select(func.count(ReadingLog.id)).where(
+            ReadingLog.user_id == entry.user_id, ReadingLog.book_id == entry.book_id
+        )
+    )
+    return bool(logs)
 
 
 async def toggle_favorite(session: AsyncSession, *, user_id: int, book_id: int) -> ShelfEntry:
@@ -168,12 +181,15 @@ async def log_reading(
         new_page = entry.current_page + pages
         entry.current_page = min(new_page, book.page_count) if book.page_count else new_page
 
-    session.add(
-        ReadingLog(user_id=user_id, book_id=book_id, logged_on=today, pages=pages, minutes=minutes)
+    log = ReadingLog(
+        user_id=user_id, book_id=book_id, logged_on=today, pages=pages, minutes=minutes
     )
+    session.add(log)
     await session.flush()
     events.append(
-        ReadingLogged(user_id=user_id, book_id=book_id, day=today, pages=pages, minutes=minutes)
+        ReadingLogged(
+            user_id=user_id, book_id=book_id, day=today, pages=pages, minutes=minutes, log_id=log.id
+        )
     )
     return ShelfChange(entry=entry, events=events)
 

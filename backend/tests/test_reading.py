@@ -118,9 +118,9 @@ async def test_log_reading_moves_book_to_reading(session: AsyncSession) -> None:
     )
     assert change.entry is not None and change.entry.status == "reading"
     assert change.entry.current_page == 25
-    assert change.events == [
-        ReadingLogged(user_id=user.id, book_id=sarob, day=TODAY, pages=25, minutes=30)
-    ]
+    [event] = change.events
+    assert isinstance(event, ReadingLogged) and event.log_id > 0
+    assert (event.book_id, event.day, event.pages, event.minutes) == (sarob, TODAY, 25, 30)
     # Katalogda yo‘q kitob uchun ham qayd
     await shelf.log_reading(
         session, user_id=user.id, book_id=None, pages=10, minutes=0, today=TODAY
@@ -215,14 +215,23 @@ async def test_goal_progress_books_and_pages(session: AsyncSession) -> None:
     books_goal = await goals.set_main_goal(
         session, user.id, GoalSpec(GoalPeriod.YEAR, GoalUnit.BOOKS, 12)
     )
-    for slug in ("sarob", "xamsa", "shum-bola"):
-        await shelf.set_status(
-            session, user_id=user.id, book_id=await book_id(session, slug),
-            status=ShelfStatus.FINISHED,
-        )  # fmt: skip
     from marifa.core.timeutils import local_today
 
     today = local_today(TZ)
+    for slug in ("sarob", "xamsa", "shum-bola"):
+        bid = await book_id(session, slug)
+        # O‘qish dalili (qayd) bor kitoblargina marraga kiradi
+        await shelf.log_reading(
+            session, user_id=user.id, book_id=bid, pages=5, minutes=0, today=today
+        )
+        await shelf.set_status(session, user_id=user.id, book_id=bid, status=ShelfStatus.FINISHED)
+    # Ro‘yxatni to‘ldirish (qaydsiz “tugatdim”) marraga kirmaydi
+    await shelf.set_status(
+        session,
+        user_id=user.id,
+        book_id=await book_id(session, "kosmos"),
+        status=ShelfStatus.FINISHED,
+    )
     progress = await reading_stats.goal_progress(session, books_goal, today, TZ)
     assert (progress.current, progress.target, progress.percent, progress.done) == (
         3,
@@ -366,17 +375,21 @@ async def test_stats_screen_and_profile(harness: BotHarness) -> None:
     assert "🎯 Yiliga 12 ta kitob — 0/12" in h.last_text(UID)
 
 
-async def test_daily_goal_can_be_set_in_settings(harness: BotHarness) -> None:
+async def test_daily_goal_can_be_added(harness: BotHarness) -> None:
     h = harness
     await onboard(h)
     await h.send(UID, "/settings")
     await h.click(UID, texts.BTN_SET_GOAL)
+    await h.click(UID, texts.BTN_GOAL_ADD)
     await h.click(UID, texts.BTN_GOAL_CUSTOM)
     await h.click(UID, texts.PERIOD_BUTTONS["day"])
     assert texts.UNIT_BUTTONS["books"] not in h.labels(UID)  # kuniga kitob — real emas
     await h.click(UID, texts.UNIT_BUTTONS["pages"])
     await h.send(UID, "30")
-    assert "Maqsad: Kuniga 30 sahifa" in h.last_text(UID)
+    goals_text = h.last_text(UID)
+    assert goals_text.startswith(texts.GOAL_ADDED)
+    # Parallel marralar: kunlik va onboarding’dagi yillik
+    assert "<b>Kuniga 30 sahifa</b>" in goals_text and "<b>Yiliga 12 ta kitob</b>" in goals_text
 
 
 # ───────────────────────────── API ─────────────────────────────

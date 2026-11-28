@@ -306,8 +306,8 @@ NOT_SELECTED = "tanlanmagan"
 COINS = (
     "🪙 <b>Kitob tangalari</b>\n\n"
     "Balansingiz: <b>{balance}</b> 🪙\n\n"
-    "Tangalar foydali kitobxonlik odatlari uchun beriladi. Kelgusida ularni profil "
-    "bezaklari, maxsus marafonlar va hamkorlar chegirmalariga sarflash mumkin bo‘ladi."
+    "Tangalar foydali kitobxonlik odatlari uchun beriladi: kitob tugatish, marralar, kunlik "
+    "vazifalar va yutuqlar. Ularni 🛍 do‘konda profil bezaklariga sarflash mumkin."
 )
 BTN_COINS_HISTORY = "📜 Tarix"
 BTN_COINS_RULES = "📘 Qoidalar"
@@ -327,6 +327,9 @@ COINS_RULES = (
     "• Kitob tangalari — {app} ichidagi rag‘bat ballari. Ular real pul emas, naqd pulga "
     "almashtirilmaydi va boshqa foydalanuvchilarga sotilmaydi.\n"
     "• Har bir mukofot faqat bir marta beriladi, barcha tranzaksiyalar tarixda saqlanadi.\n"
+    "• Faollik mukofotlari kuniga ko‘pi bilan {cap} 🪙.\n"
+    "• Kitob tugatish, marra va yutuq mukofotlari o‘qish jarayoni qayd etilgan kitoblar uchun "
+    "beriladi (avval o‘qilgan kitoblarni ro‘yxatga qo‘shish statistikada qoladi).\n"
     "• Qoidalarni aylanib o‘tishga urinish (soxta faollik, bir nechta hisob) "
     "tangalarning bekor qilinishiga olib keladi."
 )
@@ -337,6 +340,12 @@ COIN_REASONS: dict[CoinReason, str] = {
     CoinReason.BOOK_FINISHED: "Kitobni o‘qib tugatish",
     CoinReason.DAILY_GOAL: "Kunlik maqsadni bajarish",
     CoinReason.WEEKLY_GOAL: "Haftalik marrani bajarish",
+    CoinReason.MONTHLY_GOAL: "Oylik marrani bajarish",
+    CoinReason.YEARLY_GOAL: "Yillik marrani bajarish",
+    CoinReason.DAILY_TASK: "Kunlik vazifa",
+    CoinReason.ACHIEVEMENT: "Yutuq",
+    CoinReason.REFERRAL: "Do‘stni taklif qilish",
+    CoinReason.MARATHON: "Marafonni yakunlash",
     CoinReason.QUALITY_REVIEW: "Kitobga sifatli sharh yozish",
     CoinReason.QUIZ: "Viktorinalarda qatnashish",
     CoinReason.RECOMMENDED_BOOK: "Tavsiya qilingan kitobni o‘qish",
@@ -349,7 +358,8 @@ COIN_REASONS: dict[CoinReason, str] = {
 SETTINGS = (
     "⚙️ <b>Sozlamalar</b>\n\n"
     "👤 Ism: <b>{name}</b>\n"
-    "🎯 Maqsad: {goal}\n"
+    "{goals}"
+    "{reminder}"
     "📚 Janrlar: {genres_count} ta tanlangan\n"
     "💭 Qiziqishlar: {interests_count} ta tanlangan\n"
     "{privacy}\n"
@@ -362,7 +372,7 @@ NO = "yo‘q"
 BTN_SET_NAME = "✏️ Ism"
 BTN_SET_INTERESTS = "💭 Qiziqishlar"
 BTN_SET_GENRES = "📚 Janrlar"
-BTN_SET_GOAL = "🎯 Maqsad"
+BTN_SET_GOAL = "🎯 Marralar"
 BTN_SET_PROFILE_PUBLIC = "🌍 Profil: ommaviy"
 BTN_SET_PROFILE_PRIVATE = "🔒 Profil: yopiq"
 BTN_SET_LEADERBOARD_ON = "🏆 Reytingda: ishtirok etaman"
@@ -377,9 +387,6 @@ SET_ASK_GENRES = (
     "📚 <b>Sevimli janrlar</b>\n\n"
     "{min} tadan {max} tagacha janrni belgilang va saqlang.\n"
     "Tanlandi: <b>{count}/{max}</b>"
-)
-SET_ASK_GOAL = (
-    "🎯 <b>Kitobxonlik maqsadi</b>\n\nHozirgi maqsad: <b>{goal}</b>\n\nYangisini tanlang."
 )
 
 SAVED = "✅ Saqlandi"
@@ -689,3 +696,116 @@ PROFILE_READING = (
     "🔥 Uzluksiz o‘qish: <b>{streak}</b> kun\n"
 )
 GOAL_WITH_PROGRESS = "{goal} — {current}/{target}"
+
+# ───────────────────────────── Mukofotlar ─────────────────────────────
+
+REWARD_COINS = "+{n} 🪙"
+REWARD_XP = "+{n} XP"
+REWARD_XP_LINE = "✨ +{n} XP"
+REWARD_BOOK = "🎉 Kitob tugatildi:"
+REWARD_UNVERIFIED = (
+    "ℹ️ Kitob «Tugatdim» bo‘limiga qo‘shildi. Tanga va yutuqlar o‘qish jarayoni qayd etilgan "
+    "kitoblar uchun beriladi."
+)
+REWARD_TASK = "✅ Vazifa bajarildi: {title}"
+REWARD_ALL_TASKS = "🌟 Barcha kunlik vazifalar bajarildi!"
+REWARD_GOAL = "🎯 Marra bajarildi: {goal}!"
+REWARD_GOAL_SMALL = "🎯 Marra bajarildi: {goal}! Tanga mukofoti kattaroq marralar uchun beriladi."
+REWARD_ACHIEVEMENT = "🏆 Yangi yutuq: {emoji} {title}!"
+REWARD_QUIZ = "🧩 Viktorina yakunlandi:"
+REWARD_LEVEL_UP = "⬆️ Yangi daraja: {emoji} {title}!"
+REWARD_CAPPED = "ℹ️ Bugungi tanga chegarasiga ({cap} 🪙) yetdingiz — ertaga davom etamiz!"
+
+# ───────────────────────────── Marralarim ─────────────────────────────
+
+GOALS = "🎯 <b>Marralarim</b>\n\n{items}\n\n🏁 Bajarilgan marralar: <b>{completed}</b>{hint}"
+GOALS_EMPTY = (
+    "🎯 <b>Marralarim</b>\n\n"
+    "Hali marra yo‘q. Kichikdan boshlang — masalan, «Kuniga 20 sahifa». Bir vaqtda kunlik, "
+    "haftalik, oylik va yillik marralar qo‘yish mumkin."
+)
+GOAL_ITEM = "<b>{goal}</b>{done}\n{bar}  {current}/{target} · {percent}%\n<i>{period_note}</i>"
+GOAL_DONE_MARK = " ✅"
+GOAL_PERIOD_NOTES = {
+    "day": "bugun",
+    "week": "shu hafta",
+    "month": "shu oy",
+    "year": "shu yil",
+}
+GOALS_HINT = (
+    "\n\n<i>Marraga o‘qish qayd etilgan kitoblar hisoblanadi. Har davrda bajarilgan marra uchun "
+    "tanga va XP beriladi.</i>"
+)
+BTN_GOAL_ADD = "➕ Marra qo‘shish"
+BTN_GOAL_DELETE = "🗑 Marrani o‘chirish"
+BTN_DAILY_TASKS = "📅 Bugungi vazifalar"
+GOAL_ADD_PROMPT = (
+    "➕ <b>Yangi marra</b>\n\n"
+    "Tayyor marrani tanlang yoki o‘zingiznikini qo‘ying. Xuddi shu davr va o‘lchovdagi eski marra "
+    "yangisi bilan almashtiriladi."
+)
+GOAL_DELETE_PROMPT = "🗑 <b>Qaysi marrani o‘chiramiz?</b>\n\nBajarilganlar tarixi saqlanib qoladi."
+GOALS_LIMIT = "Bir vaqtda ko‘pi bilan 5 ta marra bo‘lishi mumkin"
+GOAL_ADDED = "✅ Marra qo‘shildi"
+GOAL_DELETED = "Marra o‘chirildi"
+
+TASKS = "📅 <b>Bugungi vazifalar</b>\n\n{items}\n\nBajarildi: <b>{done}/{total}</b>{bonus}"
+TASK_ITEM = "{mark} {emoji} {title}{progress} — +{coins} 🪙"
+TASK_PROGRESS = " ({value})"
+TASKS_BONUS = "\n<i>Hammasini bajarsangiz yana +{coins} 🪙 bonus.</i>"
+TASKS_ALL_DONE = "\n🌟 <i>Barchasi bajarildi — ajoyib kun!</i>"
+TASK_DONE_MARK = "✅"
+TASK_OPEN_MARK = "▫️"
+MAIN_MENU_TASKS_LINE = "📅 Bugungi vazifalar: {done}/{total}\n"
+
+# ───────────────────────────── Yutuqlar ─────────────────────────────
+
+ACHIEVEMENTS = "🏆 <b>Yutuqlar</b>  ·  {unlocked}/{total}\n\n{items}"
+ACHIEVEMENT_UNLOCKED = "✅ {emoji} <b>{title}</b> — {tier}\n<i>{when}</i>"
+ACHIEVEMENT_LOCKED = "🔒 {emoji} {title} — {description}\n{bar}  {progress}/{threshold}"
+TIER_NAMES = {"bronze": "bronza", "silver": "kumush", "gold": "oltin", "diamond": "olmos"}
+PROFILE_ACHIEVEMENTS = "🏆 Yutuqlar: <b>{unlocked}</b>/{total}\n"
+
+# ───────────────────────────── Do‘kon ─────────────────────────────
+
+BTN_SHOP = "🛍 Do‘kon"
+SHOP = (
+    "🛍 <b>Tanga do‘koni</b>\n\n"
+    "Balansingiz: <b>{balance}</b> 🪙\n\n"
+    "Profil bezaklari — ismingiz yonida reyting va profilingizda ko‘rinadi.\n\n"
+    "{items}\n\n"
+    "<i>Hamkorlar chegirmalari va maxsus marafonlar hamkor nashriyotlar qo‘shilgach paydo bo‘ladi.</i>"
+)
+SHOP_ITEM = "{emoji} <b>{title}</b> — {price} 🪙{state}"
+SHOP_OWNED = "  ·  olingan"
+SHOP_WORN = "  ·  taqilgan ✅"
+SHOP_BUY = "{emoji} {title} — {price} 🪙"
+SHOP_WEAR = "{emoji} {title}: taqish"
+SHOP_UNWEAR = "{emoji} {title}: yechish"
+SHOP_CONFIRM = (
+    "🛍 <b>{emoji} {title}</b>\n\nNarxi: <b>{price}</b> 🪙\nBalansingiz: <b>{balance}</b> 🪙\n\n"
+    "Sotib olinsinmi? Bezak darhol profilingizda ko‘rinadi."
+)
+BTN_BUY_YES = "✅ Sotib olish"
+SHOP_BOUGHT = "✅ Xarid amalga oshdi"
+SHOP_NOT_ENOUGH = "Tangalar yetarli emas. Kitob o‘qib, marralarni bajarib yana to‘plang!"
+SHOP_ALREADY = "Bu buyum sizda allaqachon bor"
+
+# ───────────────────────────── Eslatmalar ─────────────────────────────
+
+BTN_SET_REMINDER_ON = "🔔 Eslatma: {time}"
+BTN_SET_REMINDER_OFF = "🔕 Eslatma: o‘chiq"
+SET_REMINDER = (
+    "🔔 <b>O‘qish eslatmasi</b>\n\n"
+    "Har kuni tanlangan vaqtda (Toshkent vaqti) eslatamiz — faqat o‘sha kuni hali o‘qish qayd "
+    "etilmagan bo‘lsa."
+)
+BTN_REMINDER_OFF = "🔕 O‘chirish"
+REMINDER = (
+    "🔔 <b>Kitob vaqti!</b>\n\n"
+    "Bugun hali o‘qish qayd etilmagan.{streak} Atigi 10 sahifa ham odatni mustahkamlaydi."
+)
+REMINDER_STREAK = " Uzluksiz o‘qish seriyangiz — <b>{days}</b> kun, uni saqlab qoling!"
+SETTINGS_REMINDER_LINE = "🔔 Eslatma: {value}\n"
+SETTINGS_GOALS_LINE = "🎯 Marralar: {count} ta faol\n"
+OFF = "o‘chiq"

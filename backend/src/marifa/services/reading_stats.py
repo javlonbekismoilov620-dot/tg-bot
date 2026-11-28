@@ -101,13 +101,20 @@ async def minutes_in(session: AsyncSession, user_id: int, period: Period | None)
 
 
 async def books_finished_in(
-    session: AsyncSession, user_id: int, period: Period | None, tz: ZoneInfo
+    session: AsyncSession,
+    user_id: int,
+    period: Period | None,
+    tz: ZoneInfo,
+    *,
+    verified_only: bool = False,
 ) -> int:
     stmt = select(func.count(ShelfEntry.id)).where(
         ShelfEntry.user_id == user_id,
         ShelfEntry.status == ShelfStatus.FINISHED,
         ShelfEntry.finished_at.is_not(None),
     )
+    if verified_only:
+        stmt = stmt.where(ShelfEntry.verified)
     if period is not None:
         start, end = _bounds(period, tz)
         stmt = stmt.where(ShelfEntry.finished_at >= start, ShelfEntry.finished_at < end)
@@ -272,7 +279,8 @@ async def goal_progress(
 ) -> GoalProgress:
     period = period_for(goal.period, today)
     if goal.unit == GoalUnit.BOOKS:
-        current = await books_finished_in(session, goal.user_id, period, tz)
+        # Marraga faqat o‘qish dalili bor kitoblar kiradi (ro‘yxatni to‘ldirish emas).
+        current = await books_finished_in(session, goal.user_id, period, tz, verified_only=True)
     else:
         current = await pages_in(session, goal.user_id, period)
     return GoalProgress(goal=goal, period=period, current=current, target=goal.target)

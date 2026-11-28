@@ -293,16 +293,10 @@ async def test_settings_flow(harness: BotHarness, session: AsyncSession) -> None
     await h.click(UID, texts.BTN_SAVE)
     assert "Janrlar: 3 ta tanlangan" in h.last_text(UID)
 
-    # Maqsad: shaxsiy, keyin olib tashlash
+    # Marralar sozlamalardan «🎯 Marralarim»ga olib boradi
     await h.click(UID, texts.BTN_SET_GOAL)
-    await h.click(UID, texts.BTN_GOAL_CUSTOM)
-    await h.click(UID, texts.PERIOD_BUTTONS["month"])
-    await h.click(UID, texts.UNIT_BUTTONS["books"])
-    await h.send(UID, "4")
-    assert "Maqsad: Oyiga 4 ta kitob" in h.last_text(UID)
-    await h.click(UID, texts.BTN_SET_GOAL)
-    await h.click(UID, texts.BTN_GOAL_REMOVE)
-    assert f"Maqsad: {texts.GOAL_NOT_SET}" in h.last_text(UID)
+    assert "🎯 <b>Marralarim</b>" in h.last_text(UID)
+    assert "Yiliga 12 ta kitob" in h.last_text(UID)
 
     user = await get_user(session, UID)
     assert user is not None

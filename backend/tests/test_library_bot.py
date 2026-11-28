@@ -48,7 +48,8 @@ async def test_category_pagination_book_card_and_back(harness: BotHarness) -> No
     book_label = next(label for label in second_page if " — " in label)
     await h.click(UID, book_label)
     card = h.last_text(UID)
-    assert card.startswith("📖 <b>")
+    assert "📖 <b>" in card
+    assert "✅ Vazifa bajarildi: Yangi kitob bilan tanishish" in card
     assert "<blockquote expandable>" in card
     assert "🏷 Janr:" in card and "🌐 Asl tili:" in card
     assert texts.BOOK_NO_SOURCES.strip() in card

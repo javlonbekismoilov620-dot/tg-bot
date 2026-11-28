@@ -19,10 +19,6 @@ class SettingsSG(StatesGroup):
     name = State()
     interests = State()
     genres = State()
-    goal = State()
-    goal_period = State()
-    goal_unit = State()
-    goal_target = State()
 
 
 class ShelfSG(StatesGroup):
@@ -32,3 +28,9 @@ class ShelfSG(StatesGroup):
 class LogSG(StatesGroup):
     pages = State()
     minutes = State()
+
+
+class GoalSG(StatesGroup):
+    period = State()
+    unit = State()
+    target = State()

@@ -50,4 +50,7 @@ async def read_me(current: CurrentUserDep, session: SessionDep) -> MeOut:
         is_profile_public=user.is_profile_public,
         show_in_leaderboard=user.show_in_leaderboard,
         member_since=user.created_at,
+        profile_frame=user.profile_frame,
+        profile_badge=user.profile_badge,
+        reminder_time=user.reminder_time.strftime("%H:%M") if user.reminder_time else None,
     )

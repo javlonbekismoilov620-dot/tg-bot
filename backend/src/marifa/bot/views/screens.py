@@ -26,10 +26,11 @@ from marifa.bot.views.format import (
     step_header,
 )
 from marifa.core.catalog import MAX_FAVORITE_CATEGORIES, MIN_FAVORITE_CATEGORIES
-from marifa.core.economy import EARNING_RULES
+from marifa.core.economy import DAILY_EARN_CAP, EARNING_RULES
 from marifa.core.enums import CoinReason, GoalPeriod, GoalUnit, OnboardingStep
 from marifa.core.goals import TARGET_LIMITS
 from marifa.core.levels import level_for_xp
+from marifa.core.shop import decorated_name
 from marifa.core.timeutils import format_uz_date, format_uz_short, part_of_day
 from marifa.db.models import Category, CoinTransaction, ReadingGoal, User
 from marifa.services.reading_stats import GoalProgress, Totals
@@ -253,6 +254,7 @@ def profile(
     *,
     totals: Totals,
     streak: int,
+    achievements: tuple[int, int] = (0, 0),
 ) -> Screen:
     progress = level_for_xp(user.xp)
     if progress.next_level is None:
@@ -262,7 +264,7 @@ def profile(
             xp=format_number(progress.next_level.min_xp - progress.xp)
         )
     text = texts.PROFILE.format(
-        name=e(user.name),
+        name=e(decorated_name(user.name, user.profile_frame, user.profile_badge)),
         username=f"\n@{e(user.username)}" if user.username else "",
         level_emoji=progress.level.emoji,
         level_title=progress.level.title,
@@ -275,7 +277,8 @@ def profile(
             books=format_number(totals.books_finished),
             pages=format_number(totals.pages),
             streak=streak,
-        ),
+        )
+        + texts.PROFILE_ACHIEVEMENTS.format(unlocked=achievements[0], total=achievements[1]),
         goal=goal_with_progress(goal_progress) if goal_progress else texts.GOAL_NOT_SET,
         genres=genres_text(categories),
         interests=interests_text(user.interests),
@@ -293,6 +296,7 @@ def profile(
 
 def coins(user: User) -> Screen:
     kb = builder()
+    kb.row(button(texts.BTN_SHOP, CoinCb(act="shop")))
     kb.row(
         button(texts.BTN_COINS_HISTORY, CoinCb(act="history")),
         button(texts.BTN_COINS_RULES, CoinCb(act="rules")),
@@ -342,17 +346,20 @@ def coins_rules() -> Screen:
     kb = builder()
     kb.row(*nav_row(NavCb(to=Section.COINS)))
     return Screen(
-        texts.fmt(texts.COINS_RULES, active=active, upcoming=upcoming_rules), kb.as_markup()
+        texts.fmt(texts.COINS_RULES, active=active, upcoming=upcoming_rules, cap=DAILY_EARN_CAP),
+        kb.as_markup(),
     )
 
 
 # ───────────────────────────── Sozlamalar ─────────────────────────────
 
 
-def settings(user: User, goal: ReadingGoal | None, genres_count: int) -> Screen:
+def settings(user: User, active_goals: int, genres_count: int) -> Screen:
+    reminder = user.reminder_time.strftime("%H:%M") if user.reminder_time else None
     text = texts.SETTINGS.format(
         name=e(user.name),
-        goal=goal_or_empty(goal),
+        goals=texts.SETTINGS_GOALS_LINE.format(count=active_goals),
+        reminder=texts.SETTINGS_REMINDER_LINE.format(value=reminder or texts.OFF),
         genres_count=genres_count,
         interests_count=len(user.interests),
         privacy=privacy_line(user.is_profile_public),
@@ -365,7 +372,15 @@ def settings(user: User, goal: ReadingGoal | None, genres_count: int) -> Screen:
     )
     kb.row(
         button(texts.BTN_SET_GENRES, set_cb(Act.GENRES)),
-        button(texts.BTN_SET_GOAL, set_cb(Act.GOAL)),
+        button(texts.BTN_SET_GOAL, NavCb(to=Section.GOALS)),
+    )
+    kb.row(
+        button(
+            texts.BTN_SET_REMINDER_ON.format(time=reminder)
+            if reminder
+            else texts.BTN_SET_REMINDER_OFF,
+            set_cb(Act.REMINDER),
+        )
     )
     kb.row(
         button(
@@ -410,15 +425,6 @@ def settings_genres(categories: Sequence[Category], selected: Collection[int]) -
         ),
         pickers.genres_keyboard(
             categories, selected, set_cb, done_label=texts.BTN_SAVE, back=set_cb(Act.CANCEL)
-        ),
-    )
-
-
-def settings_goal(goal: ReadingGoal | None) -> Screen:
-    return Screen(
-        texts.SET_ASK_GOAL.format(goal=goal_or_empty(goal)),
-        pickers.goal_keyboard(
-            set_cb, back=set_cb(Act.CANCEL), allow_skip=False, allow_remove=goal is not None
         ),
     )
 

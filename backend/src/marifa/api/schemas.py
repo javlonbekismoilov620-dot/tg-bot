@@ -44,6 +44,9 @@ class MeOut(BaseModel):
     is_profile_public: bool
     show_in_leaderboard: bool
     member_since: datetime
+    profile_frame: str | None = None
+    profile_badge: str | None = None
+    reminder_time: str | None = None
 
 
 class HealthOut(BaseModel):

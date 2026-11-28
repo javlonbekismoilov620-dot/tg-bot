@@ -16,6 +16,13 @@ from marifa.db.models.catalog import (
 )
 from marifa.db.models.category import Category
 from marifa.db.models.coin import CoinTransaction
+from marifa.db.models.gamification import (
+    DailyTaskCompletion,
+    GoalCompletion,
+    Purchase,
+    UserAchievement,
+    XpEvent,
+)
 from marifa.db.models.goal import ReadingGoal
 from marifa.db.models.reading import ReadingLog, ShelfEntry, ShelfStatus
 from marifa.db.models.user import AccountTombstone, User, UserFavoriteCategory
@@ -32,7 +39,10 @@ __all__ = [
     "BookView",
     "Category",
     "CoinTransaction",
+    "DailyTaskCompletion",
+    "GoalCompletion",
     "Publisher",
+    "Purchase",
     "ReadingGoal",
     "ReadingLog",
     "SearchQuery",
@@ -41,5 +51,7 @@ __all__ = [
     "SourceKind",
     "Tag",
     "User",
+    "UserAchievement",
     "UserFavoriteCategory",
+    "XpEvent",
 ]

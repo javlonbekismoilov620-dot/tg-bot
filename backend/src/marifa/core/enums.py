@@ -59,12 +59,17 @@ class CoinReason(StrEnum):
 
     SIGNUP_BONUS = "signup_bonus"
     ADMIN_ADJUSTMENT = "admin_adjustment"
-    # Keyingi sprintlarda faollashadi:
     BOOK_FINISHED = "book_finished"
     DAILY_GOAL = "daily_goal"
     WEEKLY_GOAL = "weekly_goal"
+    MONTHLY_GOAL = "monthly_goal"
+    YEARLY_GOAL = "yearly_goal"
+    DAILY_TASK = "daily_task"
+    ACHIEVEMENT = "achievement"
     QUALITY_REVIEW = "quality_review"
     QUIZ = "quiz"
+    REFERRAL = "referral"
+    MARATHON = "marathon"
     RECOMMENDED_BOOK = "recommended_book"
     EVENT = "event"
     PURCHASE = "purchase"

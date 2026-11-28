@@ -14,7 +14,8 @@ AI tavsiyachi va kitobxonlar hamjamiyati — barchasi Telegram ichida, to‘liq 
 | 1 | Ishlaydigan bot, ro‘yxatdan o‘tish, profil, sozlamalar, tanga ledgeri, RBAC, API asosi | ✅ |
 | 2 | Kutubxona (janrlar, to‘plamlar, mualliflar), xatolarga chidamli lotin/kirill qidiruvi, kitob sahifalari, huquqiy manbalar, boshlang‘ich katalog | ✅ |
 | 3 | Shaxsiy javon, o‘qish jurnali, baholash, statistika va grafiklar | ✅ |
-| 4–9 | Marralar, yutuqlar, reyting, AI, Mini App, admin panel, deploy | 🗺 |
+| 4 | Marralar, tanga iqtisodiyoti, XP, 10 yutuq, kunlik vazifalar, do‘kon, eslatmalar | ✅ |
+| 5–9 | Reyting, hamjamiyat, AI, Mini App, admin panel, deploy | 🗺 |
 
 Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (har bir sprint hisoboti shu yerda).
 

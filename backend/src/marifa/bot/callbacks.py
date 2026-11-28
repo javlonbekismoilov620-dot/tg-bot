@@ -37,6 +37,14 @@ class SetCb(CallbackData, prefix="set"):
 
 class CoinCb(CallbackData, prefix="coin"):
     act: str
+    v: str = ""
+
+
+class GoalCb(CallbackData, prefix="gl"):
+    """Marralarim: qo‘shish, o‘chirish, kunlik vazifalar va maqsad tanlash oqimi."""
+
+    act: str
+    val: str = ""
 
 
 class AdminCb(CallbackData, prefix="adm"):
@@ -121,3 +129,5 @@ class Act(StrEnum):
     DELETE = "del"
     DELETE_CONFIRM = "del_ok"
     CANCEL = "cancel"
+    REMINDER = "rem"
+    REMINDER_SET = "rem_set"

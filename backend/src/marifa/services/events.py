@@ -14,6 +14,7 @@ from datetime import date
 class BookFinished:
     user_id: int
     book_id: int
+    verified: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,6 +24,7 @@ class ReadingLogged:
     day: date
     pages: int
     minutes: int
+    log_id: int = 0
 
 
 @dataclass(frozen=True, slots=True)

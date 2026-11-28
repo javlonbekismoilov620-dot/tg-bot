@@ -22,6 +22,7 @@ from marifa.bot.handlers import build_root_router
 from marifa.bot.middlewares.db import DbSessionMiddleware
 from marifa.bot.middlewares.throttling import ThrottlingMiddleware
 from marifa.bot.middlewares.user import UserMiddleware
+from marifa.bot.scheduler import reminder_loop
 from marifa.config import Settings, get_settings
 from marifa.db.session import create_engine, create_sessionmaker
 from marifa.infra.ratelimit import MemoryRateLimiter, RateLimiter, RedisRateLimiter
@@ -101,7 +102,11 @@ async def run_polling() -> None:
         log.info("bot_starting", username=me.username, environment=settings.environment.value)
         await configure_bot_profile(bot)
         await bot.delete_webhook(drop_pending_updates=False)
-        await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
+        reminders = asyncio.create_task(reminder_loop(bot, sessionmaker, settings))
+        try:
+            await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
+        finally:
+            reminders.cancel()
     finally:
         await dp.storage.close()
         await bot.session.close()

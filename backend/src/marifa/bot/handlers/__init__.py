@@ -7,10 +7,12 @@ from functools import lru_cache
 from aiogram import Router
 
 from marifa.bot.handlers import (
+    achievements,
     admin,
     coins,
     errors,
     fallback,
+    goals,
     library,
     menu,
     onboarding,
@@ -39,6 +41,8 @@ def build_root_router() -> Router:
         shelf.router,
         reading_log.router,
         stats.router,
+        goals.router,
+        achievements.router,
         profile.router,
         coins.router,
         settings.router,

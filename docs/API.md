@@ -20,6 +20,14 @@ Development rejimida interaktiv hujjat: `http://localhost:8000/docs` (production
 | DELETE | `/api/v1/shelf/{book_id}` | foydalanuvchi | Javondan olib tashlash |
 | POST | `/api/v1/reading-logs` | foydalanuvchi | `book_id?`, `pages` (≤1000), `minutes` (≤600) |
 | GET | `/api/v1/stats?range=week\|month\|year\|all` | foydalanuvchi | Statistika, grafik qatori, seriya, maqsadlar progressi |
+| GET/POST | `/api/v1/goals` | foydalanuvchi | Faol marralar progressi; yangi marra `{period, unit, target}` |
+| DELETE | `/api/v1/goals/{id}` | foydalanuvchi | Marrani arxivlash |
+| GET | `/api/v1/achievements` | foydalanuvchi | 10 ta yutuq: progress va ochilgan sana |
+| GET | `/api/v1/tasks/today` | foydalanuvchi | Bugungi 5 vazifa holati |
+| GET | `/api/v1/coins` | foydalanuvchi | Balans va so‘nggi tranzaksiyalar |
+| GET | `/api/v1/shop` | foydalanuvchi | Buyumlar: olingan / taqilgan |
+| POST | `/api/v1/shop/{code}/buy`, `/equip` | foydalanuvchi | Xarid (409 — tanga yetmaydi), taqish/yechish |
+| PATCH | `/api/v1/me/settings` | foydalanuvchi | Ism, eslatma vaqti (`HH:MM` / `off`), maxfiylik |
 | GET | `/api/v1/admin/stats` | admin+ | Platforma ko‘rsatkichlari |
 
 Xatolar: `401` — initData yo‘q, imzo noto‘g‘ri yoki muddati o‘tgan; `403` — hisob cheklangan
@@ -30,7 +38,6 @@ yoki rol yetarli emas.
 | Sprint | Endpointlar |
 |---|---|
 | 1→3 | `PATCH /me` (ism, qiziqishlar, janrlar, maxfiylik), `POST /me/onboarding`, `DELETE /me` |
-| 4 | `GET/POST/PATCH /goals`, `GET /coins`, `GET /coins/transactions?cursor=`, `GET /achievements`, `GET /tasks/today`, `GET /shop`, `POST /shop/{item}/purchase` |
 | 5 | `GET /leaderboards/{period}/{metric}`, `GET/POST /books/{id}/reviews`, `POST /reviews/{id}/vote`, `POST /reports`, `GET /quizzes/today`, `POST /quizzes/{id}/attempts`, `GET/POST /clubs`, `POST /clubs/{id}/join` |
 | 6 | `POST /recommendations` (javoblar → 3–5 kitob + sabab) |
 | 8 | `/admin/books` (CRUD + muqova yuklash), `/admin/categories`, `/admin/users` (cheklash, rol), `/admin/coins/adjust`, `/admin/achievements`, `/admin/quizzes`, `/admin/tasks`, `/admin/marathons`, `/admin/reports`, `/admin/broadcasts`, `/admin/audit` |

@@ -15,12 +15,46 @@
 | 1 | Ishlaydigan bot va ro‘yxatdan o‘tish | Onboarding (5 qadam), bosh menyu, profil, sozlamalar, tanga ledgeri + ro‘yxatdan o‘tish bonusi, RBAC, admin statistikasi, Mini App uchun xavfsiz API asosi | ✅ Tayyor |
 | 2 | Kutubxona va qidiruv | Kitoblar, mualliflar, nashriyotlar, teglar; lotin/kirill qidiruvi (pg_trgm); saralashlar; kitob va muallif sahifalari; huquqiy manbalar modeli; boshlang‘ich katalog | ✅ Tayyor |
 | 3 | Javon va statistika | 5 bo‘limli shaxsiy javon, o‘qish jurnali (sahifa/daqiqa), tugatilgan kitobni baholash (1–5), “Ko‘p o‘qilganlar” va “Eng yuqori baholanganlar” saralashlari, haftalik/oylik/yillik statistika, profilda real ko‘rsatkichlar | ✅ Tayyor |
-| 4 | Marra, tangalar, yutuqlar | “Marralarim” (bir nechta parallel maqsad, progress paneli), davr yakunida mukofot, streak, 10 ta yutuq va badge, XP, kunlik vazifalar, kunlik ishlab topish chegarasi, tanga do‘koni | ⏭ Keyingi |
-| 5 | Reyting, viktorina, hamjamiyat | Rozilik asosidagi reytinglar, sharhlar va ovozlar, viktorinalar, klublar, marafonlar, shikoyat va moderatsiya, referral tizimi | |
+| 4 | Marra, tangalar, yutuqlar | “Marralarim” (bir nechta parallel maqsad, progress paneli), davr yakunida mukofot, streak, 10 ta yutuq va badge, XP, kunlik vazifalar, kunlik ishlab topish chegarasi, tanga do‘koni | ✅ Tayyor |
+| 5 | Reyting, viktorina, hamjamiyat | Rozilik asosidagi reytinglar, sharhlar va ovozlar, viktorinalar, klublar, marafonlar, shikoyat va moderatsiya, referral tizimi | ⏭ Keyingi |
 | 6 | AI tavsiyachi | Provider-agnostik adapter (API kalitlari faqat serverda), 5 savollik suhbat, 3–5 tavsiya + sabab; API bo‘lmasa qoidaviy tavsiyalar | |
 | 7 | Premium Mini App | React + TS + Tailwind + Framer Motion, “Liquid Glass” dizayn tizimi, qorong‘i/yorug‘ rejim, Telegram tema ranglari bilan moslashuv; katalog, javon, profil, statistika grafiklari | |
 | 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova yuklash, nashrlar va “O‘zbek tilidagi kitoblar” katalogi, foydalanuvchilar, tangalar, yutuqlar, viktorinalar, marafonlar, shikoyatlar, xabar tarqatish; Sentry; kesh | |
 | 9 | Testlar, deploy, production | Webhook rejimi, zaxira nusxa va tiklash, yuklama testi, monitoring, deploy qo‘llanmasi | |
+
+---
+
+## Sprint 4 hisoboti — 2026-yil 28-noyabr
+
+### Bajarildi
+* **🎯 Marralarim:** bir vaqtda 5 tagacha parallel marra (kunlik, haftalik, oylik, yillik; kitob yoki
+  sahifa), har biri progress paneli bilan; qo‘shish (tayyor shablonlar yoki shaxsiy), o‘chirish
+  (tarix saqlanadi), bajarilgan marralar soni. Sozlamalardagi «🎯 Marralar» shu bo‘limga olib boradi.
+* **Mukofot dvigateli** (`services/rewards.py`): har bir harakatdan keyin tanga, XP, marra, kunlik
+  vazifa, yutuq va yangi daraja — bitta tranzaksiyada, idempotent kalitlar bilan. Natija foydalanuvchiga
+  qisqa xabarlar sifatida ko‘rsatiladi («🎉 Kitob tugatildi: +30 🪙 · +50 XP»).
+* **Tanga iqtisodiyoti faol:** kitob tugatish 30, kunlik/haftalik/oylik/yillik marra 5/20/50/200,
+  kunlik vazifalar 2–5 (+10 bonus), yutuqlar 20–250. Kunlik faollik chegarasi — 150 🪙.
+* **Firibgarlikka qarshi:**
+  * mukofot va marraga faqat **o‘qish dalili** bor kitoblar kiradi — shu kitob bo‘yicha qayd yoki
+    kamida 1 kun «o‘qiyapman» holati;
+  * bir davrda marra mukofoti bir marta beriladi (marrani o‘chirib qayta qo‘yish yordam bermaydi);
+  * kichik marralar («Yiliga 1 kitob») nishonlanadi, lekin tanga bermaydi;
+  * sahifa XP’si kuniga 300 bilan cheklangan.
+* **🏆 10 ta yutuq** (bronza / kumush / oltin / olmos) — ochilganlari sanasi bilan, yopiqlari
+  progress paneli bilan.
+* **📅 5 ta kunlik vazifa:** 20 sahifa, fikr yozish, yangi kitob bilan tanishish, viktorina,
+  maqsadni tekshirish. Bajarilishi hodisalardan avtomatik aniqlanadi.
+* **🛍 Tanga do‘koni:** 3 ta ramka va 3 ta nishon (kosmetik). Xarid SAVEPOINT ichida — tanga yetmasa
+  izsiz bekor bo‘ladi. Taqish/yechish; bezak profilda ko‘rinadi.
+* **🔔 O‘qish eslatmalari:** sozlamalarda vaqt tanlanadi. Fon jarayoni har daqiqada ishlaydi,
+  10 daqiqalik oyna bilan. Bugun o‘qigan foydalanuvchiga eslatma bormaydi, botni bloklaganlarda
+  avtomatik o‘chadi. Bot bir necha nusxada ishlasa ham eslatma ikki marta ketmaydi
+  (`UPDATE … RETURNING`).
+* Bosh menyu va profilda vazifalar va yutuqlar soni.
+* **API:** `/goals` (GET/POST/DELETE), `/achievements`, `/tasks/today`, `/coins`, `/shop`,
+  `/shop/{code}/buy|equip`, `PATCH /me/settings`.
+* Migratsiya `0004`, 201 ta test (+16).
 
 ---
 

@@ -162,6 +162,19 @@ mashhurlari” — noyob kitobxonlar (barcha vaqt), “Trenddagi” — so‘ngg
 Statistika va maqsad progressi shu ikki jadvaldan Toshkent vaqti bo‘yicha hisoblanadi
 (`services/reading_stats.py`): hafta — dushanbadan, davr kaliti — `2026-W48`, `2026-11`, `2026`.
 
+### Gamifikatsiya (Sprint 4)
+
+| Jadval | Vazifasi | Idempotentlik |
+|---|---|---|
+| `xp_events` | XP ledgeri | UNIQUE `idempotency_key` |
+| `goal_completions` | Marra davr bo‘yicha bajarilgani | UNIQUE(user, period, unit, period_key) — marrani qayta qo‘yish mukofotni qaytarmaydi |
+| `user_achievements` | Ochilgan yutuqlar | PK(user, code) |
+| `daily_task_completions` | Kunlik vazifalar | PK(user, day, task) |
+| `purchases` | Do‘kon xaridlari | PK(user, item) |
+
+`shelf_entries.verified` — tugatish o‘qish dalili bilanmi (mukofot va marra uchun). `users`ga
+`reminder_time`, `last_reminder_on`, `bot_blocked_at`, `profile_frame`, `profile_badge` qo‘shildi.
+
 ### Muhim cheklovlar
 
 | Cheklov | Maqsadi |
@@ -180,7 +193,6 @@ Statistika va maqsad progressi shu ikki jadvaldan Toshkent vaqti bo‘yicha hiso
 
 | Sprint | Jadvallar |
 |---|---|
-| 4 — Gamifikatsiya | `achievements`, `user_achievements`, `goal_periods` (bajarilgan davrlar), `xp_events`, `daily_tasks`, `user_task_completions`, `shop_items`, `purchases` |
 | 5 — Hamjamiyat | `reviews`, `review_votes`, `quizzes`, `quiz_questions`, `quiz_options`, `quiz_attempts`, `clubs`, `club_members`, `marathons`, `marathon_participants`, `reports`, `moderation_actions`, `referrals` |
 | 6 — AI | `recommendation_requests`, `recommendation_items` (sabab bilan), `ai_provider_usage` |
 | 8 — Admin | `editions` (nashrlar: til, nashriyot, ISBN), `broadcasts`, `broadcast_deliveries`, `admin_sessions` (audit), `feature_flags` |

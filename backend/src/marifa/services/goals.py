@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from marifa.core.goals import GoalSpec
 from marifa.core.timeutils import utcnow
 from marifa.db.models import ReadingGoal
+from marifa.services.exceptions import InvalidInputError
 
 
 async def get_active_goal(session: AsyncSession, user_id: int) -> ReadingGoal | None:
@@ -21,17 +22,32 @@ async def get_active_goal(session: AsyncSession, user_id: int) -> ReadingGoal | 
     return result.scalar_one_or_none()
 
 
-async def set_main_goal(session: AsyncSession, user_id: int, spec: GoalSpec) -> ReadingGoal:
-    """Asosiy maqsadni o‘rnatadi: avvalgi faol maqsadlar arxivlanadi (tarix saqlanadi).
+#: Bir vaqtda faol marralar soni chegarasi.
+MAX_ACTIVE_GOALS = 5
 
-    Sprint 4’da “Marralarim” bo‘limi bir nechta parallel maqsadni qo‘llab-quvvatlaydi;
-    DB darajasidagi partial unique index bunga allaqachon tayyor.
+
+async def set_main_goal(session: AsyncSession, user_id: int, spec: GoalSpec) -> ReadingGoal:
+    """Marra qo‘shadi. Xuddi shu davr va birlikdagi faol marra almashtiriladi (tarix saqlanadi).
+
+    Turli davrlardagi marralar parallel ishlaydi: masalan, «Kuniga 20 sahifa» va «Yiliga 12 kitob».
     """
     await session.execute(
         update(ReadingGoal)
-        .where(ReadingGoal.user_id == user_id, ReadingGoal.is_active)
+        .where(
+            ReadingGoal.user_id == user_id,
+            ReadingGoal.is_active,
+            ReadingGoal.period == spec.period.value,
+            ReadingGoal.unit == spec.unit.value,
+        )
         .values(is_active=False, archived_at=utcnow())
     )
+    active = await session.scalar(
+        select(func.count(ReadingGoal.id)).where(
+            ReadingGoal.user_id == user_id, ReadingGoal.is_active
+        )
+    )
+    if (active or 0) >= MAX_ACTIVE_GOALS:
+        raise InvalidInputError("too many active goals")
     goal = ReadingGoal(
         user_id=user_id,
         period=spec.period.value,
@@ -42,6 +58,16 @@ async def set_main_goal(session: AsyncSession, user_id: int, spec: GoalSpec) -> 
     session.add(goal)
     await session.flush()
     return goal
+
+
+async def archive_goal(session: AsyncSession, user_id: int, goal_id: int) -> bool:
+    result = await session.execute(
+        update(ReadingGoal)
+        .where(ReadingGoal.id == goal_id, ReadingGoal.user_id == user_id, ReadingGoal.is_active)
+        .values(is_active=False, archived_at=utcnow())
+    )
+    await session.flush()
+    return bool(result.rowcount)
 
 
 async def clear_goal(session: AsyncSession, user_id: int) -> None:

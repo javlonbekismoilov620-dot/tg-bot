@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import time
 from typing import Any
 
 from aiogram import Bot, F, Router
@@ -15,17 +16,11 @@ from marifa.bot import texts, ui
 from marifa.bot.callbacks import Act, NavCb, Section, SetCb
 from marifa.bot.filters.access import OnboardedFilter
 from marifa.bot.states import SettingsSG
+from marifa.bot.views import gamification as gamification_views
 from marifa.bot.views import screens
 from marifa.config import Settings
 from marifa.core.catalog import MAX_FAVORITE_CATEGORIES, MIN_FAVORITE_CATEGORIES
-from marifa.core.enums import GoalPeriod, GoalUnit, ReadingInterest
-from marifa.core.goals import (
-    PRESETS_BY_CODE,
-    GoalValidationError,
-    allowed_units,
-    validate_custom_goal,
-)
-from marifa.core.validation import parse_positive_int
+from marifa.core.enums import ReadingInterest
 from marifa.db.models import User
 from marifa.logging import get_logger
 from marifa.services import goals, users
@@ -46,9 +41,9 @@ def _is(act: Act) -> Any:
 async def show_settings(
     event: Event, user: User, session: AsyncSession, *, notice: str | None = None
 ) -> None:
-    goal = await goals.get_active_goal(session, user.id)
+    active_goals = len(await goals.list_active(session, user.id))
     genres = await users.favorite_category_ids(session, user.id)
-    screen = screens.settings(user, goal, len(genres))
+    screen = screens.settings(user, active_goals, len(genres))
     await ui.render(event, ui.with_notice(screen, notice) if notice else screen)
 
 
@@ -212,134 +207,35 @@ async def on_genres_save(
     await show_settings(callback, user, session)
 
 
-# ───────────────────────────── Maqsad ─────────────────────────────
+# ───────────────────────────── Eslatma ─────────────────────────────
 
 
-@router.callback_query(_is(Act.GOAL))
-async def on_goal(
-    callback: CallbackQuery, state: FSMContext, user: User, session: AsyncSession
-) -> None:
-    await state.set_state(SettingsSG.goal)
-    await ui.render(callback, screens.settings_goal(await goals.get_active_goal(session, user.id)))
+@router.callback_query(_is(Act.REMINDER))
+async def on_reminder(callback: CallbackQuery, state: FSMContext, user: User) -> None:
+    await state.clear()
+    current = user.reminder_time.strftime("%H:%M") if user.reminder_time else None
+    await ui.render(callback, gamification_views.reminder_picker(current))
 
 
-@router.callback_query(SettingsSG.goal, _is(Act.GOAL_PRESET))
-async def on_goal_preset(
+@router.callback_query(_is(Act.REMINDER_SET))
+async def on_reminder_set(
     callback: CallbackQuery,
     callback_data: SetCb,
-    state: FSMContext,
     user: User,
     session: AsyncSession,
     callback_answer: CallbackAnswer,
 ) -> None:
-    preset = PRESETS_BY_CODE.get(callback_data.val)
-    if preset is None:
-        return
-    await goals.set_main_goal(session, user.id, preset.spec)
-    await state.clear()
-    callback_answer.text = texts.SAVED
-    await show_settings(callback, user, session)
-
-
-@router.callback_query(SettingsSG.goal, _is(Act.GOAL_REMOVE))
-async def on_goal_remove(
-    callback: CallbackQuery,
-    state: FSMContext,
-    user: User,
-    session: AsyncSession,
-    callback_answer: CallbackAnswer,
-) -> None:
-    await goals.clear_goal(session, user.id)
-    await state.clear()
-    callback_answer.text = texts.SAVED
-    await show_settings(callback, user, session)
-
-
-@router.callback_query(SettingsSG.goal, _is(Act.GOAL_CUSTOM))
-async def on_goal_custom(callback: CallbackQuery, state: FSMContext) -> None:
-    await state.set_state(SettingsSG.goal_period)
-    await ui.render(callback, screens.ask_goal_period(screens.set_cb))
-
-
-@router.callback_query(SettingsSG.goal_period, _is(Act.PERIOD))
-async def on_goal_period(callback: CallbackQuery, callback_data: SetCb, state: FSMContext) -> None:
-    if callback_data.val not in {item.value for item in GoalPeriod}:
-        return
-    await state.update_data(goal_period=callback_data.val)
-    await state.set_state(SettingsSG.goal_unit)
-    await ui.render(callback, screens.ask_goal_unit(screens.set_cb, GoalPeriod(callback_data.val)))
-
-
-@router.callback_query(SettingsSG.goal_unit, _is(Act.UNIT))
-async def on_goal_unit(callback: CallbackQuery, callback_data: SetCb, state: FSMContext) -> None:
-    data = await state.get_data()
-    period = data.get("goal_period")
-    if period is not None and callback_data.val not in allowed_units(GoalPeriod(period)):
-        return
-    if data.get("goal_period") is None:
-        await state.set_state(SettingsSG.goal_period)
-        await ui.render(callback, screens.ask_goal_period(screens.set_cb))
-        return
-    await state.update_data(goal_unit=callback_data.val)
-    await state.set_state(SettingsSG.goal_target)
-    message = await ui.render(
-        callback,
-        screens.ask_goal_target(
-            screens.set_cb, GoalPeriod(data["goal_period"]), GoalUnit(callback_data.val)
-        ),
-    )
-    if message is not None:
-        await state.update_data(screen_id=message.message_id)
-
-
-@router.message(SettingsSG.goal_target, ~F.text.startswith("/"))
-async def on_goal_target_text(
-    message: Message, state: FSMContext, user: User, session: AsyncSession, bot: Bot
-) -> None:
-    data = await state.get_data()
-    try:
-        spec = validate_custom_goal(
-            GoalPeriod(data["goal_period"]),
-            GoalUnit(data["goal_unit"]),
-            parse_positive_int(message.text or "") or 0,
-        )
-    except GoalValidationError as exc:
-        await message.answer(texts.GOAL_TARGET_INVALID.format(low=exc.low, high=exc.high))
-        return
-    except KeyError:
-        await state.clear()
-        await show_settings(message, user, session)
-        return
-    await goals.set_main_goal(session, user.id, spec)
-    await state.clear()
-    await ui.strip_keyboard(bot, message.chat.id, data.get("screen_id"))
-    await show_settings(message, user, session, notice=texts.SAVED)
-
-
-@router.callback_query(SettingsSG.goal_period, _is(Act.BACK))
-@router.callback_query(SettingsSG.goal_unit, _is(Act.BACK))
-@router.callback_query(SettingsSG.goal_target, _is(Act.BACK))
-async def on_goal_back(
-    callback: CallbackQuery,
-    callback_data: SetCb,
-    state: FSMContext,
-    user: User,
-    session: AsyncSession,
-) -> None:
-    if callback_data.val == "goal_period":
-        await state.set_state(SettingsSG.goal_period)
-        await ui.render(callback, screens.ask_goal_period(screens.set_cb))
-    elif callback_data.val == "goal_unit":
-        await state.set_state(SettingsSG.goal_unit)
-        period = (await state.get_data()).get("goal_period")
-        await ui.render(
-            callback, screens.ask_goal_unit(screens.set_cb, GoalPeriod(period) if period else None)
-        )
+    value = callback_data.val
+    if value == "off":
+        user.reminder_time = None
+    elif len(value) == 4 and value.isdigit() and int(value[:2]) < 24 and int(value[2:]) < 60:
+        user.reminder_time = time(int(value[:2]), int(value[2:]))
+        user.bot_blocked_at = None
     else:
-        await state.set_state(SettingsSG.goal)
-        await ui.render(
-            callback, screens.settings_goal(await goals.get_active_goal(session, user.id))
-        )
+        return
+    await session.flush()
+    callback_answer.text = texts.SAVED
+    await show_settings(callback, user, session)
 
 
 # ───────────────────────────── Maxfiylik ─────────────────────────────

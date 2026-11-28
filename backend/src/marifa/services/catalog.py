@@ -264,12 +264,17 @@ async def book_viewers(session: AsyncSession, book_id: int) -> int:
     return int(value or 0)
 
 
-async def record_view(session: AsyncSession, *, user_id: int, book_id: int, today: date) -> None:
+async def record_view(session: AsyncSession, *, user_id: int, book_id: int, today: date) -> bool:
+    """Ko‘rishni qayd etadi. Foydalanuvchi bu kitobni birinchi marta ochgan bo‘lsa `True`."""
+    seen_before = await session.scalar(
+        select(func.count()).where(BookView.user_id == user_id, BookView.book_id == book_id)
+    )
     await session.execute(
         insert(BookView)
         .values(user_id=user_id, book_id=book_id, viewed_on=today)
         .on_conflict_do_nothing()
     )
+    return not seen_before
 
 
 async def get_author(session: AsyncSession, author_id: int) -> Author | None:

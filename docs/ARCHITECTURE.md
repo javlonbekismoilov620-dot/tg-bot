@@ -120,7 +120,7 @@ tg-bot/
 │   │   ├── data/               # catalog_seed.json — boshlang‘ich katalog
 │   │   ├── core/               # enums, economy, goals, levels, validation, security, text_search, isbn
 │   │   ├── db/                 # base.py, session.py, models/ (user, goal, coin, audit, category, catalog)
-│   │   ├── services/           # users, onboarding, coins, goals, audit, stats, catalog, catalog_import, shelf, reading_stats, events, rewards
+│   │   ├── services/           # users, onboarding, coins, goals, audit, stats, catalog, catalog_import, shelf, reading_stats, events, rewards, xp, achievements, daily_tasks, shop
 │   │   ├── infra/              # ratelimit (Redis / xotira)
 │   │   ├── bot/
 │   │   │   ├── app.py          # Bot + Dispatcher yig‘ish, polling
@@ -129,6 +129,7 @@ tg-bot/
 │   │   │   ├── states.py       # FSM holatlari
 │   │   │   ├── ui.py           # ekranni ko‘rsatish (tahrirlash / yangi xabar, muqova)
 │   │   │   ├── nav.py          # “Orqaga” manbasini callback ichida kodlash
+│   │   │   ├── scheduler.py    # fon vazifalari: o‘qish eslatmalari
 │   │   │   ├── handlers/       # start, onboarding, menu, library, shelf, reading_log, stats, search, profile, coins, settings, admin, fallback, errors
 │   │   │   ├── keyboards/      # umumiy va qayta ishlatiladigan tanlov klaviaturalari
 │   │   │   ├── middlewares/    # throttling, db, user
@@ -140,7 +141,7 @@ tg-bot/
 │   │       ├── deps.py         # sessiya, joriy foydalanuvchi, require_role
 │   │       ├── schemas.py
 │   │       └── routers/        # health, me, catalog, admin
-│   └── tests/                  # 185 ta test: unit, servis (PostgreSQL), bot e2e, API
+│   └── tests/                  # 201 ta test: unit, servis (PostgreSQL), bot e2e, API
 └── miniapp/                    # (Sprint 7’da yaratiladi) React + TS + Tailwind + Framer Motion
 ```
 

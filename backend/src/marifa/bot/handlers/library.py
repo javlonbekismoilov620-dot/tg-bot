@@ -15,8 +15,9 @@ from marifa.bot.views import library as views
 from marifa.config import Settings
 from marifa.core.timeutils import local_today
 from marifa.db.models import User
-from marifa.services import catalog, shelf, users
+from marifa.services import catalog, rewards, shelf, users
 from marifa.services.catalog import BookSort
+from marifa.services.events import BookViewed
 
 router = Router(name="library")
 router.callback_query.filter(OnboardedFilter())
@@ -97,9 +98,13 @@ async def show_book(
         await ui.render(event, views.not_found(texts.BOOK_NOT_FOUND))
         return
     if record_view:
-        await catalog.record_view(
-            session, user_id=user.id, book_id=book.id, today=local_today(settings.tz)
-        )
+        today = local_today(settings.tz)
+        if await catalog.record_view(session, user_id=user.id, book_id=book.id, today=today):
+            outcome = await rewards.process(
+                session, user, [BookViewed(user.id, book.id, today)], today=today, tz=settings.tz
+            )
+            if outcome.notices:
+                notice = "\n".join(filter(None, (notice, *outcome.notices)))
     screen = views.book_card(
         book,
         viewers=await catalog.book_viewers(session, book.id),

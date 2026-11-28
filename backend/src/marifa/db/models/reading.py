@@ -63,6 +63,9 @@ class ShelfEntry(TimestampMixin, Base):
     note: Mapped[str | None] = mapped_column(Text)
     started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    #: Tugatish o‘qish dalili bilan (qaydlar yoki kamida 1 kun “o‘qiyapman”) — faqat shundagina
+    #: tanga va yutuqlar beriladi. Ro‘yxatni to‘ldirish (avval o‘qilgan kitoblar) statistikada qoladi.
+    verified: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
 
     @property
     def status_enum(self) -> ShelfStatus:

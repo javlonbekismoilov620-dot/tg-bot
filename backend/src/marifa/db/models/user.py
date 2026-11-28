@@ -1,18 +1,20 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime, time
 from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     BigInteger,
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     ForeignKey,
     Identity,
     Integer,
     String,
     Text,
+    Time,
     text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY
@@ -71,6 +73,16 @@ class User(TimestampMixin, Base):
 
     onboarded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    # O‘qish eslatmalari (Toshkent vaqti bo‘yicha)
+    reminder_time: Mapped[time | None] = mapped_column(Time)
+    last_reminder_on: Mapped[date | None] = mapped_column(Date)
+    #: Foydalanuvchi botni bloklagan bo‘lsa — xabar yuborilmaydi (eslatma, tarqatma).
+    bot_blocked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    # Do‘kondan olingan bezaklar (kodlar `core/shop.py`da)
+    profile_frame: Mapped[str | None] = mapped_column(String(32))
+    profile_badge: Mapped[str | None] = mapped_column(String(32))
 
     favorite_categories: Mapped[list[Category]] = relationship(
         secondary="user_favorite_categories",

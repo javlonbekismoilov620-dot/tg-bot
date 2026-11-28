@@ -9,13 +9,15 @@ Barcha balans o‘zgarishlari faqat shu modul orqali o‘tadi:
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from marifa.core.economy import ADMIN_MAX_ADJUSTMENT
+from marifa.core.economy import ADMIN_MAX_ADJUSTMENT, CAPPED_REASONS, DAILY_EARN_CAP
 from marifa.core.enums import AuditAction, CoinReason
 from marifa.db.models import CoinTransaction, User
 from marifa.services import audit
@@ -78,6 +80,57 @@ async def apply_transaction(
     user.coin_balance = new_balance
     await session.flush()
     return await session.get_one(CoinTransaction, inserted_id)
+
+
+async def earned_since(
+    session: AsyncSession, user_id: int, reasons: frozenset[CoinReason], since: datetime
+) -> int:
+    value = await session.scalar(
+        select(func.coalesce(func.sum(CoinTransaction.amount), 0)).where(
+            CoinTransaction.user_id == user_id,
+            CoinTransaction.amount > 0,
+            CoinTransaction.reason.in_([r.value for r in reasons]),
+            CoinTransaction.created_at >= since,
+        )
+    )
+    return int(value or 0)
+
+
+@dataclass(frozen=True, slots=True)
+class Award:
+    amount: int  # haqiqatda berilgan miqdor (chegara tufayli kamroq bo‘lishi mumkin)
+    capped: bool  # kunlik chegaraga yetildi
+
+
+async def reward(
+    session: AsyncSession,
+    *,
+    user_id: int,
+    amount: int,
+    reason: CoinReason,
+    idempotency_key: str,
+    day_start: datetime,
+    description: str | None = None,
+) -> Award | None:
+    """Faollik mukofoti: kunlik chegarani hisobga oladi. Takroriy kalit — `None`."""
+    capped = False
+    if reason in CAPPED_REASONS:
+        remaining = DAILY_EARN_CAP - await earned_since(session, user_id, CAPPED_REASONS, day_start)
+        if remaining <= 0:
+            return Award(amount=0, capped=True)
+        if amount > remaining:
+            amount, capped = remaining, True
+    tx = await apply_transaction(
+        session,
+        user_id=user_id,
+        amount=amount,
+        reason=reason,
+        idempotency_key=idempotency_key,
+        description=description,
+    )
+    if tx is None:
+        return None
+    return Award(amount=tx.amount, capped=capped)
 
 
 async def admin_adjust(
