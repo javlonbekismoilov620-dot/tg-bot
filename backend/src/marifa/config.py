@@ -1,0 +1,92 @@
+"""Ilova konfiguratsiyasi.
+
+Barcha maxfiy qiymatlar (bot tokeni, DB paroli, API kalitlari) faqat muhit
+o‘zgaruvchilari yoki `.env` fayl orqali beriladi va hech qachon kodga yozilmaydi.
+"""
+
+from __future__ import annotations
+
+from enum import StrEnum
+from functools import lru_cache
+from typing import Annotated
+from zoneinfo import ZoneInfo
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+
+class Environment(StrEnum):
+    DEVELOPMENT = "development"
+    TEST = "test"
+    PRODUCTION = "production"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=(".env", "../.env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # --- Brend ---
+    app_name: str = "MARIFA"
+
+    # --- Umumiy ---
+    environment: Environment = Environment.DEVELOPMENT
+    log_level: str = "INFO"
+    log_json: bool = False
+    timezone: str = "Asia/Tashkent"
+    secret_key: SecretStr = Field(..., min_length=32)
+
+    # --- Telegram ---
+    bot_token: SecretStr
+    admin_ids: Annotated[list[int], NoDecode] = Field(default_factory=list)
+    support_username: str | None = None
+
+    # --- Ma’lumotlar bazasi va kesh ---
+    database_url: str = "postgresql+asyncpg://marifa:marifa@localhost:5432/marifa"
+    database_echo: bool = False
+    redis_url: str | None = None
+
+    # --- Xavfsizlik ---
+    rate_limit_events: int = 20
+    rate_limit_window_seconds: int = 10
+    init_data_ttl_seconds: int = 60 * 60 * 24
+
+    # --- API ---
+    api_cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
+
+    @field_validator("admin_ids", mode="before")
+    @classmethod
+    def _parse_admin_ids(cls, value: object) -> object:
+        if isinstance(value, str):
+            return [int(part) for part in value.replace(" ", "").split(",") if part]
+        if isinstance(value, int):
+            return [value]
+        return value
+
+    @field_validator("api_cors_origins", mode="before")
+    @classmethod
+    def _parse_origins(cls, value: object) -> object:
+        if isinstance(value, str):
+            return [part.strip() for part in value.split(",") if part.strip()]
+        return value
+
+    @field_validator("timezone")
+    @classmethod
+    def _validate_timezone(cls, value: str) -> str:
+        ZoneInfo(value)  # noto‘g‘ri bo‘lsa xato beradi
+        return value
+
+    @property
+    def tz(self) -> ZoneInfo:
+        return ZoneInfo(self.timezone)
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment is Environment.PRODUCTION
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()  # type: ignore[call-arg]

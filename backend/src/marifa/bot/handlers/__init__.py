@@ -1,0 +1,38 @@
+"""Routerlar tartibi muhim: umumiy buyruqlar → onboarding → bo‘limlar → fallback."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+
+from aiogram import Router
+
+from marifa.bot.handlers import (
+    admin,
+    coins,
+    errors,
+    fallback,
+    menu,
+    onboarding,
+    profile,
+    settings,
+    start,
+)
+
+
+@lru_cache(maxsize=1)
+def build_root_router() -> Router:
+    # aiogram bitta routerni ikki ota-routerga ulashga yo‘l qo‘ymaydi, shu sababli ildiz
+    # router jarayon davomida bir marta yaratiladi (bitta jarayon — bitta Dispatcher).
+    root = Router(name="root")
+    root.include_routers(
+        errors.router,
+        start.router,
+        onboarding.router,
+        admin.router,
+        menu.router,
+        profile.router,
+        coins.router,
+        settings.router,
+        fallback.router,
+    )
+    return root

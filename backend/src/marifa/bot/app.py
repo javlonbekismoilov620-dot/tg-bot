@@ -1,0 +1,116 @@
+"""Bot va Dispatcher’ni yig‘ish hamda ishga tushirish."""
+
+from __future__ import annotations
+
+import asyncio
+from contextlib import suppress
+
+from aiogram import Bot, Dispatcher
+from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
+from aiogram.exceptions import TelegramAPIError
+from aiogram.fsm.storage.base import BaseStorage
+from aiogram.fsm.storage.memory import MemoryStorage
+from aiogram.fsm.storage.redis import RedisStorage
+from aiogram.types import BotCommand, BotCommandScopeAllPrivateChats
+from aiogram.utils.callback_answer import CallbackAnswerMiddleware
+from redis.asyncio import Redis
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+from marifa.bot import texts
+from marifa.bot.handlers import build_root_router
+from marifa.bot.middlewares.db import DbSessionMiddleware
+from marifa.bot.middlewares.throttling import ThrottlingMiddleware
+from marifa.bot.middlewares.user import UserMiddleware
+from marifa.config import Settings, get_settings
+from marifa.db.session import create_engine, create_sessionmaker
+from marifa.infra.ratelimit import MemoryRateLimiter, RateLimiter, RedisRateLimiter
+from marifa.logging import get_logger, setup_logging
+
+log = get_logger(__name__)
+
+FSM_TTL_SECONDS = 60 * 60 * 24 * 7
+
+
+def create_bot(settings: Settings) -> Bot:
+    return Bot(
+        token=settings.bot_token.get_secret_value(),
+        default=DefaultBotProperties(parse_mode=ParseMode.HTML, link_preview_is_disabled=True),
+    )
+
+
+def build_dispatcher(
+    *,
+    settings: Settings,
+    sessionmaker: async_sessionmaker[AsyncSession],
+    storage: BaseStorage,
+    rate_limiter: RateLimiter,
+) -> Dispatcher:
+    dp = Dispatcher(storage=storage, settings=settings)
+
+    # Tartib: arzon tekshiruvlar birinchi — rate limit → DB sessiya → foydalanuvchi.
+    dp.update.outer_middleware(ThrottlingMiddleware(rate_limiter))
+    dp.update.outer_middleware(DbSessionMiddleware(sessionmaker))
+    dp.update.outer_middleware(UserMiddleware(settings))
+    dp.callback_query.middleware(CallbackAnswerMiddleware())
+
+    dp.include_router(build_root_router())
+    return dp
+
+
+async def configure_bot_profile(bot: Bot) -> None:
+    """Buyruqlar menyusi va bot tavsifi (o‘zbek tilida). Xato bo‘lsa ishga tushish to‘xtamaydi."""
+    commands = [BotCommand(command=name, description=desc) for name, desc in texts.COMMANDS]
+    try:
+        await bot.set_my_commands(commands, scope=BotCommandScopeAllPrivateChats())
+        await bot.set_my_short_description(texts.fmt(texts.BOT_SHORT_DESCRIPTION))
+        await bot.set_my_description(texts.fmt(texts.BOT_DESCRIPTION))
+    except TelegramAPIError as exc:
+        log.warning("bot_profile_update_failed", error=str(exc))
+
+
+async def run_polling() -> None:
+    settings = get_settings()
+    setup_logging(settings.log_level, settings.log_json)
+
+    engine = create_engine(settings.database_url, echo=settings.database_echo)
+    sessionmaker = create_sessionmaker(engine)
+
+    redis: Redis | None = Redis.from_url(settings.redis_url) if settings.redis_url else None
+    storage: BaseStorage
+    rate_limiter: RateLimiter
+    if redis is not None:
+        storage = RedisStorage(redis, state_ttl=FSM_TTL_SECONDS, data_ttl=FSM_TTL_SECONDS)
+        rate_limiter = RedisRateLimiter(
+            redis, settings.rate_limit_events, settings.rate_limit_window_seconds
+        )
+    else:
+        log.warning("redis_not_configured", detail="MemoryStorage ishlatilmoqda (faqat dev uchun)")
+        storage = MemoryStorage()
+        rate_limiter = MemoryRateLimiter(
+            settings.rate_limit_events, settings.rate_limit_window_seconds
+        )
+
+    bot = create_bot(settings)
+    dp = build_dispatcher(
+        settings=settings, sessionmaker=sessionmaker, storage=storage, rate_limiter=rate_limiter
+    )
+
+    try:
+        me = await bot.get_me()
+        log.info("bot_starting", username=me.username, environment=settings.environment.value)
+        await configure_bot_profile(bot)
+        await bot.delete_webhook(drop_pending_updates=False)
+        await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
+    finally:
+        await dp.storage.close()
+        await bot.session.close()
+        await engine.dispose()
+        if redis is not None:
+            with suppress(Exception):
+                await redis.aclose()
+
+
+def main() -> None:
+    with suppress(KeyboardInterrupt):
+        asyncio.run(run_polling())

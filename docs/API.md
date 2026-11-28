@@ -1,0 +1,33 @@
+# API (FastAPI)
+
+Asosiy manzil: `/api/v1`. Autentifikatsiya: `Authorization: tma <Telegram.WebApp.initData>`.
+Development rejimida interaktiv hujjat: `http://localhost:8000/docs` (production’da o‘chirilgan).
+
+## Joriy endpointlar (Sprint 1)
+
+| Metod | Yo‘l | Ruxsat | Tavsif |
+|---|---|---|---|
+| GET | `/health` | ochiq | Jarayon tirikligi |
+| GET | `/health/ready` | ochiq | DB ulanishi tekshiruvi (503 — tayyor emas) |
+| GET | `/api/v1/me` | foydalanuvchi | Profil: ism, daraja, tangalar, qiziqishlar, janrlar, maqsad, maxfiylik. Birinchi kirishda foydalanuvchi ro‘yxatga olinadi |
+| GET | `/api/v1/categories` | ochiq | Faol janrlar ro‘yxati |
+| GET | `/api/v1/admin/stats` | admin+ | Platforma ko‘rsatkichlari |
+
+Xatolar: `401` — initData yo‘q, imzo noto‘g‘ri yoki muddati o‘tgan; `403` — hisob cheklangan
+yoki rol yetarli emas.
+
+## Rejalashtirilgan endpointlar
+
+| Sprint | Endpointlar |
+|---|---|
+| 1→3 | `PATCH /me` (ism, qiziqishlar, janrlar, maxfiylik), `POST /me/onboarding`, `DELETE /me` |
+| 2 | `GET /books?query=&category=&sort=popular\|rating\|new\|trending&cursor=`, `GET /books/{id}`, `GET /authors/{id}`, `GET /categories/{slug}/books` |
+| 3 | `GET/POST/PATCH/DELETE /shelf`, `POST /reading-logs`, `GET /stats?range=week\|month\|year`, `GET/POST /notes` |
+| 4 | `GET/POST/PATCH /goals`, `GET /coins`, `GET /coins/transactions?cursor=`, `GET /achievements`, `GET /tasks/today`, `GET /shop`, `POST /shop/{item}/purchase` |
+| 5 | `GET /leaderboards/{period}/{metric}`, `GET/POST /books/{id}/reviews`, `POST /reviews/{id}/vote`, `POST /reports`, `GET /quizzes/today`, `POST /quizzes/{id}/attempts`, `GET/POST /clubs`, `POST /clubs/{id}/join` |
+| 6 | `POST /recommendations` (javoblar → 3–5 kitob + sabab) |
+| 8 | `/admin/books` (CRUD + muqova yuklash), `/admin/categories`, `/admin/users` (cheklash, rol), `/admin/coins/adjust`, `/admin/achievements`, `/admin/quizzes`, `/admin/tasks`, `/admin/marathons`, `/admin/reports`, `/admin/broadcasts`, `/admin/audit` |
+
+Tamoyillar: kursor asosidagi sahifalash, Pydantic orqali kirish validatsiyasi, har bir yozish
+amali uchun idempotentlik (`Idempotency-Key` sarlavhasi — tanga va xarid amallarida majburiy),
+admin endpointlari `require_role(...)` bilan himoyalangan va audit jurnaliga yoziladi.

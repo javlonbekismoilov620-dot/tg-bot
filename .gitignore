@@ -1,0 +1,31 @@
+# Maxfiy ma’lumotlar — hech qachon commit qilinmaydi
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node (Mini App — Sprint 7)
+node_modules/
+
+# IDE va tizim
+.idea/
+.vscode/
+.DS_Store
+
+# Lokal ma’lumotlar
+*.log
+backups/

@@ -1,1 +1,92 @@
-# tg-bot
+# 📚 MARIFA
+
+**O‘zbek kitobxonlari uchun premium raqamli ekotizim** — Telegram bot va Telegram Mini App.
+
+Kutubxona va qidiruv, shaxsiy kitob javoni, marralar, 🪙 Kitob tangalari, yutuqlar, reyting,
+AI tavsiyachi va kitobxonlar hamjamiyati — barchasi Telegram ichida, to‘liq o‘zbek tilida.
+
+> Loyiha nomi konfiguratsiyadan o‘zgartiriladi: `.env` → `APP_NAME`.
+
+## Holat
+
+| Sprint | Mazmuni | Holat |
+|---|---|---|
+| 1 | Ishlaydigan bot, ro‘yxatdan o‘tish, profil, sozlamalar, tanga ledgeri, RBAC, API asosi | ✅ |
+| 2 | Kutubxona, qidiruv (lotin + kirill), kitob va muallif sahifalari | ⏭ |
+| 3–9 | Javon, statistika, marralar, yutuqlar, reyting, AI, Mini App, admin panel, deploy | 🗺 |
+
+Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (har bir sprint hisoboti shu yerda).
+
+## Hujjatlar
+
+* [Arxitektura](docs/ARCHITECTURE.md) — tizim sxemasi, texnologiyalar, papkalar, bot ↔ Mini App integratsiyasi, xavfsizlik, tanga iqtisodiyoti, mualliflik huquqi siyosati
+* [Ma’lumotlar bazasi](docs/DATABASE.md) — joriy va rejalashtirilgan sxema
+* [API](docs/API.md) — joriy va rejalashtirilgan endpointlar
+* [Yo‘l xaritasi](docs/ROADMAP.md) — sprintlar va hisobotlar
+
+## Tez ishga tushirish
+
+### 1. Bot yaratish
+1. Telegram’da [@BotFather](https://t.me/BotFather) → `/newbot` → tokenni oling.
+2. O‘zingizning Telegram ID’ingizni bilib oling (masalan, [@userinfobot](https://t.me/userinfobot)) — u admin bo‘ladi.
+
+### 2. Sozlash
+```bash
+cp .env.example .env
+# .env ichida to‘ldiring: BOT_TOKEN, ADMIN_IDS, SECRET_KEY, POSTGRES_PASSWORD (va DATABASE_URL’dagi parol)
+python -c "import secrets; print(secrets.token_urlsafe(48))"   # SECRET_KEY uchun
+```
+
+### 3a. Docker bilan (tavsiya etiladi)
+```bash
+docker compose up -d --build     # postgres + redis + migratsiya + bot + api
+docker compose logs -f bot
+```
+
+### 3b. Lokal (Python 3.12+, [uv](https://docs.astral.sh/uv/), PostgreSQL 16, Redis)
+```bash
+make install       # bog‘liqliklar
+make migrate       # sxema + boshlang‘ich janrlar
+make bot           # bot (polling)
+make api           # API: http://localhost:8000/docs
+```
+
+Botga `/start` yuboring. Admin statistikasi: `/admin`.
+
+## Testlar
+
+Testlar haqiqiy PostgreSQL’da ishlaydi (sxema migratsiyalar orqali yaratiladi):
+
+```bash
+createdb marifa_test   # yoki: TEST_DATABASE_URL=postgresql+asyncpg://user:pass@host:5432/db
+make lint
+make test
+```
+
+Bot oqimlari Telegram serverisiz, foydalanuvchi kabi tugmalarni matni bo‘yicha bosib sinanadi
+(`backend/tests/telegram_harness.py`).
+
+## Muhit o‘zgaruvchilari
+
+| O‘zgaruvchi | Majburiy | Tavsif |
+|---|---|---|
+| `BOT_TOKEN` | ✅ | @BotFather tokeni |
+| `SECRET_KEY` | ✅ | Kamida 32 belgi; HMAC izlar uchun |
+| `DATABASE_URL` | ✅ | `postgresql+asyncpg://…` |
+| `ADMIN_IDS` | | Superadmin Telegram ID’lari (vergul bilan) |
+| `REDIS_URL` | prod’da ✅ | FSM holatlari va rate limit; bo‘sh bo‘lsa — xotira (faqat dev) |
+| `APP_NAME` | | Brend nomi (standart: `MARIFA`) |
+| `SUPPORT_USERNAME` | | `/help`dagi aloqa |
+| `TIMEZONE` | | Standart: `Asia/Tashkent` |
+| `RATE_LIMIT_EVENTS`, `RATE_LIMIT_WINDOW_SECONDS` | | Standart: 10 soniyada 20 so‘rov |
+| `INIT_DATA_TTL_SECONDS` | | Mini App initData muddati (standart: 24 soat) |
+| `API_CORS_ORIGINS` | | Mini App domeni(lar)i |
+| `ENVIRONMENT`, `LOG_LEVEL`, `LOG_JSON` | | `production`da `/docs` o‘chadi; JSON loglar |
+
+`.env` fayli `.gitignore`da — maxfiy kalitlar hech qachon repozitoriyaga tushmaydi.
+
+## Mualliflik huquqi
+
+MARIFA faqat qonuniy foydalanish mumkin bo‘lgan kontentni taqdim etadi: jamoat mulkidagi
+asarlar, nashriyotlar ruxsat bergan fayllar, rasmiy o‘qish va xarid havolalari. Batafsil —
+[arxitektura hujjatining 8-bo‘limi](docs/ARCHITECTURE.md#8-mualliflik-huquqi-siyosati).
