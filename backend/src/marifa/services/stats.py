@@ -10,8 +10,9 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from marifa.core.timeutils import to_local, utcnow
-from marifa.db.models import User
+from marifa.db.models import Author, Book, SearchQuery, User
 from marifa.services import coins
+from marifa.services.catalog import ZeroResultQuery, top_zero_result_queries
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,6 +23,11 @@ class PlatformStats:
     active_7d: int
     blocked_users: int
     coins_issued: int
+    books: int
+    authors: int
+    searches_7d: int
+    zero_result_7d: int
+    top_zero_queries: tuple[ZeroResultQuery, ...]
 
 
 async def platform_stats(session: AsyncSession, tz: ZoneInfo) -> PlatformStats:
@@ -39,6 +45,15 @@ async def platform_stats(session: AsyncSession, tz: ZoneInfo) -> PlatformStats:
             )
         )
     ).one()
+    week_ago = now - timedelta(days=7)
+    searches = (
+        await session.execute(
+            select(
+                func.count(SearchQuery.id),
+                func.count(SearchQuery.id).filter(SearchQuery.results_count == 0),
+            ).where(SearchQuery.created_at >= week_ago)
+        )
+    ).one()
     return PlatformStats(
         total_users=row[0],
         onboarded_users=row[1],
@@ -46,4 +61,9 @@ async def platform_stats(session: AsyncSession, tz: ZoneInfo) -> PlatformStats:
         active_7d=row[3],
         blocked_users=row[4],
         coins_issued=await coins.total_issued(session),
+        books=int(await session.scalar(select(func.count(Book.id)).where(Book.is_published)) or 0),
+        authors=int(await session.scalar(select(func.count(Author.id))) or 0),
+        searches_7d=searches[0],
+        zero_result_7d=searches[1],
+        top_zero_queries=tuple(await top_zero_result_queries(session, since=week_ago)),
     )

@@ -228,11 +228,14 @@ async def test_profile_and_coins(harness: BotHarness) -> None:
     assert "real pul emas" in rules and f"+{SIGNUP_BONUS} 🪙" in rules
 
 
-async def test_unknown_text_after_onboarding(harness: BotHarness) -> None:
+async def test_unknown_message_after_onboarding(harness: BotHarness) -> None:
     h = harness
     await onboard(h)
-    await h.send(UID, "qandaydir matn")
+    await h.send_sticker(UID)
     assert h.last_text(UID) == texts.FALLBACK
+    # Erkin matn — qidiruv so‘rovi
+    await h.send(UID, "qandaydir matn")
+    assert "hech narsa topilmadi" in h.last_text(UID)
     await h.send(UID, "/start")
     assert "Bosh menyu" in h.last_text(UID)
 
@@ -346,6 +349,7 @@ async def test_admin_panel_requires_role(harness: BotHarness) -> None:
     h = harness
     await onboard(h)
     await h.send(UID, "/admin")
+    assert "«/admin»" not in h.last_text(UID)
     assert h.last_text(UID) == texts.FALLBACK  # mavjudligi oshkor qilinmaydi
 
     await onboard(h, ADMIN_UID)

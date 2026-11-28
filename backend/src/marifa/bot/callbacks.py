@@ -43,6 +43,33 @@ class AdminCb(CallbackData, prefix="adm"):
     act: str
 
 
+class LibCb(CallbackData, prefix="lib"):
+    """Kutubxona ro‘yxatlari: `home`, `cat` (id — janr), `new`, `pop`, `trend`, `authors`."""
+
+    v: str
+    id: int = 0
+    p: int = 0
+
+
+class BookCb(CallbackData, prefix="bk"):
+    """Kitob kartochkasi. `o` — qayerdan ochilgani (orqaga qaytish uchun, `nav.Origin`)."""
+
+    id: int
+    o: str = ""
+
+
+class AuthorCb(CallbackData, prefix="au"):
+    id: int
+    o: str = ""
+
+
+class SearchCb(CallbackData, prefix="sr"):
+    """Saqlangan qidiruv natijalari sahifasi (`search_queries.id`)."""
+
+    id: int
+    p: int = 0
+
+
 class Act(StrEnum):
     """Onboarding va sozlamalardagi umumiy harakatlar."""
 

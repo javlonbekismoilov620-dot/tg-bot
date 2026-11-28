@@ -34,8 +34,10 @@ from alembic.config import Config
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
+from marifa.cli import DEFAULT_CATALOG
 from marifa.config import Settings, get_settings
 from marifa.db.session import create_engine, create_sessionmaker
+from marifa.services.catalog_import import import_catalog, load_catalog_file
 
 get_settings.cache_clear()
 
@@ -64,6 +66,10 @@ async def engine(settings: Settings) -> AsyncIterator[AsyncEngine]:
         await conn.execute(text("CREATE SCHEMA public"))
     async with engine.begin() as conn:
         await conn.run_sync(lambda sync_conn: command.upgrade(_alembic_config(sync_conn), "head"))
+    # Boshlang‘ich katalog — botdagi kutubxona va qidiruv real ma’lumot bilan sinaladi.
+    async with create_sessionmaker(engine)() as session:
+        await import_catalog(session, load_catalog_file(DEFAULT_CATALOG))
+        await session.commit()
     yield engine
     await engine.dispose()
 

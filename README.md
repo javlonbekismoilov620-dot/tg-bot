@@ -12,8 +12,9 @@ AI tavsiyachi va kitobxonlar hamjamiyati — barchasi Telegram ichida, to‘liq 
 | Sprint | Mazmuni | Holat |
 |---|---|---|
 | 1 | Ishlaydigan bot, ro‘yxatdan o‘tish, profil, sozlamalar, tanga ledgeri, RBAC, API asosi | ✅ |
-| 2 | Kutubxona, qidiruv (lotin + kirill), kitob va muallif sahifalari | ⏭ |
-| 3–9 | Javon, statistika, marralar, yutuqlar, reyting, AI, Mini App, admin panel, deploy | 🗺 |
+| 2 | Kutubxona (janrlar, to‘plamlar, mualliflar), xatolarga chidamli lotin/kirill qidiruvi, kitob sahifalari, huquqiy manbalar, boshlang‘ich katalog | ✅ |
+| 3 | Shaxsiy javon, o‘qish jurnali, baholash, statistika | ⏭ |
+| 4–9 | Marralar, yutuqlar, reyting, AI, Mini App, admin panel, deploy | 🗺 |
 
 Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (har bir sprint hisoboti shu yerda).
 
@@ -22,6 +23,7 @@ Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (har bir sprint hisoboti shu yerda)
 * [Arxitektura](docs/ARCHITECTURE.md) — tizim sxemasi, texnologiyalar, papkalar, bot ↔ Mini App integratsiyasi, xavfsizlik, tanga iqtisodiyoti, mualliflik huquqi siyosati
 * [Ma’lumotlar bazasi](docs/DATABASE.md) — joriy va rejalashtirilgan sxema
 * [API](docs/API.md) — joriy va rejalashtirilgan endpointlar
+* [Katalog](docs/CATALOG.md) — kitob qo‘shish, JSON formati, qonuniy manbalar qoidalari
 * [Yo‘l xaritasi](docs/ROADMAP.md) — sprintlar va hisobotlar
 
 ## Tez ishga tushirish
@@ -39,19 +41,20 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"   # SECRET_KEY uchu
 
 ### 3a. Docker bilan (tavsiya etiladi)
 ```bash
-docker compose up -d --build     # postgres + redis + migratsiya + bot + api
+docker compose up -d --build     # postgres + redis + migratsiya + katalog + bot + api
 docker compose logs -f bot
 ```
 
 ### 3b. Lokal (Python 3.12+, [uv](https://docs.astral.sh/uv/), PostgreSQL 16, Redis)
 ```bash
 make install       # bog‘liqliklar
-make migrate       # sxema + boshlang‘ich janrlar
+make migrate       # sxema + janrlar
+make seed          # boshlang‘ich katalog (42 muallif, 49 kitob)
 make bot           # bot (polling)
 make api           # API: http://localhost:8000/docs
 ```
 
-Botga `/start` yuboring. Admin statistikasi: `/admin`.
+Botga `/start` yuboring. Admin statistikasi: `/admin`. O‘z kitoblaringizni qo‘shish: [docs/CATALOG.md](docs/CATALOG.md).
 
 ## Testlar
 

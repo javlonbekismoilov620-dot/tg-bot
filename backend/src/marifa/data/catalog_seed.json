@@ -1,0 +1,1162 @@
+{
+  "authors": [
+    {
+      "slug": "abdulla-qodiriy",
+      "name": "Abdulla Qodiriy",
+      "years": "1894–1938",
+      "bio": "O‘zbek realistik romanchiligining asoschisi. «O‘tkan kunlar» — o‘zbek adabiyotidagi birinchi roman."
+    },
+    {
+      "slug": "cholpon",
+      "name": "Cho‘lpon",
+      "years": "1897–1938",
+      "bio": "Shoir, dramaturg va romannavis, asl ismi Abdulhamid Sulaymon o‘g‘li. Jadid adabiyotining yorqin vakili."
+    },
+    {
+      "slug": "abdulla-qahhor",
+      "name": "Abdulla Qahhor",
+      "years": "1907–1968",
+      "bio": "Hikoya ustasi, romannavis va dramaturg. Qisqa, aniq va kinoyaga boy uslubi bilan tanilgan."
+    },
+    {
+      "slug": "gafur-gulom",
+      "name": "G‘afur G‘ulom",
+      "years": "1903–1966",
+      "bio": "Shoir va nosir. «Shum bola» qissasi o‘zbek adabiyotining eng sevimli asarlaridan biri."
+    },
+    {
+      "slug": "otkir-hoshimov",
+      "name": "O‘tkir Hoshimov",
+      "years": "1941–2013",
+      "bio": "Yozuvchi va jurnalist. Asarlari oddiy insonlar taqdiri, oila va vijdon haqida."
+    },
+    {
+      "slug": "pirimqul-qodirov",
+      "name": "Pirimqul Qodirov",
+      "years": "1928–2010",
+      "bio": "Tarixiy roman ustasi. «Yulduzli tunlar» romanida Bobur hayoti tasvirlangan."
+    },
+    {
+      "slug": "xudoyberdi-toxtaboyev",
+      "name": "Xudoyberdi To‘xtaboyev",
+      "bio": "Bolalar adabiyotining taniqli namoyandasi, quvnoq sarguzasht asarlar muallifi."
+    },
+    {
+      "slug": "oybek",
+      "name": "Oybek",
+      "years": "1905–1968",
+      "bio": "Shoir, romannavis va adabiyotshunos, asl ismi Muso Toshmuhammad o‘g‘li."
+    },
+    {
+      "slug": "odil-yoqubov",
+      "name": "Odil Yoqubov",
+      "years": "1926–2009",
+      "bio": "Yozuvchi va dramaturg, tarixiy hamda zamonaviy mavzudagi romanlar muallifi."
+    },
+    {
+      "slug": "togay-murod",
+      "name": "Tog‘ay Murod",
+      "years": "1948–2003",
+      "bio": "Qishloq hayoti va o‘zbek dehqonining ruhiyatini o‘ziga xos xalqona tilda tasvirlagan yozuvchi."
+    },
+    {
+      "slug": "alisher-navoiy",
+      "name": "Alisher Navoiy",
+      "years": "1441–1501",
+      "bio": "Buyuk shoir, mutafakkir va davlat arbobi. Turkiy tilda yaratilgan mumtoz adabiyotning cho‘qqisi."
+    },
+    {
+      "slug": "zahiriddin-muhammad-bobur",
+      "name": "Zahiriddin Muhammad Bobur",
+      "years": "1483–1530",
+      "bio": "Shoir, tarixchi va sarkarda, Boburiylar sulolasining asoschisi."
+    },
+    {
+      "slug": "fyodor-dostoyevskiy",
+      "name": "Fyodor Dostoyevskiy",
+      "years": "1821–1881",
+      "bio": "Rus yozuvchisi, inson ruhiyati va axloqiy tanlov haqidagi romanlar muallifi."
+    },
+    {
+      "slug": "lev-tolstoy",
+      "name": "Lev Tolstoy",
+      "years": "1828–1910",
+      "bio": "Rus yozuvchisi va mutafakkiri, jahon adabiyotining eng yirik romannavislaridan biri."
+    },
+    {
+      "slug": "mixail-bulgakov",
+      "name": "Mixail Bulgakov",
+      "years": "1891–1940",
+      "bio": "Rus yozuvchisi va dramaturgi."
+    },
+    {
+      "slug": "chingiz-aytmatov",
+      "name": "Chingiz Aytmatov",
+      "years": "1928–2008",
+      "bio": "Qirg‘iz yozuvchisi; asarlari o‘zbek kitobxonlari orasida ham juda mashhur."
+    },
+    {
+      "slug": "aleksey-tolstoy",
+      "name": "Aleksey Tolstoy",
+      "years": "1883–1945",
+      "bio": "Rus yozuvchisi, tarixiy, fantastik va bolalar uchun asarlar muallifi."
+    },
+    {
+      "slug": "jorj-oruell",
+      "name": "Jorj Oruell",
+      "years": "1903–1950",
+      "bio": "Ingliz yozuvchisi va publitsisti, totalitarizmni fosh etuvchi asarlar muallifi."
+    },
+    {
+      "slug": "antuan-de-sent-ekzyuperi",
+      "name": "Antuan de Sent-Ekzyuperi",
+      "years": "1900–1944",
+      "bio": "Fransuz yozuvchisi va uchuvchisi."
+    },
+    {
+      "slug": "paulo-koelo",
+      "name": "Paulo Koelo",
+      "years": "1947-yilda tug‘ilgan",
+      "bio": "Braziliyalik yozuvchi."
+    },
+    {
+      "slug": "ernest-xeminguey",
+      "name": "Ernest Xeminguey",
+      "years": "1899–1961",
+      "bio": "Amerikalik yozuvchi, 1954-yilgi adabiyot bo‘yicha Nobel mukofoti sovrindori."
+    },
+    {
+      "slug": "migel-de-servantes",
+      "name": "Migel de Servantes",
+      "years": "1547–1616",
+      "bio": "Ispan yozuvchisi, «Don Kixot» muallifi."
+    },
+    {
+      "slug": "aleksandr-dyuma",
+      "name": "Aleksandr Dyuma",
+      "years": "1802–1870",
+      "bio": "Fransuz yozuvchisi, sarguzasht va tarixiy romanlar muallifi."
+    },
+    {
+      "slug": "lyuis-kerroll",
+      "name": "Lyuis Kerroll",
+      "years": "1832–1898",
+      "bio": "Ingliz yozuvchisi, matematik va mantiqshunos."
+    },
+    {
+      "slug": "joan-rouling",
+      "name": "J. K. Rouling",
+      "years": "1965-yilda tug‘ilgan",
+      "bio": "Ingliz yozuvchisi, «Garri Potter» turkumi muallifi."
+    },
+    {
+      "slug": "viktor-frankl",
+      "name": "Viktor Frankl",
+      "years": "1905–1997",
+      "bio": "Avstriyalik psixiatr, logoterapiya asoschisi; natsistlar konslagerlarini boshidan kechirgan."
+    },
+    {
+      "slug": "daniel-kaneman",
+      "name": "Daniel Kaneman",
+      "years": "1934–2024",
+      "bio": "Psixolog, iqtisodiyot bo‘yicha Nobel mukofoti sovrindori (2002)."
+    },
+    {
+      "slug": "jeyms-klir",
+      "name": "Jeyms Klir",
+      "years": "1986-yilda tug‘ilgan",
+      "bio": "Amerikalik yozuvchi, odatlar va shaxsiy samaradorlik mavzusida yozadi."
+    },
+    {
+      "slug": "stiven-kovi",
+      "name": "Stiven Kovi",
+      "years": "1932–2012",
+      "bio": "Amerikalik yozuvchi va murabbiy, yetakchilik va samaradorlik bo‘yicha kitoblar muallifi."
+    },
+    {
+      "slug": "deyl-karnegi",
+      "name": "Deyl Karnegi",
+      "years": "1888–1955",
+      "bio": "Amerikalik yozuvchi va notiqlik san’ati murabbiyi."
+    },
+    {
+      "slug": "robert-kiyosaki",
+      "name": "Robert Kiyosaki",
+      "years": "1947-yilda tug‘ilgan",
+      "bio": "Amerikalik tadbirkor va moliyaviy savodxonlik bo‘yicha kitoblar muallifi."
+    },
+    {
+      "slug": "jorj-kleyson",
+      "name": "Jorj Kleyson",
+      "years": "1874–1957",
+      "bio": "Amerikalik yozuvchi va noshir."
+    },
+    {
+      "slug": "mark-avreliy",
+      "name": "Mark Avreliy",
+      "years": "121–180",
+      "bio": "Rim imperatori va stoik faylasuf."
+    },
+    {
+      "slug": "fridrix-nitsshe",
+      "name": "Fridrix Nitsshe",
+      "years": "1844–1900",
+      "bio": "Nemis faylasufi va filologi."
+    },
+    {
+      "slug": "abu-nasr-forobiy",
+      "name": "Abu Nasr Forobiy",
+      "years": "870–950",
+      "bio": "«Ikkinchi muallim» nomi bilan mashhur faylasuf va qomusiy olim."
+    },
+    {
+      "slug": "yuval-noy-harari",
+      "name": "Yuval Noy Harari",
+      "years": "1976-yilda tug‘ilgan",
+      "bio": "Isroillik tarixchi va yozuvchi."
+    },
+    {
+      "slug": "ibn-xaldun",
+      "name": "Ibn Xaldun",
+      "years": "1332–1406",
+      "bio": "Arab tarixchisi va mutafakkiri, ijtimoiy fanlarning ilk asoschilaridan biri."
+    },
+    {
+      "slug": "stiven-xoking",
+      "name": "Stiven Xoking",
+      "years": "1942–2018",
+      "bio": "Ingliz nazariy fizigi va kosmologi."
+    },
+    {
+      "slug": "karl-seygan",
+      "name": "Karl Seygan",
+      "years": "1934–1996",
+      "bio": "Amerikalik astronom va fanni ommalashtiruvchi."
+    },
+    {
+      "slug": "richard-dokins",
+      "name": "Richard Dokins",
+      "years": "1941-yilda tug‘ilgan",
+      "bio": "Ingliz evolyutsion biologi va yozuvchisi."
+    },
+    {
+      "slug": "muhammad-al-xorazmiy",
+      "name": "Muhammad al-Xorazmiy",
+      "years": "taxm. 780–850",
+      "bio": "Matematik, astronom va geograf; «algoritm» so‘zi uning nomidan kelib chiqqan."
+    },
+    {
+      "slug": "imom-buxoriy",
+      "name": "Imom Buxoriy",
+      "years": "810–870",
+      "bio": "Buyuk muhaddis, «Al-Jome’ as-sahih» to‘plamining muallifi."
+    }
+  ],
+  "publishers": [],
+  "books": [
+    {
+      "slug": "otkan-kunlar",
+      "title": "O‘tkan kunlar",
+      "authors": [
+        "abdulla-qodiriy"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "tarixiy roman",
+        "muhabbat",
+        "klassika"
+      ],
+      "language": "uz",
+      "publication_year": 1926,
+      "description": "XIX asr Turkistonida kechgan Otabek va Kumushning fojiali muhabbati haqida. O‘zbek adabiyotidagi birinchi roman sifatida tan olingan asar."
+    },
+    {
+      "slug": "mehrobdan-chayon",
+      "title": "Mehrobdan chayon",
+      "authors": [
+        "abdulla-qodiriy"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "tarixiy roman",
+        "klassika"
+      ],
+      "language": "uz",
+      "publication_year": 1929,
+      "description": "Qo‘qon xonligi davridagi saroy hayoti, Anvar va Ra’noning muhabbati hamda riyokorlik fosh etilgan roman."
+    },
+    {
+      "slug": "kecha-va-kunduz",
+      "title": "Kecha va kunduz",
+      "authors": [
+        "cholpon"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "klassika",
+        "ayol taqdiri"
+      ],
+      "language": "uz",
+      "publication_year": 1936,
+      "description": "Zebi taqdiri orqali mustamlaka davridagi Turkiston jamiyati va ayol erki masalasi ko‘rsatilgan roman."
+    },
+    {
+      "slug": "sarob",
+      "title": "Sarob",
+      "authors": [
+        "abdulla-qahhor"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "psixologik roman",
+        "klassika"
+      ],
+      "language": "uz",
+      "publication_year": 1937,
+      "description": "Shuhrat va mansab ortidan quvgan ziyoli Saidiyning ma’naviy inqirozi haqidagi roman."
+    },
+    {
+      "slug": "shum-bola",
+      "title": "Shum bola",
+      "authors": [
+        "gafur-gulom"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot",
+        "bolalar-adabiyoti"
+      ],
+      "tags": [
+        "qissa",
+        "hajv",
+        "sarguzasht"
+      ],
+      "language": "uz",
+      "publication_year": 1936,
+      "description": "Sho‘x va zukko bolaning sarguzashtlari orqali o‘tgan asr boshidagi hayot hazil va kinoya bilan tasvirlangan qissa."
+    },
+    {
+      "slug": "dunyoning-ishlari",
+      "title": "Dunyoning ishlari",
+      "authors": [
+        "otkir-hoshimov"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "qissa",
+        "ona",
+        "oila"
+      ],
+      "language": "uz",
+      "publication_year": 1982,
+      "description": "Ona haqidagi samimiy hikoyalardan tashkil topgan qissa."
+    },
+    {
+      "slug": "ikki-eshik-orasi",
+      "title": "Ikki eshik orasi",
+      "authors": [
+        "otkir-hoshimov"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "urush",
+        "qishloq hayoti",
+        "oila"
+      ],
+      "language": "uz",
+      "publication_year": 1986,
+      "description": "Bir necha qahramon tilidan hikoya qilinadigan, urush va undan keyingi yillarda qishloq ahlining taqdiri haqidagi roman."
+    },
+    {
+      "slug": "yulduzli-tunlar",
+      "title": "Yulduzli tunlar",
+      "authors": [
+        "pirimqul-qodirov"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "tarixiy roman",
+        "bobur"
+      ],
+      "language": "uz",
+      "publication_year": 1978,
+      "description": "Zahiriddin Muhammad Boburning hayoti va kurashlari haqidagi tarixiy roman."
+    },
+    {
+      "slug": "sariq-devni-minib",
+      "title": "Sariq devni minib",
+      "authors": [
+        "xudoyberdi-toxtaboyev"
+      ],
+      "categories": [
+        "bolalar-adabiyoti",
+        "ozbek-adabiyoti"
+      ],
+      "tags": [
+        "sarguzasht",
+        "sehr",
+        "hajv"
+      ],
+      "language": "uz",
+      "publication_year": 1968,
+      "description": "Sehrli qalpoqcha topib olgan Hoshimjonning quvnoq sarguzashtlari haqidagi roman."
+    },
+    {
+      "slug": "qutlug-qon",
+      "title": "Qutlug‘ qon",
+      "authors": [
+        "oybek"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "tarixiy roman",
+        "klassika"
+      ],
+      "language": "uz",
+      "publication_year": 1940,
+      "description": "Inqilob arafasidagi Turkiston hayoti, Yo‘lchi va Gulnorning taqdiri haqidagi roman."
+    },
+    {
+      "slug": "navoiy-oybek",
+      "title": "Navoiy",
+      "authors": [
+        "oybek"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "tarixiy roman",
+        "navoiy"
+      ],
+      "language": "uz",
+      "publication_year": 1944,
+      "description": "Alisher Navoiy hayoti va Hirot saroyidagi muhit haqida hikoya qiluvchi tarixiy roman."
+    },
+    {
+      "slug": "ulugbek-xazinasi",
+      "title": "Ulug‘bek xazinasi",
+      "authors": [
+        "odil-yoqubov"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "tarixiy roman",
+        "ulug‘bek"
+      ],
+      "language": "uz",
+      "publication_year": 1973,
+      "description": "Mirzo Ulug‘bekning so‘nggi kunlari va uning ilmiy merosini saqlab qolish uchun kurash haqidagi tarixiy roman."
+    },
+    {
+      "slug": "otamdan-qolgan-dalalar",
+      "title": "Otamdan qolgan dalalar",
+      "authors": [
+        "togay-murod"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "qishloq hayoti",
+        "dehqon"
+      ],
+      "language": "uz",
+      "description": "Paxta yakkahokimligi yillarida yer va mehnatga bog‘langan o‘zbek dehqoni taqdiri haqidagi roman."
+    },
+    {
+      "slug": "xamsa",
+      "title": "Xamsa",
+      "authors": [
+        "alisher-navoiy"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "doston",
+        "she’riyat",
+        "mumtoz adabiyot"
+      ],
+      "language": "uz",
+      "publication_year": 1485,
+      "description": "Besh dostondan iborat asar: «Hayrat ul-abror», «Farhod va Shirin», «Layli va Majnun», «Sab’ai sayyor», «Saddi Iskandariy»."
+    },
+    {
+      "slug": "mahbub-ul-qulub",
+      "title": "Mahbub ul-qulub",
+      "authors": [
+        "alisher-navoiy"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "falsafa"
+      ],
+      "tags": [
+        "mumtoz adabiyot",
+        "odob-axloq"
+      ],
+      "language": "uz",
+      "publication_year": 1500,
+      "description": "Navoiyning hayot tajribasi asosida jamiyat, axloq va odob haqida yozilgan nasriy asari."
+    },
+    {
+      "slug": "boburnoma",
+      "title": "Boburnoma",
+      "authors": [
+        "zahiriddin-muhammad-bobur"
+      ],
+      "categories": [
+        "ozbek-adabiyoti",
+        "tarix"
+      ],
+      "tags": [
+        "memuar",
+        "mumtoz adabiyot"
+      ],
+      "language": "uz",
+      "description": "Muallifning hayoti, Movarounnahr, Afg‘oniston va Hindiston tarixi, tabiati va xalqlari haqidagi XVI asr memuar asari."
+    },
+    {
+      "slug": "jinoyat-va-jazo",
+      "title": "Jinoyat va jazo",
+      "authors": [
+        "fyodor-dostoyevskiy"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "psixologik roman",
+        "klassika"
+      ],
+      "language": "ru",
+      "publication_year": 1866,
+      "description": "Kambag‘al talaba Raskolnikovning jinoyati va vijdon azobi haqidagi psixologik roman.",
+      "original_title": "Преступление и наказание"
+    },
+    {
+      "slug": "urush-va-tinchlik",
+      "title": "Urush va tinchlik",
+      "authors": [
+        "lev-tolstoy"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "tarixiy roman",
+        "urush",
+        "klassika"
+      ],
+      "language": "ru",
+      "publication_year": 1869,
+      "description": "Napoleon urushlari davrida rus jamiyati va bir necha oilaning taqdirini qamrab olgan epopeya.",
+      "original_title": "Война и мир"
+    },
+    {
+      "slug": "anna-karenina",
+      "title": "Anna Karenina",
+      "authors": [
+        "lev-tolstoy"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "muhabbat",
+        "oila",
+        "klassika"
+      ],
+      "language": "ru",
+      "publication_year": 1877,
+      "description": "Muhabbat, oila va jamiyat qoidalari o‘rtasida qolgan ayol taqdiri haqidagi roman.",
+      "original_title": "Анна Каренина"
+    },
+    {
+      "slug": "master-va-margarita",
+      "title": "Master va Margarita",
+      "authors": [
+        "mixail-bulgakov"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "fantastika",
+        "falsafiy roman"
+      ],
+      "language": "ru",
+      "publication_year": 1967,
+      "description": "Moskvaga kelgan sirli Voland va uning hamrohlari, shuningdek Master va Margaritaning muhabbati haqidagi falsafiy-fantastik roman.",
+      "original_title": "Мастер и Маргарита"
+    },
+    {
+      "slug": "asrni-qaritgan-kun",
+      "title": "Asrni qaritgan kun",
+      "authors": [
+        "chingiz-aytmatov"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "falsafiy roman",
+        "tarixiy xotira"
+      ],
+      "language": "ru",
+      "publication_year": 1980,
+      "description": "Cho‘ldagi kichik temir yo‘l bekatida yashovchi Edigey xotiralari orqali manqurt afsonasi va tarixiy xotira mavzusi yoritilgan roman.",
+      "original_title": "И дольше века длится день"
+    },
+    {
+      "slug": "oq-kema",
+      "title": "Oq kema",
+      "authors": [
+        "chingiz-aytmatov"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "qissa",
+        "ertak"
+      ],
+      "language": "ru",
+      "publication_year": 1970,
+      "description": "Buvasi bilan tog‘dagi qo‘rg‘onda yashovchi yetim bolaning ertaklarga to‘la olami va shafqatsiz haqiqat bilan to‘qnashuvi haqidagi qissa.",
+      "original_title": "Белый пароход"
+    },
+    {
+      "slug": "oltin-kalit",
+      "title": "Oltin kalit yoxud Buratinoning sarguzashtlari",
+      "authors": [
+        "aleksey-tolstoy"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "bolalar-adabiyoti"
+      ],
+      "tags": [
+        "ertak",
+        "sarguzasht"
+      ],
+      "language": "ru",
+      "publication_year": 1936,
+      "description": "Yog‘ochdan yasalgan sho‘x Buratino va uning do‘stlarining sirli oltin kalit ortidan sarguzashtlari.",
+      "original_title": "Золотой ключик, или Приключения Буратино"
+    },
+    {
+      "slug": "oruell-1984",
+      "title": "1984",
+      "authors": [
+        "jorj-oruell"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "antiutopiya",
+        "klassika"
+      ],
+      "language": "en",
+      "publication_year": 1949,
+      "description": "Hamma narsa nazorat qilinadigan totalitar davlatda haqiqatni izlagan Uinston Smit haqidagi antiutopiya.",
+      "original_title": "Nineteen Eighty-Four"
+    },
+    {
+      "slug": "kichkina-shahzoda",
+      "title": "Kichkina shahzoda",
+      "authors": [
+        "antuan-de-sent-ekzyuperi"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "bolalar-adabiyoti"
+      ],
+      "tags": [
+        "ertak",
+        "do‘stlik"
+      ],
+      "language": "fr",
+      "publication_year": 1943,
+      "description": "Boshqa sayyoradan kelgan bola va uchuvchining uchrashuvi orqali do‘stlik, mehr va mas’uliyat haqida hikoya qiluvchi asar.",
+      "original_title": "Le Petit Prince"
+    },
+    {
+      "slug": "alkimyogar",
+      "title": "Alkimyogar",
+      "authors": [
+        "paulo-koelo"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "orzu",
+        "sayohat"
+      ],
+      "language": "pt",
+      "publication_year": 1988,
+      "description": "Andalusiyalik cho‘pon yigit Santyagoning o‘z orzusi ortidan qilgan sayohati haqidagi asar.",
+      "original_title": "O Alquimista"
+    },
+    {
+      "slug": "chol-va-dengiz",
+      "title": "Chol va dengiz",
+      "authors": [
+        "ernest-xeminguey"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "qissa",
+        "iroda",
+        "nobel"
+      ],
+      "language": "en",
+      "publication_year": 1952,
+      "description": "Keksa baliqchi Santyagoning ulkan baliq bilan kurashi orqali inson irodasi tasvirlangan qissa.",
+      "original_title": "The Old Man and the Sea"
+    },
+    {
+      "slug": "don-kixot",
+      "title": "Don Kixot",
+      "authors": [
+        "migel-de-servantes"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "sarguzasht",
+        "hajv",
+        "klassika"
+      ],
+      "language": "es",
+      "publication_year": 1605,
+      "description": "Ritsarlik romanlarini o‘qib, o‘zini ritsar deb bilgan idalgo va uning sodiq yordamchisi Sancho Pansaning sarguzashtlari.",
+      "original_title": "Don Quijote de la Mancha"
+    },
+    {
+      "slug": "graf-monte-kristo",
+      "title": "Graf Monte-Kristo",
+      "authors": [
+        "aleksandr-dyuma"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "badiiy-adabiyot"
+      ],
+      "tags": [
+        "sarguzasht",
+        "qasos"
+      ],
+      "language": "fr",
+      "publication_year": 1844,
+      "description": "Nohaq zindonga tashlangan dengizchi Edmon Dantesning qochishi va qasos olishi haqidagi sarguzasht roman.",
+      "original_title": "Le Comte de Monte-Cristo"
+    },
+    {
+      "slug": "alisa-mojizalar-mamlakatida",
+      "title": "Alisa mo‘jizalar mamlakatida",
+      "authors": [
+        "lyuis-kerroll"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "bolalar-adabiyoti"
+      ],
+      "tags": [
+        "ertak",
+        "fantastika"
+      ],
+      "language": "en",
+      "publication_year": 1865,
+      "description": "Quyon iniga tushib ketgan qizcha Alisaning g‘aroyib olamdagi sarguzashtlari.",
+      "original_title": "Alice’s Adventures in Wonderland"
+    },
+    {
+      "slug": "garri-potter-va-falsafa-toshi",
+      "title": "Garri Potter va falsafa toshi",
+      "authors": [
+        "joan-rouling"
+      ],
+      "categories": [
+        "jahon-adabiyoti",
+        "bolalar-adabiyoti"
+      ],
+      "tags": [
+        "fantastika",
+        "sehr",
+        "sarguzasht"
+      ],
+      "language": "en",
+      "publication_year": 1997,
+      "description": "Sehrgarlar maktabi Xogvartsga qabul qilingan yetim bola Garri Potterning birinchi o‘quv yili haqida.",
+      "original_title": "Harry Potter and the Philosopher’s Stone"
+    },
+    {
+      "slug": "hayot-manosini-izlab",
+      "title": "Hayot ma’nosini izlab",
+      "authors": [
+        "viktor-frankl"
+      ],
+      "categories": [
+        "psixologiya",
+        "shaxsiy-rivojlanish"
+      ],
+      "tags": [
+        "ma’no",
+        "logoterapiya"
+      ],
+      "language": "de",
+      "publication_year": 1946,
+      "description": "Konslagerni boshidan kechirgan psixiatrning eng og‘ir sharoitda ham hayot ma’nosini topish mumkinligi haqidagi kitobi.",
+      "original_title": "Man’s Search for Meaning"
+    },
+    {
+      "slug": "tez-va-sekin-fikrlash",
+      "title": "Tez va sekin fikrlash",
+      "authors": [
+        "daniel-kaneman"
+      ],
+      "categories": [
+        "psixologiya",
+        "ilm-fan"
+      ],
+      "tags": [
+        "tafakkur",
+        "qaror qabul qilish"
+      ],
+      "language": "en",
+      "publication_year": 2011,
+      "description": "Tafakkurning ikki tizimi — tezkor, intuitiv va sekin, mantiqiy fikrlash — hamda qaror qabul qilishdagi xatolar haqida.",
+      "original_title": "Thinking, Fast and Slow"
+    },
+    {
+      "slug": "atom-odatlar",
+      "title": "Atom odatlar",
+      "authors": [
+        "jeyms-klir"
+      ],
+      "categories": [
+        "shaxsiy-rivojlanish",
+        "psixologiya"
+      ],
+      "tags": [
+        "odatlar",
+        "samaradorlik"
+      ],
+      "language": "en",
+      "publication_year": 2018,
+      "description": "Kichik, ammo izchil o‘zgarishlar orqali yaxshi odatlarni shakllantirish va yomonlaridan qutulish bo‘yicha amaliy qo‘llanma.",
+      "original_title": "Atomic Habits"
+    },
+    {
+      "slug": "yuksak-samarali-insonlarning-7-odati",
+      "title": "Yuksak samarali insonlarning 7 odati",
+      "authors": [
+        "stiven-kovi"
+      ],
+      "categories": [
+        "shaxsiy-rivojlanish",
+        "biznes"
+      ],
+      "tags": [
+        "odatlar",
+        "yetakchilik"
+      ],
+      "language": "en",
+      "publication_year": 1989,
+      "description": "Shaxsiy va kasbiy samaradorlikka tamoyillar asosida erishish haqidagi kitob.",
+      "original_title": "The 7 Habits of Highly Effective People"
+    },
+    {
+      "slug": "dost-orttirish-va-odamlarga-tasir",
+      "title": "Qanday qilib do‘st orttirish va odamlarga ta’sir o‘tkazish mumkin",
+      "authors": [
+        "deyl-karnegi"
+      ],
+      "categories": [
+        "shaxsiy-rivojlanish",
+        "psixologiya"
+      ],
+      "tags": [
+        "muloqot",
+        "munosabatlar"
+      ],
+      "language": "en",
+      "publication_year": 1936,
+      "description": "Muloqot, odamlar bilan munosabat va ishonch qozonish bo‘yicha mashhur qo‘llanma.",
+      "original_title": "How to Win Friends and Influence People"
+    },
+    {
+      "slug": "boy-ota-kambagal-ota",
+      "title": "Boy ota, kambag‘al ota",
+      "authors": [
+        "robert-kiyosaki"
+      ],
+      "categories": [
+        "biznes",
+        "shaxsiy-rivojlanish"
+      ],
+      "tags": [
+        "moliya",
+        "moliyaviy savodxonlik"
+      ],
+      "language": "en",
+      "publication_year": 1997,
+      "description": "Ikki xil «ota»ning pul haqidagi qarashlari orqali moliyaviy savodxonlik asoslari tushuntiriladi.",
+      "original_title": "Rich Dad Poor Dad"
+    },
+    {
+      "slug": "bobilning-eng-boy-odami",
+      "title": "Bobilning eng boy odami",
+      "authors": [
+        "jorj-kleyson"
+      ],
+      "categories": [
+        "biznes"
+      ],
+      "tags": [
+        "moliya",
+        "tejamkorlik"
+      ],
+      "language": "en",
+      "publication_year": 1926,
+      "description": "Qadimgi Bobil haqidagi masallar orqali tejash, sarmoya va shaxsiy moliya qoidalari bayon qilingan kitob.",
+      "original_title": "The Richest Man in Babylon"
+    },
+    {
+      "slug": "mulohazalar",
+      "title": "Mulohazalar",
+      "authors": [
+        "mark-avreliy"
+      ],
+      "categories": [
+        "falsafa"
+      ],
+      "tags": [
+        "stoitsizm",
+        "o‘zini boshqarish"
+      ],
+      "language": "el",
+      "description": "Rim imperatorining o‘zi uchun yozgan qaydlari: stoitsizm ruhida o‘zini boshqarish, burch va xotirjamlik haqida.",
+      "original_title": "Meditations"
+    },
+    {
+      "slug": "zaratushtra-shunday-degan-edi",
+      "title": "Zaratushtra shunday degan edi",
+      "authors": [
+        "fridrix-nitsshe"
+      ],
+      "categories": [
+        "falsafa"
+      ],
+      "tags": [
+        "falsafiy asar"
+      ],
+      "language": "de",
+      "publication_year": 1883,
+      "description": "Donishmand Zaratushtra nutqlari orqali inson, iroda va qadriyatlar haqidagi g‘oyalar bayon etilgan falsafiy-badiiy asar.",
+      "original_title": "Also sprach Zarathustra"
+    },
+    {
+      "slug": "fozil-odamlar-shahri",
+      "title": "Fozil odamlar shahri",
+      "authors": [
+        "abu-nasr-forobiy"
+      ],
+      "categories": [
+        "falsafa"
+      ],
+      "tags": [
+        "ideal jamiyat",
+        "adolat"
+      ],
+      "language": "ar",
+      "description": "Ideal jamiyat va adolatli boshqaruv haqidagi X asr falsafiy risolasi."
+    },
+    {
+      "slug": "sapiens",
+      "title": "Sapiens: insoniyatning qisqacha tarixi",
+      "authors": [
+        "yuval-noy-harari"
+      ],
+      "categories": [
+        "tarix",
+        "ilm-fan"
+      ],
+      "tags": [
+        "insoniyat tarixi"
+      ],
+      "language": "he",
+      "publication_year": 2011,
+      "description": "Ilk odamlardan bugungi kungacha: kognitiv, agrar va ilmiy inqiloblar insoniyatni qanday o‘zgartirgani haqida.",
+      "original_title": "Sapiens: A Brief History of Humankind"
+    },
+    {
+      "slug": "muqaddima",
+      "title": "Muqaddima",
+      "authors": [
+        "ibn-xaldun"
+      ],
+      "categories": [
+        "tarix",
+        "falsafa"
+      ],
+      "tags": [
+        "tarix falsafasi",
+        "jamiyat"
+      ],
+      "language": "ar",
+      "publication_year": 1377,
+      "description": "Tarix falsafasi, jamiyat va davlatlarning yuksalishi hamda tanazzuli qonuniyatlari haqidagi asar.",
+      "original_title": "Al-Muqaddimah"
+    },
+    {
+      "slug": "vaqtning-qisqacha-tarixi",
+      "title": "Vaqtning qisqacha tarixi",
+      "authors": [
+        "stiven-xoking"
+      ],
+      "categories": [
+        "ilm-fan"
+      ],
+      "tags": [
+        "koinot",
+        "fizika"
+      ],
+      "language": "en",
+      "publication_year": 1988,
+      "description": "Koinotning paydo bo‘lishi, qora tuynuklar va vaqt tabiati haqida keng kitobxonlar uchun yozilgan kitob.",
+      "original_title": "A Brief History of Time"
+    },
+    {
+      "slug": "kosmos",
+      "title": "Kosmos",
+      "authors": [
+        "karl-seygan"
+      ],
+      "categories": [
+        "ilm-fan"
+      ],
+      "tags": [
+        "koinot",
+        "fan tarixi"
+      ],
+      "language": "en",
+      "publication_year": 1980,
+      "description": "Koinot, fan tarixi va insoniyatning undagi o‘rni haqidagi mashhur ilmiy-ommabop kitob.",
+      "original_title": "Cosmos"
+    },
+    {
+      "slug": "xudbin-gen",
+      "title": "Xudbin gen",
+      "authors": [
+        "richard-dokins"
+      ],
+      "categories": [
+        "ilm-fan"
+      ],
+      "tags": [
+        "evolyutsiya",
+        "biologiya"
+      ],
+      "language": "en",
+      "publication_year": 1976,
+      "description": "Evolyutsiyaga gen nuqtai nazaridan qarovchi ilmiy-ommabop kitob.",
+      "original_title": "The Selfish Gene"
+    },
+    {
+      "slug": "al-jabr-val-muqobala",
+      "title": "Al-jabr val-muqobala",
+      "authors": [
+        "muhammad-al-xorazmiy"
+      ],
+      "categories": [
+        "ilm-fan"
+      ],
+      "tags": [
+        "matematika",
+        "algebra"
+      ],
+      "language": "ar",
+      "description": "Tenglamalarni yechish usullari bayon qilingan IX asr asari; «algebra» so‘zi uning nomidan kelib chiqqan.",
+      "original_title": "Kitab al-jabr wal-muqabala"
+    },
+    {
+      "slug": "al-adab-al-mufrad",
+      "title": "Al-Adab al-mufrad",
+      "authors": [
+        "imom-buxoriy"
+      ],
+      "categories": [
+        "diniy-marifiy"
+      ],
+      "tags": [
+        "hadis",
+        "odob-axloq"
+      ],
+      "language": "ar",
+      "description": "Odob-axloq, ota-onaga hurmat, qo‘ni-qo‘shni va jamiyatdagi muomala haqidagi hadislar to‘plami."
+    },
+    {
+      "slug": "al-jome-as-sahih",
+      "title": "Al-Jome’ as-sahih",
+      "authors": [
+        "imom-buxoriy"
+      ],
+      "categories": [
+        "diniy-marifiy"
+      ],
+      "tags": [
+        "hadis"
+      ],
+      "language": "ar",
+      "description": "Imom Buxoriy to‘plagan, Islom olamida eng ishonchli deb e’tirof etilgan hadislar to‘plami."
+    }
+  ]
+}

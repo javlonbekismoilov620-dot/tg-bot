@@ -41,7 +41,8 @@ def test_common_uzbek_words_are_spelled_correctly() -> None:
 def test_html_tags_are_balanced() -> None:
     for s in _module_strings():
         for tag in ("b", "i", "code", "blockquote"):
-            assert s.count(f"<{tag}>") == s.count(f"</{tag}>"), s
+            opening = len(re.findall(rf"<{tag}(?:\s[^>]*)?>", s))
+            assert opening == s.count(f"</{tag}>"), s
 
 
 def test_every_interest_and_reason_has_a_label() -> None:

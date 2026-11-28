@@ -53,3 +53,8 @@ def part_of_day(moment: datetime, tz: ZoneInfo) -> str:
     if 17 <= hour < 23:
         return "evening"
     return "night"
+
+
+def local_today(tz: ZoneInfo) -> date:
+    """Biznes-sana (masalan, Toshkent vaqti bo‘yicha bugun)."""
+    return to_local(utcnow(), tz).date()

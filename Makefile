@@ -1,4 +1,4 @@
-.PHONY: install lint format test migrate revision bot api up down logs
+.PHONY: install lint format test migrate seed import revision bot api up down logs
 
 BACKEND := cd backend &&
 
@@ -18,6 +18,12 @@ test:  ## Testlar (PostgreSQL kerak: TEST_DATABASE_URL)
 
 migrate:  ## Migratsiyalarni qo‘llash
 	$(BACKEND) uv run alembic upgrade head
+
+seed:  ## Boshlang‘ich katalogni yuklash (faqat yangi yozuvlar)
+	$(BACKEND) uv run python -m marifa.cli import-catalog
+
+import:  ## O‘z katalogingizni yuklash: make import f=../katalog.json [u=1 — mavjudlarini yangilash]
+	$(BACKEND) uv run python -m marifa.cli import-catalog $(f) $(if $(u),--update,)
 
 revision:  ## Yangi migratsiya: make revision m="tavsif"
 	$(BACKEND) uv run alembic revision --autogenerate -m "$(m)"

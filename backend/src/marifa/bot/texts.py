@@ -38,8 +38,8 @@ CANCELLED = "Amal bekor qilindi."
 NOTHING_TO_CANCEL = "Bekor qilinadigan amal yo‘q."
 
 FALLBACK = (
-    "🤔 Kechirasiz, bu xabarni tushunmadim.\n\n"
-    "Bosh menyudan foydalaning yoki /help buyrug‘ini yuboring."
+    "🤔 Kechirasiz, bu turdagi xabarni tushunmadim.\n\n"
+    "Kitob izlash uchun uning nomini yozing yoki bosh menyudan foydalaning."
 )
 NOT_ONBOARDED = (
     "👋 Avval qisqa ro‘yxatdan o‘tishni yakunlab olaylik — bu bor-yo‘g‘i bir daqiqa vaqt oladi."
@@ -253,17 +253,6 @@ UPCOMING = (
 )
 
 UPCOMING_FEATURES: dict[str, tuple[str, ...]] = {
-    "library": (
-        "Janrlar va kategoriyalar bo‘yicha katta katalog",
-        "Mualliflar sahifalari",
-        "Eng mashhur, yangi va trenddagi kitoblar",
-        "Qonuniy o‘qish va xarid qilish manbalari",
-    ),
-    "search": (
-        "Nom, muallif, janr va kalit so‘z bo‘yicha qidiruv",
-        "Lotin va kirill yozuvida izlash",
-        "Natijalarni saralash va filtrlash",
-    ),
     "recommend": (
         "Qiziqishlaringiz va o‘qigan kitoblaringiz tahlili",
         "3–5 ta mos kitob va har birini tanlash sababi",
@@ -418,6 +407,134 @@ ADMIN_PANEL = (
     "🔥 So‘nggi 7 kunda faol: <b>{active}</b>\n"
     "⛔️ Cheklanganlar: <b>{blocked}</b>\n"
     "🪙 Tarqatilgan tangalar: <b>{coins}</b>\n\n"
+    "<b>Katalog</b>\n"
+    "📚 Kitoblar: <b>{books}</b>  ·  ✍️ Mualliflar: <b>{authors}</b>\n"
+    "🔍 Qidiruvlar (7 kun): <b>{searches}</b>, natijasiz: <b>{zero}</b>"
+    "{zero_queries}\n\n"
     "<i>Yangilandi: {when}</i>"
 )
+ADMIN_ZERO_QUERIES = "\n\n<b>Ko‘p izlangan, lekin topilmagan:</b>\n{rows}"
+ADMIN_ZERO_ROW = "• {query} — {times} marta"
 BTN_REFRESH = "🔄 Yangilash"
+
+# ───────────────────────────── Kutubxona ─────────────────────────────
+
+LIBRARY = (
+    "📚 <b>Kutubxona</b>\n\n"
+    "{books} ta kitob  ·  {authors} ta muallif\n\n"
+    "Janrni tanlang yoki to‘plamlardan birini oching.\n"
+    "<i>Kitobni topish uchun nomini shunchaki yozib yuboring.</i>"
+)
+LIBRARY_EMPTY = "📚 <b>Kutubxona</b>\n\nKatalog hozircha bo‘sh — kitoblar tez orada qo‘shiladi."
+BTN_NEW = "🆕 Yangi qo‘shilganlar"
+BTN_POPULAR = "🔥 Eng mashhurlari"
+BTN_TRENDING = "📈 Trenddagi"
+BTN_AUTHORS = "✍️ Mualliflar"
+BTN_SEARCH = "🔍 Kitob izlash"
+BTN_LIBRARY = "📚 Kutubxona"
+BTN_PREV = "◀️"
+BTN_NEXT_PAGE = "▶️"
+FAVORITE_MARK = "⭐"
+
+LIST_HEADER = "{title}\n\n{count} ta kitob{page}"
+LIST_PAGE = "  ·  {page}/{pages}-sahifa"
+LIST_HINT = "\n\n<i>Batafsil ma’lumot uchun kitobni tanlang.</i>"
+LIST_EMPTY_CATEGORY = "Bu janrda hozircha kitob yo‘q."
+
+COLLECTION_TITLES = {
+    "new": "🆕 <b>Yangi qo‘shilganlar</b>",
+    "pop": "🔥 <b>Eng mashhurlari</b>",
+    "trend": "📈 <b>Trenddagi kitoblar</b>",
+}
+COLLECTION_NOTES = {
+    "new": "",
+    "pop": "\n<i>Kitob sahifasini ochgan kitobxonlar soni bo‘yicha.</i>",
+    "trend": "\n<i>So‘nggi 7 kunda eng ko‘p qiziqish uyg‘otganlar.</i>",
+}
+COLLECTION_EMPTY = {
+    "new": "Katalog hozircha bo‘sh.",
+    "pop": (
+        "Hozircha ma’lumot yetarli emas. Ro‘yxat kitobxonlar kitob sahifalarini ochgan "
+        "sari shakllanadi — birinchilardan bo‘ling!"
+    ),
+    "trend": (
+        "So‘nggi 7 kunda hali hech bir kitob ko‘rilmagan. Kutubxonani ko‘zdan kechiring — "
+        "trend aynan sizdan boshlanadi."
+    ),
+}
+
+BOOK_CARD = (
+    "📖 <b>{title}</b>{original}\n✍️ {authors}{description}\n\n{facts}{tags}{viewers}{sources_note}"
+)
+BOOK_ORIGINAL = "\n<i>{original}</i>"
+BOOK_DESCRIPTION = "\n\n<blockquote expandable>{text}</blockquote>"
+BOOK_FACT_GENRES = "🏷 Janr: {value}"
+BOOK_FACT_YEAR = "📅 Nashr yili: {value}"
+BOOK_FACT_LANGUAGE = "🌐 Asl tili: {value}"
+BOOK_FACT_PAGES = "📄 Sahifalar: {value}"
+BOOK_FACT_PUBLISHER = "🏢 Nashriyot: {value}"
+BOOK_FACT_ISBN = "🔢 ISBN: <code>{value}</code>"
+BOOK_TAGS = "\n🔖 {value}"
+BOOK_VIEWERS = "\n\n👁 {count} kitobxon qiziqdi"
+BOOK_NO_SOURCES = "\n\n<i>ℹ️ Bu kitobning qonuniy o‘qish yoki xarid manbalari hali qo‘shilmagan.</i>"
+BOOK_HAS_SOURCES = "\n\n<i>Qonuniy o‘qish va xarid manbalari — quyidagi tugmalarda.</i>"
+BOOK_NOT_FOUND = "Kitob topilmadi yoki katalogdan olib tashlangan."
+YEAR_AD = "{year}-yil"
+YEAR_BC = "mil. avv. {year}-yil"
+
+SOURCE_BUTTONS = {
+    "read_online": "📖 O‘qish — {label}",
+    "buy": "🛒 Sotib olish — {label}",
+    "public_domain_file": "⬇️ Yuklab olish — {label}",
+    "licensed_file": "⬇️ Yuklab olish — {label}",
+}
+
+LANGUAGE_NAMES = {
+    "uz": "o‘zbek tili",
+    "ru": "rus tili",
+    "en": "ingliz tili",
+    "es": "ispan tili",
+    "fr": "fransuz tili",
+    "de": "nemis tili",
+    "it": "italyan tili",
+    "pt": "portugal tili",
+    "ar": "arab tili",
+    "fa": "fors tili",
+    "tr": "turk tili",
+    "el": "qadimgi yunon tili",
+    "la": "lotin tili",
+    "ky": "qirg‘iz tili",
+    "kk": "qozoq tili",
+    "tg": "tojik tili",
+    "zh": "xitoy tili",
+    "ja": "yapon tili",
+    "he": "ivrit",
+}
+
+AUTHORS_LIST = "✍️ <b>Mualliflar</b>\n\n{count} ta muallif{page}"
+AUTHOR_CARD = "✍️ <b>{name}</b>{years}{bio}\n\n📚 Katalogdagi asarlari: <b>{count}</b> ta"
+AUTHOR_YEARS = "\n<i>{years}</i>"
+AUTHOR_BIO = "\n\n{bio}"
+AUTHOR_NOT_FOUND = "Muallif topilmadi."
+AUTHOR_BUTTON = "✍️ {name}"
+
+# ───────────────────────────── Qidiruv ─────────────────────────────
+
+SEARCH_PROMPT = (
+    "🔍 <b>Kitob izlash</b>\n\n"
+    "Kitob nomi, muallif, janr yoki kalit so‘zni yozib yuboring.\n\n"
+    "<i>Masalan: O‘tkan kunlar  ·  Hoshimov  ·  tarixiy roman</i>\n\n"
+    "Lotin yoki kirill yozuvida, apostrofsiz yoki xato bilan yozsangiz ham "
+    "topishga harakat qilamiz."
+)
+SEARCH_RESULTS = "🔍 «{query}»\n\n{count} ta kitob topildi{page}"
+SEARCH_EMPTY = (
+    "🔍 «{query}» bo‘yicha hech narsa topilmadi.\n\n"
+    "• Nomini boshqacha yoki qisqaroq yozib ko‘ring\n"
+    "• Muallif familiyasi bo‘yicha izlang\n"
+    "• Kutubxonadan janr bo‘yicha tanlang\n\n"
+    "<i>Natijasiz so‘rovlar katalogni to‘ldirishda jamoamizga yordam beradi.</i>"
+)
+SEARCH_TOO_SHORT = "Kamida 2 ta harf yozing — masalan, kitob nomining bir qismini."
+SEARCH_EXPIRED = "Bu qidiruv natijalari eskirgan. Iltimos, qaytadan izlang."
+BTN_NEW_SEARCH = "🔍 Yangi qidiruv"

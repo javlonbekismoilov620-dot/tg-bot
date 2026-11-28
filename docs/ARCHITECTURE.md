@@ -1,6 +1,6 @@
 # MARIFA — Arxitektura
 
-> Hujjat holati: Sprint 1 yakuni (2026-yil 28-noyabr). Keyingi sprintlarda yangilanib boriladi.
+> Hujjat holati: Sprint 2 yakuni (2026-yil 28-noyabr). Keyingi sprintlarda yangilanib boriladi.
 
 ## 1. Mahsulot tahlili
 
@@ -24,8 +24,11 @@ ko‘rinadi va aksincha.
 | **Hisobni o‘chirish huquqi** + anonim “tombstone” | Foydalanuvchi o‘z ma’lumotlarini butunlay o‘chira oladi; HMAC izi esa bonusni qayta-qayta olishning oldini oladi. |
 | **Tangalar — append-only ledger** | Har bir tranzaksiya o‘zgarmas yozuv, `idempotency_key` UNIQUE — takroriy mukofot texnik jihatdan imkonsiz. |
 | **Bitta ekran — bitta xabar** (callback’da xabar tahrirlanadi) | Chat toza qoladi, interfeys ilovaga o‘xshab ishlaydi. |
-| **Lotin + kirill qidiruvi** (Sprint 2) | O‘zbek kitoblarining katta qismi kirill yozuvida nashr etilgan. |
-| **Huquqiy kontent modeli** (Sprint 2) | Faylni faqat litsenziya turi ko‘rsatilganda e’lon qilish mumkin — bu DB constraint bilan majburlanadi. |
+| **Lotin + kirill qidiruvi, xatolarga chidamli** | O‘zbek kitoblarining katta qismi kirill yozuvida; foydalanuvchilar o‘/g‘ ni turlicha yozadi (‘ ' ` yoki umuman yozmaydi). |
+| **Huquqiy kontent modeli** | Fayl manbasini faqat litsenziya izohi bilan saqlash mumkin — import tekshiruvi va DB CHECK constraint bilan majburlanadi. |
+| **Mashhurlik — faqat real ko‘rishlardan** | “Eng mashhurlari” va “Trenddagi” kitob sahifasini ochgan noyob kitobxonlarga tayanadi; ma’lumot bo‘lmasa — bo‘sh holat, soxta reyting emas. |
+| **Erkin matn = qidiruv** | Kitobxon tugma izlamaydi: nomni yozadi va natijani oladi. |
+| **Muqova — havola ko‘rinishi sifatida** | Xabar matnli bo‘lib qoladi va navigatsiyada tahrirlanaveradi (rasm ↔ matn almashtirish muammosi yo‘q). |
 | **Shaxsiy yozishmalar hozircha yo‘q** | Moderatsiya va xavfsizlik mexanizmlarisiz ochilmaydi; hamjamiyat ommaviy sharh va klublar orqali boshlanadi. |
 | **Premium obuna — keyinroq** | Avval asosiy qiymat va foydalanuvchilarning qaytib kelishi isbotlanadi, keyin monetizatsiya. |
 | **Modulli monolit** | Kichik jamoa uchun eng tez va ishonchli yo‘l: bitta tranzaksiya, bitta deploy; modullar chegarasi aniq — kerak bo‘lsa keyin ajratiladi. |
@@ -83,7 +86,7 @@ Update → UserContext → Throttling (rate limit) → DbSession (tranzaksiya)
 | Til | Python 3.13 | Aiogram/FastAPI ekotizimi, tez ishlab chiqish |
 | Bot | aiogram 3 | Async, FSM, middleware, tiplangan CallbackData |
 | API | FastAPI | Async, Pydantic validatsiya, OpenAPI |
-| DB | PostgreSQL 16 | Tranzaksiyalar, CHECK/partial index, JSONB, to‘liq matnli qidiruv (Sprint 2) |
+| DB | PostgreSQL 16 | Tranzaksiyalar, CHECK/partial index, JSONB, `pg_trgm` trigram qidiruvi (xatolarga chidamli) |
 | ORM / migratsiya | SQLAlchemy 2 (async) + Alembic | Parametrlangan so‘rovlar (SQL injection’dan himoya), versiyalangan sxema |
 | Kesh / holat | Redis | FSM holatlari, rate limit, keyin — reyting keshi va navbatlar |
 | Frontend (Sprint 7) | React + TypeScript + Tailwind + Framer Motion | Telegram Mini App uchun premium “Liquid Glass” interfeysi |
@@ -98,13 +101,14 @@ Update → UserContext → Throttling (rate limit) → DbSession (tranzaksiya)
 tg-bot/
 ├── README.md
 ├── docker-compose.yml          # postgres, redis, migrate, bot, api
-├── Makefile                    # install / lint / test / migrate / bot / api / up
+├── Makefile                    # install / lint / test / migrate / seed / import / bot / api / up
 ├── .env.example                # barcha sozlamalar namunasi (.env — gitignore’da)
 ├── .github/workflows/ci.yml    # lint + testlar (PostgreSQL, Redis servislari bilan)
 ├── docs/
 │   ├── ARCHITECTURE.md         # shu hujjat
 │   ├── DATABASE.md             # sxema: joriy va rejalashtirilgan
 │   ├── API.md                  # endpointlar
+│   ├── CATALOG.md              # katalogni to‘ldirish va huquqiy manbalar qoidalari
 │   └── ROADMAP.md              # sprintlar va hisobotlar
 ├── backend/
 │   ├── pyproject.toml · uv.lock · alembic.ini · Dockerfile
@@ -112,17 +116,20 @@ tg-bot/
 │   ├── src/marifa/
 │   │   ├── config.py           # pydantic-settings (.env)
 │   │   ├── logging.py
-│   │   ├── core/               # enums, economy, catalog, goals, levels, validation, security
-│   │   ├── db/                 # base.py, session.py, models/
-│   │   ├── services/           # users, onboarding, coins, goals, audit, stats
+│   │   ├── cli.py              # boshqaruv buyruqlari: import-catalog
+│   │   ├── data/               # catalog_seed.json — boshlang‘ich katalog
+│   │   ├── core/               # enums, economy, goals, levels, validation, security, text_search, isbn
+│   │   ├── db/                 # base.py, session.py, models/ (user, goal, coin, audit, category, catalog)
+│   │   ├── services/           # users, onboarding, coins, goals, audit, stats, catalog, catalog_import
 │   │   ├── infra/              # ratelimit (Redis / xotira)
 │   │   ├── bot/
 │   │   │   ├── app.py          # Bot + Dispatcher yig‘ish, polling
 │   │   │   ├── texts.py        # BARCHA o‘zbekcha matnlar
 │   │   │   ├── callbacks.py    # tiplangan callback ma’lumotlari
 │   │   │   ├── states.py       # FSM holatlari
-│   │   │   ├── ui.py           # ekranni ko‘rsatish (tahrirlash / yangi xabar)
-│   │   │   ├── handlers/       # start, onboarding, menu, profile, coins, settings, admin, fallback, errors
+│   │   │   ├── ui.py           # ekranni ko‘rsatish (tahrirlash / yangi xabar, muqova)
+│   │   │   ├── nav.py          # “Orqaga” manbasini callback ichida kodlash
+│   │   │   ├── handlers/       # start, onboarding, menu, library, search, profile, coins, settings, admin, fallback, errors
 │   │   │   ├── keyboards/      # umumiy va qayta ishlatiladigan tanlov klaviaturalari
 │   │   │   ├── middlewares/    # throttling, db, user
 │   │   │   ├── filters/        # OnboardedFilter, RoleFilter (RBAC)
@@ -133,7 +140,7 @@ tg-bot/
 │   │       ├── deps.py         # sessiya, joriy foydalanuvchi, require_role
 │   │       ├── schemas.py
 │   │       └── routers/        # health, me, catalog, admin
-│   └── tests/                  # 92 ta test: unit, servis (PostgreSQL), bot e2e, API
+│   └── tests/                  # 166 ta test: unit, servis (PostgreSQL), bot e2e, API
 └── miniapp/                    # (Sprint 7’da yaratiladi) React + TS + Tailwind + Framer Motion
 ```
 
@@ -157,7 +164,7 @@ tg-bot/
 
 | Tahdid | Himoya | Holat |
 |---|---|---|
-| SQL injection | Faqat SQLAlchemy parametrlangan so‘rovlari, xom SQL’da foydalanuvchi qiymati yo‘q | ✅ |
+| SQL injection | Faqat SQLAlchemy parametrlangan so‘rovlari, xom SQL’da foydalanuvchi qiymati yo‘q; qidiruvda `%`/`_` ekranlanadi | ✅ |
 | Flood / spam | Foydalanuvchi bo‘yicha fixed-window rate limit (Redis), limitdan oshgan so‘rov qayta ishlanmaydi | ✅ |
 | Soxta Mini App foydalanuvchisi | initData HMAC + muddat tekshiruvi | ✅ |
 | Huquqsiz admin kirishi | RBAC (`user < moderator < admin < superadmin`), bot va API’da server tomonida | ✅ |
@@ -169,6 +176,8 @@ tg-bot/
 | Audit | Rollar, tanga tuzatishlari, hisob o‘chirilishi — `audit_logs` | ✅ |
 | Xatolar | Global handler: log + xushmuomala xabar; ichki tafsilot foydalanuvchiga ko‘rsatilmaydi | ✅ |
 | Guruhlarda suiiste’mol | Bot faqat shaxsiy chatlarda javob beradi | ✅ |
+| Ruxsatsiz kontent | Fayl manbasi litsenziya izohisiz saqlanmaydi; havolalar faqat `https` (DB CHECK) | ✅ |
+| Boshqa foydalanuvchi ma’lumotiga kirish | Qidiruv natijalari faqat egasiga ochiladi; ID bo‘yicha boshqasini ochib bo‘lmaydi | ✅ |
 | Kontent moderatsiyasi, shikoyatlar | `reports` jadvali, moderator navbati, avtomatik spam filtri | ⏳ Sprint 5 |
 | Zaxira nusxalar | `pg_dump` cron + saqlash siyosati, tiklash mashqi | ⏳ Sprint 9 |
 | Xatolarni kuzatish | Sentry (ixtiyoriy `SENTRY_DSN`) | ⏳ Sprint 8 |
@@ -190,10 +199,11 @@ tg-bot/
 
 ## 8. Mualliflik huquqi siyosati
 
-* Kitob kartochkasi — metama’lumot (nomi, muallif, tavsif, muqova) va **manbalar** ro‘yxati.
-* Manba turlari: `public_domain` (jamoat mulki), `licensed` (nashriyot ruxsati, shartnoma raqami
-  bilan), `external_read` (rasmiy onlayn o‘qish), `buy` (do‘kon havolasi).
-* Fayl (PDF/EPUB) faqat `public_domain` yoki `licensed` manba sifatida, admin litsenziya
-  ma’lumotini to‘ldirgandagina e’lon qilinadi (DB CHECK constraint).
-* Iqtiboslar — qisqa parchalar, muallif va manba ko‘rsatilgan holda, uzunligi cheklangan.
-* Huquq egasi shikoyati bo‘yicha kontentni tezkor olib tashlash jarayoni (admin panel).
+* Kitob kartochkasi — metama’lumot (nomi, muallif, o‘z tavsifimiz, muqova) va **qonuniy manbalar**.
+* Manba turlari (`book_sources.kind`): `public_domain_file` (jamoat mulki), `licensed_file`
+  (huquq egasi ruxsati), `read_online` (rasmiy onlayn o‘qish), `buy` (do‘kon yoki nashriyot).
+* Fayl manbasi `license_note`siz saqlanmaydi — import tekshiruvi va DB CHECK constraint.
+* Boshlang‘ich katalogda havola va fayl yo‘q: har bir manba alohida tekshirilib qo‘shiladi
+  ([CATALOG.md](CATALOG.md)).
+* Iqtiboslar (keyingi sprintlar) — qisqa parchalar, muallif va manba ko‘rsatilgan holda.
+* Huquq egasi shikoyati bo‘yicha manbani tezkor o‘chirish — `is_active` (admin panel, Sprint 8).

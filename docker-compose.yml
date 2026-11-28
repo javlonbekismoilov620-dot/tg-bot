@@ -41,7 +41,8 @@ services:
 
   migrate:
     <<: *backend
-    command: ["alembic", "upgrade", "head"]
+    # Sxema migratsiyasi + boshlang‘ich katalog (faqat yangilarini qo‘shadi, tahrirlarga tegmaydi).
+    command: ["sh", "-c", "alembic upgrade head && python -m marifa.cli import-catalog"]
     restart: "no"
     depends_on:
       postgres:

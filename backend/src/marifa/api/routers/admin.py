@@ -21,6 +21,10 @@ class PlatformStatsOut(BaseModel):
     active_7d: int
     blocked_users: int
     coins_issued: int
+    books: int
+    authors: int
+    searches_7d: int
+    zero_result_7d: int
 
 
 @router.get("/stats", response_model=PlatformStatsOut)
@@ -33,4 +37,8 @@ async def read_stats(_: AdminDep, session: SessionDep, settings: SettingsDep) ->
         active_7d=stats.active_7d,
         blocked_users=stats.blocked_users,
         coins_issued=stats.coins_issued,
+        books=stats.books,
+        authors=stats.authors,
+        searches_7d=stats.searches_7d,
+        zero_result_7d=stats.zero_result_7d,
     )

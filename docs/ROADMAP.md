@@ -13,14 +13,74 @@
 | # | Sprint | Asosiy natija | Holat |
 |---|---|---|---|
 | 1 | Ishlaydigan bot va ro‘yxatdan o‘tish | Onboarding (5 qadam), bosh menyu, profil, sozlamalar, tanga ledgeri + ro‘yxatdan o‘tish bonusi, RBAC, admin statistikasi, Mini App uchun xavfsiz API asosi | ✅ Tayyor |
-| 2 | Kutubxona va qidiruv | Kitoblar, mualliflar, nashriyotlar, teglar; lotin/kirill qidiruvi (PostgreSQL FTS + trigram); saralashlar; kitob va muallif sahifalari; huquqiy manbalar modeli | ⏭ Keyingi |
-| 3 | Javon va statistika | 5 bo‘limli shaxsiy javon, o‘qish jurnali (sahifa/daqiqa), sharh qoralamasi, haftalik/oylik/yillik statistika, profilda real ko‘rsatkichlar | |
+| 2 | Kutubxona va qidiruv | Kitoblar, mualliflar, nashriyotlar, teglar; lotin/kirill qidiruvi (pg_trgm); saralashlar; kitob va muallif sahifalari; huquqiy manbalar modeli; boshlang‘ich katalog | ✅ Tayyor |
+| 3 | Javon va statistika | 5 bo‘limli shaxsiy javon, o‘qish jurnali (sahifa/daqiqa), tugatilgan kitobni baholash (1–5), “Ko‘p o‘qilganlar” va “Eng yuqori baholanganlar” saralashlari, haftalik/oylik/yillik statistika, profilda real ko‘rsatkichlar | ⏭ Keyingi |
 | 4 | Marra, tangalar, yutuqlar | “Marralarim” (bir nechta parallel maqsad, progress paneli), davr yakunida mukofot, streak, 10 ta yutuq va badge, XP, kunlik vazifalar, kunlik ishlab topish chegarasi, tanga do‘koni | |
 | 5 | Reyting, viktorina, hamjamiyat | Rozilik asosidagi reytinglar, sharhlar va ovozlar, viktorinalar, klublar, marafonlar, shikoyat va moderatsiya, referral tizimi | |
 | 6 | AI tavsiyachi | Provider-agnostik adapter (API kalitlari faqat serverda), 5 savollik suhbat, 3–5 tavsiya + sabab; API bo‘lmasa qoidaviy tavsiyalar | |
 | 7 | Premium Mini App | React + TS + Tailwind + Framer Motion, “Liquid Glass” dizayn tizimi, qorong‘i/yorug‘ rejim, Telegram tema ranglari bilan moslashuv; katalog, javon, profil, statistika grafiklari | |
-| 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova yuklash, foydalanuvchilar, tangalar, yutuqlar, viktorinalar, marafonlar, shikoyatlar, xabar tarqatish; Sentry; kesh | |
+| 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova yuklash, nashrlar va “O‘zbek tilidagi kitoblar” katalogi, foydalanuvchilar, tangalar, yutuqlar, viktorinalar, marafonlar, shikoyatlar, xabar tarqatish; Sentry; kesh | |
 | 9 | Testlar, deploy, production | Webhook rejimi, zaxira nusxa va tiklash, yuklama testi, monitoring, deploy qo‘llanmasi | |
+
+---
+
+## Sprint 2 hisoboti — 2026-yil 28-noyabr
+
+### Bajarildi
+
+**Kutubxona (bot)**
+* 📚 Kutubxona bosh sahifasi: kitoblar va mualliflar soni, to‘plamlar, janrlar
+  (foydalanuvchining sevimli janrlari ⭐ bilan birinchi o‘rinda, bo‘sh janrlar ko‘rsatilmaydi).
+* Janr sahifalari — alifbo bo‘yicha, sahifalash bilan (◀️ ▶️).
+* To‘plamlar: 🆕 Yangi qo‘shilganlar, 🔥 Eng mashhurlari, 📈 Trenddagi. Mashhurlik va trend —
+  **real ko‘rishlar** asosida (kitob sahifasini ochgan noyob kitobxonlar, trend — so‘nggi 7 kun).
+  Ma’lumot bo‘lmasa, halol bo‘sh holat ko‘rsatiladi — sun’iy “mashhur” ro‘yxat yo‘q.
+* ✍️ Mualliflar ro‘yxati va muallif sahifasi (hayot yillari, qisqa ma’lumot, asarlari).
+* Kitob kartochkasi: muqova (bo‘lsa — xabar ustida katta rasm), asl nomi, muallif(lar),
+  yig‘iladigan tavsif, janr, nashr yili, asl tili, sahifalar, nashriyot, ISBN, teglar,
+  qiziqqan kitobxonlar soni, qonuniy o‘qish/xarid tugmalari.
+* “← Orqaga” kitob ochilgan joyga (janr sahifasi, to‘plam, qidiruv natijasi, muallif) aniq qaytaradi.
+
+**Qidiruv**
+* Nom, muallif, asl nom, janr va teglar bo‘yicha. Lotin va kirill, apostrofli/apostrofsiz
+  (`O‘tkan` = `O'tkan` = `Otkan` = `Ўткан`), turkcha harflar, xatolarga chidamli
+  (`xoshimov` → Hoshimov, `dostoevskiy` → Dostoyevskiy) — PostgreSQL `pg_trgm` + GIN indeks.
+* Muallif mos kelsa, natijalar tepasida muallif sahifasiga tugma.
+* Ro‘yxatdan o‘tgan foydalanuvchi istalgan matnni yozsa — bu qidiruv (alohida tugma shart emas).
+* Qidiruvlar jurnali: natijalar sahifalari o‘chmaydi, foydalanuvchi faqat o‘z qidiruvini ocha oladi;
+  `/admin`da “Ko‘p izlangan, lekin topilmagan” ro‘yxati — katalogni to‘ldirish uchun.
+
+**Katalog va mualliflik huquqi**
+* 10 ta yangi jadval (migratsiya `0002`), manbalar uchun DB darajasida qoidalar: faqat `https`,
+  fayl manbasi litsenziya izohisiz saqlanmaydi.
+* `python -m marifa.cli import-catalog` — tekshiruvli, tranzaksion, idempotent import
+  (standart: faqat yangi yozuvlar). Docker’da `migrate` bosqichida avtomatik.
+* Boshlang‘ich katalog: 42 muallif, 49 kitob. Nashrga bog‘liq ma’lumotlar (ISBN, sahifalar,
+  nashriyot, muqova) va havolalar ataylab qo‘shilmagan — ularni taxmin qilib bo‘lmaydi
+  ([docs/CATALOG.md](CATALOG.md)).
+
+**API:** `GET /api/v1/books` (qidiruv, janr, saralash, sahifalash), `/books/{id}` (avtorizatsiya
+bo‘lsa ko‘rish qayd etiladi), `/authors`, `/authors/{id}`, `/categories` (kitoblar soni bilan).
+
+**Sifat:** 166 ta test (+74): normallashtirish, ISBN, qidiruv sifati (kirill, xato, asl nom),
+real ko‘rishlar asosidagi saralash, import va huquqiy cheklovlar, bot e2e navigatsiyasi, API.
+
+### Testlar topgan va tuzatilgan xatolar
+* Janr sahifasi ko‘rishlar bo‘yicha saralangani uchun kitob ochilgach tartib o‘zgarib, “Orqaga”
+  boshqa sahifani ko‘rsatardi → janr sahifalari barqaror alifbo tartibida.
+* 2 harfli so‘rovlar so‘z o‘rtasidan mos kelardi (`ok` → `xoking`) → qisqa so‘zlar faqat so‘z boshidan.
+* Kirill transliteratsiyasida `ъ` dan keyingi `е` → `ye` (подъезд → podyezd).
+
+### Qarorlar
+* “Ko‘p o‘qilganlar” va “Eng yuqori baholanganlar” saralashlari Sprint 3’ga ko‘chirildi:
+  ular javon va baholash ma’lumotiga tayanadi, hozir ularni ko‘rsatish soxta bo‘lardi.
+* “O‘zbek tilidagi kitoblar” alohida katalogi nashrlar (edition) ma’lumotini talab qiladi —
+  admin panel va hamkor nashriyotlar bilan birga (Sprint 8).
+
+### Cheklovlar
+* “Orqaga” bir daraja tarixni eslaydi (callback 64 bayt); chuqurroqda ierarxik ota-sahifaga qaytadi.
+* Haqiqiy Telegram’da sinalmagan (tarmoq yo‘q): muqova ko‘rinishi Telegram rasm havolasini
+  yuklay olishiga bog‘liq.
 
 ---
 

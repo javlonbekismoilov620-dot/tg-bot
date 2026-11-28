@@ -88,6 +88,20 @@ async def get_current_user(
 CurrentUserDep = Annotated[CurrentUser, Depends(get_current_user)]
 
 
+async def get_optional_user(
+    settings: SettingsDep,
+    session: SessionDep,
+    authorization: Annotated[str | None, Header()] = None,
+) -> CurrentUser | None:
+    """Ochiq endpointlar uchun: sarlavha yo‘q bo‘lsa — mehmon; noto‘g‘ri bo‘lsa — 401."""
+    if not authorization:
+        return None
+    return await get_current_user(settings, session, authorization)
+
+
+OptionalUserDep = Annotated[CurrentUser | None, Depends(get_optional_user)]
+
+
 def require_role(minimum: UserRole):  # type: ignore[no-untyped-def]
     """RBAC bog‘liqligi: `Depends(require_role(UserRole.ADMIN))`."""
 

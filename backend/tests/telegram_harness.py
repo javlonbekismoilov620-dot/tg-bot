@@ -171,6 +171,25 @@ class BotHarness:
             message["entities"] = [{"type": "bot_command", "offset": 0, "length": len(command)}]
         await self._feed({"update_id": update_id, "message": message})
 
+    async def send_sticker(self, user_id: int) -> None:
+        update_id = next(self._update_ids)
+        message = {
+            "message_id": update_id,
+            "date": datetime.now(UTC),
+            "chat": {"id": user_id, "type": "private"},
+            "from": self.tg_user(user_id),
+            "sticker": {
+                "file_id": "s",
+                "file_unique_id": "s",
+                "type": "regular",
+                "width": 512,
+                "height": 512,
+                "is_animated": False,
+                "is_video": False,
+            },
+        }
+        await self._feed({"update_id": update_id, "message": message})
+
     async def click(self, user_id: int, label: str, **user: Any) -> None:
         """Eng so‘nggi ekrandagi `label` matnli tugmani bosadi."""
         screen, data = self._find_button(user_id, label)

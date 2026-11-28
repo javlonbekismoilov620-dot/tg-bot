@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from aiogram.types import InlineKeyboardMarkup
+from aiogram.types import InlineKeyboardMarkup, LinkPreviewOptions
 
 from marifa.bot import texts
 from marifa.bot.callbacks import Act, AdminCb, CoinCb, NavCb, OnbCb, Section, SetCb
@@ -38,6 +38,17 @@ from marifa.services.stats import PlatformStats
 class Screen:
     text: str
     markup: InlineKeyboardMarkup | None = None
+    #: Matn ustida katta rasm sifatida ko‘rsatiladigan havola (masalan, kitob muqovasi).
+    #: Xabar matnli bo‘lib qoladi, shuning uchun navigatsiyada tahrirlanaveradi.
+    preview_url: str | None = None
+
+    @property
+    def link_preview(self) -> LinkPreviewOptions | None:
+        if self.preview_url is None:
+            return None
+        return LinkPreviewOptions(
+            url=self.preview_url, prefer_large_media=True, show_above_text=True
+        )
 
 
 def onb_cb(act: Act, val: str = "") -> OnbCb:
@@ -407,6 +418,20 @@ def admin_panel(stats: PlatformStats, now: datetime, tz: ZoneInfo) -> Screen:
             active=format_number(stats.active_7d),
             blocked=format_number(stats.blocked_users),
             coins=format_number(stats.coins_issued),
+            books=format_number(stats.books),
+            authors=format_number(stats.authors),
+            searches=format_number(stats.searches_7d),
+            zero=format_number(stats.zero_result_7d),
+            zero_queries=(
+                texts.ADMIN_ZERO_QUERIES.format(
+                    rows="\n".join(
+                        texts.ADMIN_ZERO_ROW.format(query=e(q.normalized), times=q.times)
+                        for q in stats.top_zero_queries
+                    )
+                )
+                if stats.top_zero_queries
+                else ""
+            ),
             when=format_uz_short(now, tz),
         ),
         kb.as_markup(),

@@ -24,8 +24,6 @@ router.callback_query.filter(OnboardedFilter())
 #: olib tashlanadi va o‘z routeri ulanadi.
 UPCOMING_SECTIONS = frozenset(
     {
-        Section.LIBRARY,
-        Section.SEARCH,
         Section.RECOMMEND,
         Section.GOALS,
         Section.ACHIEVEMENTS,

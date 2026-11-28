@@ -11,9 +11,11 @@ from marifa.bot.handlers import (
     coins,
     errors,
     fallback,
+    library,
     menu,
     onboarding,
     profile,
+    search,
     settings,
     start,
 )
@@ -30,9 +32,11 @@ def build_root_router() -> Router:
         onboarding.router,
         admin.router,
         menu.router,
+        library.router,
         profile.router,
         coins.router,
         settings.router,
+        search.router,  # erkin matn → qidiruv (FSM holati yo‘q bo‘lganda)
         fallback.router,
     )
     return root

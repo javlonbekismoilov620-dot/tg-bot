@@ -4,7 +4,9 @@ PostgreSQL 16. Barcha vaqtlar `timestamptz` (UTC), biznes-hisoblar Toshkent vaqt
 Enum qiymatlari `VARCHAR` sifatida saqlanadi va Python’da tekshiriladi — yangi qiymat
 qo‘shish migratsiya talab qilmaydi. Constraint nomlari bir xil qoida bo‘yicha (`db/base.py`).
 
-## Joriy sxema (Sprint 1)
+## Joriy sxema
+
+### Foydalanuvchilar va gamifikatsiya (Sprint 1)
 
 ```mermaid
 erDiagram
@@ -78,6 +80,78 @@ erDiagram
     }
 ```
 
+
+### Kutubxona katalogi (Sprint 2)
+
+```mermaid
+erDiagram
+    books ||--o{ book_authors : ""
+    authors ||--o{ book_authors : ""
+    books ||--o{ book_categories : ""
+    categories ||--o{ book_categories : ""
+    books ||--o{ book_tags : ""
+    tags ||--o{ book_tags : ""
+    publishers ||--o{ books : nashr
+    books ||--o{ book_sources : "qonuniy manbalar"
+    books ||--o{ book_views : ""
+    users ||--o{ book_views : ""
+    users ||--o{ search_queries : ""
+
+    books {
+        int id PK
+        varchar slug UK
+        varchar title
+        varchar original_title
+        text description
+        varchar language "asl tili, ISO 639-1"
+        smallint publication_year "-3000..2100"
+        int page_count "CHECK > 0"
+        varchar isbn UK "ISBN-10/13 format CHECK"
+        int publisher_id FK
+        varchar cover_url "https only"
+        bool is_published
+        text search_text "normallashtirilgan, GIN trgm"
+    }
+    authors {
+        int id PK
+        varchar slug UK
+        varchar name
+        varchar years
+        text bio
+        text search_text "GIN trgm"
+    }
+    book_sources {
+        int id PK
+        int book_id FK
+        varchar kind "public_domain_file|licensed_file|read_online|buy"
+        varchar label
+        varchar url "https only"
+        varchar license_note "fayl uchun majburiy"
+        bool is_active
+    }
+    book_views {
+        bigint user_id PK,FK
+        int book_id PK,FK
+        date viewed_on PK
+    }
+    search_queries {
+        bigint id PK
+        bigint user_id FK
+        varchar query
+        varchar normalized
+        int results_count
+    }
+```
+
+**Qidiruv.** `books.search_text` = nom + asl nom + mualliflar + teglar + janrlar,
+`core.text_search.normalize` orqali (kichik harf, kirill → lotin, apostroflarsiz). So‘rov ham
+xuddi shunday normallashtiriladi; mos kelish — barcha so‘zlar (`LIKE`, trigram indeks) yoki
+`word_similarity ≥ 0.55` (xatolarga chidamlilik). Tartib: nom boshidan mos → barcha so‘zlar
+mos → o‘xshashlik → alifbo.
+
+**Mashhurlik.** `book_views` — foydalanuvchi + kitob + kun bo‘yicha bitta yozuv. “Eng
+mashhurlari” — noyob kitobxonlar (barcha vaqt), “Trenddagi” — so‘nggi 7 kun.
+
 ### Muhim cheklovlar
 
 | Cheklov | Maqsadi |
@@ -88,17 +162,19 @@ erDiagram
 | `uq_reading_goals_active_user_period_unit` (partial, `WHERE is_active`) | Bir davr va birlikda bitta faol maqsad |
 | `ON DELETE CASCADE` (users → bog‘liq jadvallar) | Hisob o‘chirilganda shaxsiy ma’lumot qolmaydi |
 | `ON DELETE SET NULL` (`actor_id`) | Audit izi admin o‘chirilsa ham saqlanadi |
+| `ck_book_sources_file_requires_license` | Fayl manbasi litsenziya izohisiz saqlanmaydi |
+| `ck_books_cover_https`, `ck_book_sources_url_https` | Faqat xavfsiz havolalar |
+| `ON DELETE RESTRICT` (book_authors/book_categories → authors/categories) | Kitobi bor muallif yoki janrni tasodifan o‘chirib bo‘lmaydi |
 
 ## Rejalashtirilgan jadvallar
 
 | Sprint | Jadvallar |
 |---|---|
-| 2 — Kutubxona | `authors`, `publishers`, `books` (FTS `tsvector`, lotin+kirill normallashtirilgan maydon), `book_authors`, `book_categories`, `tags`, `book_tags`, `book_sources` (litsenziya turi + CHECK) |
-| 3 — Javon va statistika | `shelf_entries` (holat: o‘qimoqchiman / o‘qiyapman / tugatdim / keyinroq; sevimli; joriy sahifa), `reading_logs` (sana, sahifa, daqiqa), `notes` |
+| 3 — Javon va statistika | `shelf_entries` (holat: o‘qimoqchiman / o‘qiyapman / tugatdim / keyinroq; sevimli; joriy sahifa; baho 1–5), `reading_logs` (sana, sahifa, daqiqa), `notes` |
 | 4 — Gamifikatsiya | `achievements`, `user_achievements`, `goal_periods` (bajarilgan davrlar), `xp_events`, `daily_tasks`, `user_task_completions`, `shop_items`, `purchases` |
 | 5 — Hamjamiyat | `reviews`, `review_votes`, `quizzes`, `quiz_questions`, `quiz_options`, `quiz_attempts`, `clubs`, `club_members`, `marathons`, `marathon_participants`, `reports`, `moderation_actions`, `referrals` |
 | 6 — AI | `recommendation_requests`, `recommendation_items` (sabab bilan), `ai_provider_usage` |
-| 8 — Admin | `broadcasts`, `broadcast_deliveries`, `admin_sessions` (audit), `feature_flags` |
+| 8 — Admin | `editions` (nashrlar: til, nashriyot, ISBN), `broadcasts`, `broadcast_deliveries`, `admin_sessions` (audit), `feature_flags` |
 
 Har bir yangi jadval alohida Alembic migratsiyasi bilan qo‘shiladi; testlar migratsiyadan keyin
 model va sxema o‘rtasida farq yo‘qligini tekshiradi (`test_migrations_match_models`).
