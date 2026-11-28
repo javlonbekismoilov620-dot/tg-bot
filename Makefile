@@ -1,7 +1,8 @@
-.PHONY: install lint format test migrate seed import revision bot api up down logs miniapp-install miniapp-dev miniapp-build openapi
+.PHONY: install lint format test migrate seed import revision bot api up down logs miniapp-install miniapp-dev miniapp-build openapi prod-up prod-down prod-logs backup restore loadtest
 
 BACKEND := cd backend &&
 MINIAPP := cd miniapp &&
+PROD := docker compose -f docker-compose.yml -f docker-compose.prod.yml
 
 install:  ## Bog‘liqliklarni o‘rnatish
 	$(BACKEND) uv sync
@@ -57,3 +58,23 @@ miniapp-build:  ## Mini App’ni yig‘ish (tip tekshiruvi + production build �
 openapi:  ## API sxemasini eksport qilish va Mini App TypeScript turlarini yangilash
 	$(BACKEND) uv run python -m marifa.cli export-openapi
 	$(MINIAPP) npm run gen:api
+
+prod-up:  ## Production: HTTPS (Caddy), webhook, zaxira nusxalar
+	$(PROD) up -d --build
+
+prod-down:
+	$(PROD) down
+
+prod-logs:
+	$(PROD) logs -f --tail=200 bot api caddy backup
+
+backup:  ## Hoziroq zaxira nusxa (./backups)
+	$(PROD) exec backup sh /usr/local/bin/marifa-backup
+
+restore:  ## Tiklash: make restore f=backups/marifa-....dump  (joriy ma’lumotlar almashtiriladi!)
+	$(PROD) stop bot api
+	$(PROD) exec -e CONFIRM=yes backup sh /usr/local/bin/marifa-restore /backups/$(notdir $(f))
+	$(PROD) start bot api
+
+loadtest:  ## Yuklama testi: make loadtest url=https://app.marifa.uz
+	$(BACKEND) uv run python ../deploy/loadtest.py $(url) --concurrency 30 --seconds 20

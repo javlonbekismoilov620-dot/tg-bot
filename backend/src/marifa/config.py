@@ -6,12 +6,13 @@ o‘zgaruvchilari yoki `.env` fayl orqali beriladi va hech qachon kodga yozilmay
 
 from __future__ import annotations
 
+import re
 from enum import StrEnum
 from functools import lru_cache
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
 
-from pydantic import Field, SecretStr, field_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
@@ -44,6 +45,16 @@ class Settings(BaseSettings):
     support_username: str | None = None
     #: Taklif havolalari uchun (API); bot o‘zi `getMe` orqali biladi.
     bot_username: str | None = None
+    #: `polling` — lokal ishlab chiqish; `webhook` — production (Telegram yangilanishlarni o‘zi yuboradi).
+    bot_mode: Literal["polling", "webhook"] = "polling"
+    #: Webhook uchun ommaviy HTTPS manzil (domen), masalan `https://app.marifa.uz`.
+    webhook_base_url: str | None = None
+    webhook_path: str = "/telegram/webhook"
+    #: Telegram har so‘rovda `X-Telegram-Bot-Api-Secret-Token` sarlavhasida yuboradi — soxta
+    #: so‘rovlar rad etiladi. 1–256 belgi: A–Z, a–z, 0–9, `_`, `-`.
+    webhook_secret: SecretStr | None = None
+    webhook_host: str = "0.0.0.0"  # noqa: S104 — konteyner ichida
+    webhook_port: int = 8080
 
     # --- Ma’lumotlar bazasi va kesh ---
     database_url: str = "postgresql+asyncpg://marifa:marifa@localhost:5432/marifa"
@@ -98,7 +109,14 @@ class Settings(BaseSettings):
             return [part.strip() for part in value.split(",") if part.strip()]
         return value
 
-    @field_validator("miniapp_url", "miniapp_dir", "sentry_dsn", mode="before")
+    @field_validator(
+        "miniapp_url",
+        "miniapp_dir",
+        "sentry_dsn",
+        "webhook_base_url",
+        "webhook_secret",
+        mode="before",
+    )
     @classmethod
     def _empty_to_none(cls, value: object) -> object:
         return None if isinstance(value, str) and not value.strip() else value
@@ -110,6 +128,25 @@ class Settings(BaseSettings):
         if value is not None and not value.startswith("https://"):
             raise ValueError("MINIAPP_URL https:// bilan boshlanishi kerak")
         return value
+
+    @model_validator(mode="after")
+    def _validate_webhook(self) -> Settings:
+        if self.bot_mode != "webhook":
+            return self
+        if not (self.webhook_base_url or "").startswith("https://"):
+            raise ValueError("BOT_MODE=webhook uchun WEBHOOK_BASE_URL (https://…) kerak")
+        secret = self.webhook_secret.get_secret_value() if self.webhook_secret else ""
+        if not re.fullmatch(r"[A-Za-z0-9_-]{16,256}", secret):
+            raise ValueError("WEBHOOK_SECRET: 16–256 belgi (A–Z, a–z, 0–9, _ va -)")
+        if not self.webhook_path.startswith("/"):
+            raise ValueError("WEBHOOK_PATH / bilan boshlanishi kerak")
+        return self
+
+    @property
+    def webhook_url(self) -> str | None:
+        if not self.webhook_base_url:
+            return None
+        return self.webhook_base_url.rstrip("/") + self.webhook_path
 
     @field_validator("timezone")
     @classmethod

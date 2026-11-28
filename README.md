@@ -19,7 +19,7 @@ AI tavsiyachi va kitobxonlar hamjamiyati — barchasi Telegram ichida, to‘liq 
 | 6 | AI kitob tavsiyachisi (Claude yoki kalitsiz qoidaviy), 5 savol, sabablar, kun kitobi | ✅ |
 | 7 | Premium Telegram Mini App: “Liquid Glass” dizayn, 12 ta sahifa, Telegram mavzusiga moslashuv | ✅ |
 | 8 | Mini App ichidagi RBAC admin panel, ommaviy xabarlar, API rate limit, Sentry | ✅ |
-| 9 | Deploy va production | 🗺 |
+| 9 | Production: webhook (maxfiy token), HTTPS (Caddy), zaxira nusxa va tiklash, yuklama testi, deploy qo‘llanmasi | ✅ |
 
 Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (har bir sprint hisoboti shu yerda).
 
@@ -29,6 +29,7 @@ Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (har bir sprint hisoboti shu yerda)
 * [Ma’lumotlar bazasi](docs/DATABASE.md) — joriy va rejalashtirilgan sxema
 * [API](docs/API.md) — joriy va rejalashtirilgan endpointlar
 * [Katalog](docs/CATALOG.md) — kitob qo‘shish, JSON formati, qonuniy manbalar qoidalari
+* [Deploy](docs/DEPLOY.md) — production’ga chiqarish, tekshiruv ro‘yxati, zaxira nusxalar, monitoring
 * [Yo‘l xaritasi](docs/ROADMAP.md) — sprintlar va hisobotlar
 
 ## Tez ishga tushirish
@@ -45,6 +46,9 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"   # SECRET_KEY uchu
 ```
 
 ### 3a. Docker bilan (tavsiya etiladi)
+
+Production (HTTPS, webhook, zaxira nusxalar): `make prod-up` — batafsil [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ```bash
 docker compose up -d --build     # postgres + redis + migratsiya + katalog + bot + api
 docker compose logs -f bot
@@ -101,6 +105,8 @@ Bot oqimlari Telegram serverisiz, foydalanuvchi kabi tugmalarni matni bo‘yicha
 | `INIT_DATA_TTL_SECONDS` | | Mini App initData muddati (standart: 24 soat) |
 | `API_CORS_ORIGINS` | | Boshqa domendagi frontendlar (Mini App API bilan bir domenda — kerak emas) |
 | `MINIAPP_URL` | | Mini App’ning HTTPS manzili — bot tugmalari uchun |
+| `BOT_MODE`, `WEBHOOK_SECRET`, `WEBHOOK_BASE_URL` | prod’da ✅ | `webhook` rejimi: Telegram so‘rovlari maxfiy token bilan tekshiriladi |
+| `DOMAIN`, `API_WORKERS`, `BACKUP_RETENTION_DAYS` | prod’da | Caddy domeni, API jarayonlari, zaxira nusxalar muddati |
 | `MINIAPP_DIR` | | Yig‘ilgan Mini App (`miniapp/dist`); Docker’da avtomatik |
 | `SENTRY_DSN`, `SENTRY_TRACES_SAMPLE_RATE` | | Xatolarni kuzatish (ixtiyoriy, shaxsiy ma’lumotsiz) |
 | `API_RATE_LIMIT_REQUESTS`, `API_RATE_LIMIT_WINDOW_SECONDS` | | Foydalanuvchi bo‘yicha API chegarasi (standart: 60 soniyada 120) |

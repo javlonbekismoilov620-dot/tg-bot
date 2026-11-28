@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import signal
 from contextlib import suppress
 
 from aiogram import Bot, Dispatcher
@@ -20,6 +21,8 @@ from aiogram.types import (
     WebAppInfo,
 )
 from aiogram.utils.callback_answer import CallbackAnswerMiddleware
+from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
+from aiohttp import web
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -86,7 +89,47 @@ async def configure_bot_profile(bot: Bot, settings: Settings) -> None:
         log.warning("bot_profile_update_failed", error=str(exc))
 
 
-async def run_polling() -> None:
+def build_webhook_app(dp: Dispatcher, bot: Bot, settings: Settings) -> web.Application:
+    """Webhook server: Telegram faqat maxfiy token bilan kirita oladi (aks holda 401)."""
+    secret = settings.webhook_secret.get_secret_value() if settings.webhook_secret else None
+    app = web.Application()
+    SimpleRequestHandler(dispatcher=dp, bot=bot, secret_token=secret).register(
+        app, path=settings.webhook_path
+    )
+
+    async def health(_: web.Request) -> web.Response:
+        return web.json_response({"status": "ok"})
+
+    app.router.add_get("/telegram/health", health)
+    setup_application(app, dp, bot=bot)
+    return app
+
+
+async def _serve_webhook(dp: Dispatcher, bot: Bot, settings: Settings) -> None:
+    runner = web.AppRunner(build_webhook_app(dp, bot, settings), access_log=None)
+    await runner.setup()
+    await web.TCPSite(runner, settings.webhook_host, settings.webhook_port).start()
+    secret = settings.webhook_secret.get_secret_value() if settings.webhook_secret else None
+    await bot.set_webhook(
+        url=settings.webhook_url or "",
+        secret_token=secret,
+        allowed_updates=dp.resolve_used_update_types(),
+        drop_pending_updates=False,
+    )
+    log.info("webhook_listening", port=settings.webhook_port, path=settings.webhook_path)
+    stop = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    for sig in (signal.SIGINT, signal.SIGTERM):  # `docker stop` — toza to‘xtash
+        with suppress(NotImplementedError):
+            loop.add_signal_handler(sig, stop.set)
+    try:
+        await stop.wait()
+    finally:
+        # Webhook o‘chirilmaydi: qayta ishga tushish vaqtida yangilanishlar Telegram’da navbatda turadi.
+        await runner.cleanup()
+
+
+async def run() -> None:
     settings = get_settings()
     setup_logging(settings.log_level, settings.log_json)
     init_sentry(settings, "bot")
@@ -116,15 +159,23 @@ async def run_polling() -> None:
 
     try:
         me = await bot.get_me()
-        log.info("bot_starting", username=me.username, environment=settings.environment.value)
+        log.info(
+            "bot_starting",
+            username=me.username,
+            environment=settings.environment.value,
+            mode=settings.bot_mode,
+        )
         await configure_bot_profile(bot, settings)
-        await bot.delete_webhook(drop_pending_updates=False)
         background = [
             asyncio.create_task(reminder_loop(bot, sessionmaker, settings)),
             asyncio.create_task(broadcast_loop(bot, sessionmaker)),
         ]
         try:
-            await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
+            if settings.bot_mode == "webhook":
+                await _serve_webhook(dp, bot, settings)
+            else:
+                await bot.delete_webhook(drop_pending_updates=False)
+                await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
         finally:
             for task in background:
                 task.cancel()
@@ -139,4 +190,4 @@ async def run_polling() -> None:
 
 def main() -> None:
     with suppress(KeyboardInterrupt):
-        asyncio.run(run_polling())
+        asyncio.run(run())

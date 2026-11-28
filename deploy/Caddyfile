@@ -1,0 +1,30 @@
+# MARIFA — HTTPS (Let’s Encrypt sertifikati avtomatik olinadi va yangilanadi).
+# DOMAIN — .env’dan (masalan, app.marifa.uz). DNS A-yozuvi serverga qaragan bo‘lishi kerak.
+{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	# Telegram webhook va bot sog‘ligi → bot jarayoni
+	handle /telegram/* {
+		reverse_proxy bot:8080
+	}
+
+	# Bosh sahifa → Mini App
+	redir / /app/ 302
+
+	# API va Mini App (/app/) → API jarayoni
+	handle {
+		reverse_proxy api:8000
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

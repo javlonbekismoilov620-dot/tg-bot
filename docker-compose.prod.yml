@@ -1,0 +1,82 @@
+# Production qatlami: HTTPS (Caddy), bot — webhook rejimida, kunlik zaxira nusxalar.
+# Ishga tushirish:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Batafsil: docs/DEPLOY.md
+
+services:
+  postgres:
+    ports: !reset []  # baza tashqariga ochilmaydi
+
+  bot:
+    environment:
+      ENVIRONMENT: production
+      LOG_JSON: "true"
+      BOT_MODE: webhook
+      WEBHOOK_BASE_URL: https://${DOMAIN:?DOMAIN .env’da berilishi kerak}
+      MINIAPP_URL: https://${DOMAIN}/app/
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/telegram/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    stop_grace_period: 30s
+
+  api:
+    environment:
+      ENVIRONMENT: production
+      LOG_JSON: "true"
+      MINIAPP_URL: https://${DOMAIN}/app/
+      # Caddy ortida: https sxemasi va mijoz IP’si to‘g‘ri aniqlanadi.
+      FORWARDED_ALLOW_IPS: "*"
+      # API jarayonlari soni (rate limit Redis orqali umumiy).
+      WEB_CONCURRENCY: ${API_WORKERS:-2}
+    ports: !reset []
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  caddy:
+    image: caddy:2.8.4-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+      - bot
+
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      PGHOST: postgres
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
+    volumes:
+      - ./backups:/backups
+      - ./deploy/backup.sh:/usr/local/bin/marifa-backup:ro
+      - ./deploy/restore.sh:/usr/local/bin/marifa-restore:ro
+    # Har 24 soatda (birinchisi — ishga tushganda). Xato bo‘lsa — logda ko‘rinadi, keyingi urinish ertaga.
+    entrypoint: ["sh", "-c", "while true; do sh /usr/local/bin/marifa-backup || echo '❌ zaxira nusxa xatosi'; sleep 86400; done"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  caddy_data:
+  caddy_config:

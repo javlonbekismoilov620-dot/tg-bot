@@ -189,11 +189,12 @@ tg-bot/
 | Boshqa foydalanuvchi ma’lumotiga kirish | Qidiruv natijalari faqat egasiga ochiladi; ID bo‘yicha boshqasini ochib bo‘lmaydi | ✅ |
 | AI kaliti va xarajati | Kalit faqat serverda (`SecretStr`), kunlik limit, AI faqat katalogdagi nomzodlardan tanlaydi (ID tekshiruvi), rad etish/xatoda qoidaviy zaxira | ✅ |
 | Kontent moderatsiyasi, shikoyatlar | Spam filtri, kunlik limit, 3 shikoyatda avtomatik yashirish, `/moderation` navbati, audit | ✅ |
-| Zaxira nusxalar | `pg_dump` cron + saqlash siyosati, tiklash mashqi | ⏳ Sprint 9 |
+| Zaxira nusxalar | Har 24 soatda `pg_dump` (o‘qilishi tekshiriladi), saqlash muddati, tasdiq bilan tiklash, tiklash mashqi | ✅ |
 | Mini App sahifasi | Qat’iy CSP (skript — faqat o‘zimiz va telegram.org), `frame-ancestors` — faqat Telegram, frontendda maxfiy kalit yo‘q (test) | ✅ |
 | Xatolarni kuzatish | Sentry (ixtiyoriy `SENTRY_DSN`); sarlavhalar, cookie, so‘rov tanasi va foydalanuvchi ma’lumoti yuborilmaydi | ✅ |
 | Admin amallari | Server tomonida RBAC, o‘ziga/yuqori rolga amal taqiqlangan, tanga tuzatishda `Idempotency-Key`, har amal auditda | ✅ |
-| Webhook | `secret_token` sarlavhasi tekshiruvi | ⏳ Sprint 9 |
+| Webhook | `X-Telegram-Bot-Api-Secret-Token` (`compare_digest`), noto‘g‘ri — 401; HTTPS faqat Caddy orqali | ✅ |
+| Transport | Caddy: avtomatik HTTPS, HSTS; PostgreSQL va Redis tashqariga yopiq | ✅ |
 
 ## 7. Kitob tangalari iqtisodiyoti
 

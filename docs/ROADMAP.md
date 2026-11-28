@@ -20,7 +20,39 @@
 | 6 | AI tavsiyachi | Provider-agnostik adapter (API kalitlari faqat serverda), 5 savollik suhbat, 3–5 tavsiya + sabab; API bo‘lmasa qoidaviy tavsiyalar | ✅ Tayyor |
 | 7 | Premium Mini App | React + TS + Tailwind + Framer Motion, “Liquid Glass” dizayn tizimi, qorong‘i/yorug‘ rejim, Telegram tema ranglari bilan moslashuv; katalog, javon, profil, statistika grafiklari | ✅ Tayyor |
 | 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova, foydalanuvchilar, tangalar, viktorinalar, klub va marafonlar, shikoyatlar, ommaviy xabarlar, audit; API rate limit; Sentry | ✅ Tayyor |
-| 9 | Testlar, deploy, production | Webhook rejimi, zaxira nusxa va tiklash, yuklama testi, monitoring, deploy qo‘llanmasi | ⏭ Keyingi |
+| 9 | Testlar, deploy, production | Webhook rejimi, zaxira nusxa va tiklash, yuklama testi, monitoring, deploy qo‘llanmasi | ✅ Tayyor |
+
+---
+
+## Sprint 9 hisoboti — 2026-yil 28-noyabr
+
+### Bajarildi
+* **Webhook rejimi** (`BOT_MODE=webhook`): bot o‘z aiohttp serverida (`:8080`) yangilanishlarni
+  qabul qiladi, Telegram’ning `X-Telegram-Bot-Api-Secret-Token` sarlavhasi tekshiriladi (noto‘g‘ri yoki
+  yo‘q — 401), `/telegram/health` sog‘liq tekshiruvi, `docker stop`da toza to‘xtash (SIGTERM),
+  qayta ishga tushishda yangilanishlar yo‘qolmaydi. Sozlamalar ishga tushishdan oldin tekshiriladi
+  (https manzil, 16+ belgili maxfiy token).
+* **`docker-compose.prod.yml`:** Caddy (avtomatik HTTPS, HSTS, gzip/zstd, JSON loglar),
+  `/telegram/*` → bot, qolgani → API va Mini App; PostgreSQL tashqariga yopiq; bot va API uchun
+  healthcheck; `API_WORKERS`; production loglari JSON.
+* **Zaxira nusxalar:** `backup` xizmati har 24 soatda `pg_dump` (avval vaqtinchalik faylga, keyin
+  o‘qilishi tekshiriladi), `BACKUP_RETENTION_DAYS`; `restore.sh` — `CONFIRM=yes`siz ishlamaydi,
+  bitta tranzaksiyada tiklaydi; `make backup` / `make restore`.
+* **Tiklash mashqi o‘tkazildi:** nusxa yangi bazaga tiklandi — foydalanuvchilar, kitoblar, o‘qish
+  qaydlari, tranzaksiyalar va migratsiya versiyasi aynan mos; mavjud baza ustiga qayta tiklash ham
+  ishladi.
+* **Yuklama testi** (`deploy/loadtest.py`, `make loadtest`): bitta API jarayoni, 20 parallel mijoz,
+  15 soniya — 3 058 so‘rov, ~203 so‘rov/s, p50 101 ms, p95 142 ms, p99 191 ms, xato yo‘q.
+* **`docs/DEPLOY.md`:** talablar, Telegram sozlamalari, `.env`, ishga tushirish, har deploy’dan keyingi
+  tekshiruv ro‘yxati, yangilash va orqaga qaytarish, zaxira nusxa/tiklash, monitoring, xavfsizlik
+  ro‘yxati.
+* 285 ta test (+8): webhook maxfiy tokeni (haqiqiy `/start` webhook orqali qayta ishlanadi), sog‘liq
+  tekshiruvi, webhook sozlamalari validatsiyasi.
+
+### Cheklovlar
+* Docker image va Caddy bu muhitda ishga tushirib ko‘rilmadi (Docker daemon yo‘q); compose
+  konfiguratsiyasi `docker compose config` bilan tekshirildi, har bir qism (bot webhook, API,
+  Mini App, zaxira/tiklash skriptlari) alohida sinaldi.
 
 ---
 
