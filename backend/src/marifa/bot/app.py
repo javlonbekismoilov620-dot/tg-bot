@@ -27,6 +27,7 @@ from marifa.config import Settings, get_settings
 from marifa.db.session import create_engine, create_sessionmaker
 from marifa.infra.ratelimit import MemoryRateLimiter, RateLimiter, RedisRateLimiter
 from marifa.logging import get_logger, setup_logging
+from marifa.services import recommender
 
 log = get_logger(__name__)
 
@@ -48,6 +49,8 @@ def build_dispatcher(
     rate_limiter: RateLimiter,
 ) -> Dispatcher:
     dp = Dispatcher(storage=storage, settings=settings)
+    # AI tavsiyachi (kalit sozlanmagan bo‘lsa — None, faqat qoidaviy tavsiyalar).
+    dp["ai_recommender"] = recommender.ai_provider(settings)
 
     # Tartib: arzon tekshiruvlar birinchi — rate limit → DB sessiya → foydalanuvchi.
     dp.update.outer_middleware(ThrottlingMiddleware(rate_limiter))

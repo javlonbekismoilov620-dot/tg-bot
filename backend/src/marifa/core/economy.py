@@ -44,6 +44,8 @@ REVIEW_HELPFUL_VOTES = 3
 QUIZ_COINS = 10
 QUIZ_MIN_CORRECT = 3
 REFERRAL_COINS = 40
+RECOMMENDED_BOOK_COINS = 10
+RECOMMENDED_BOOK_XP = 20
 REFERRAL_MONTHLY_LIMIT = 10
 
 
@@ -92,6 +94,7 @@ EARNING_RULES: tuple[EarningRule, ...] = (
     EarningRule(CoinReason.QUALITY_REVIEW, str(REVIEW_COINS), active=True),
     EarningRule(CoinReason.QUIZ, str(QUIZ_COINS), active=True),
     EarningRule(CoinReason.REFERRAL, str(REFERRAL_COINS), active=True),
+    EarningRule(CoinReason.RECOMMENDED_BOOK, str(RECOMMENDED_BOOK_COINS), active=True),
     EarningRule(CoinReason.MARATHON, "", active=True),
 )
 

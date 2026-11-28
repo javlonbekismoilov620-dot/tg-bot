@@ -38,6 +38,7 @@ from marifa.db.models.gamification import (
 )
 from marifa.db.models.goal import ReadingGoal
 from marifa.db.models.reading import ReadingLog, ShelfEntry, ShelfStatus
+from marifa.db.models.recommendation import RecommendationItem, RecommendationRequest
 from marifa.db.models.user import AccountTombstone, User, UserFavoriteCategory
 
 __all__ = [
@@ -64,6 +65,8 @@ __all__ = [
     "QuizQuestion",
     "ReadingGoal",
     "ReadingLog",
+    "RecommendationItem",
+    "RecommendationRequest",
     "Report",
     "ReportStatus",
     "Review",

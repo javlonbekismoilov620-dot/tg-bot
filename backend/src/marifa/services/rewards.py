@@ -28,6 +28,7 @@ from marifa.services import (
     daily_tasks,
     goals,
     reading_stats,
+    recommender,
     referral,
     shelf,
     xp,
@@ -121,6 +122,24 @@ class _Engine:
             self.out.notices.append(
                 _reward_line(
                     self.texts.REWARD_BOOK, economy.BOOK_FINISHED_COINS, economy.BOOK_FINISHED_XP
+                )
+            )
+        # Tavsiyachi taklif qilgan kitob o‘qib tugatildi — qo‘shimcha rag‘bat.
+        since = self.day_start - recommender.service.RECOMMENDATION_BONUS_WINDOW
+        if await recommender.was_recommended(
+            self.session, self.user.id, event.book_id, since
+        ) and await self.give(
+            coins_amount=economy.RECOMMENDED_BOOK_COINS,
+            xp_amount=economy.RECOMMENDED_BOOK_XP,
+            reason=CoinReason.RECOMMENDED_BOOK,
+            key=f"recommended:{self.user.id}:{event.book_id}",
+            label=self.texts.COIN_REASONS[CoinReason.RECOMMENDED_BOOK],
+        ):
+            self.out.notices.append(
+                _reward_line(
+                    self.texts.REWARD_RECOMMENDED,
+                    economy.RECOMMENDED_BOOK_COINS,
+                    economy.RECOMMENDED_BOOK_XP,
                 )
             )
 

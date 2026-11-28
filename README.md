@@ -16,7 +16,8 @@ AI tavsiyachi va kitobxonlar hamjamiyati — barchasi Telegram ichida, to‘liq 
 | 3 | Shaxsiy javon, o‘qish jurnali, baholash, statistika va grafiklar | ✅ |
 | 4 | Marralar, tanga iqtisodiyoti, XP, 10 yutuq, kunlik vazifalar, do‘kon, eslatmalar | ✅ |
 | 5 | Reytinglar, sharhlar va moderatsiya, viktorinalar, klublar, marafonlar, referral | ✅ |
-| 6–9 | AI tavsiyachi, Mini App, admin panel, deploy | 🗺 |
+| 6 | AI kitob tavsiyachisi (Claude yoki kalitsiz qoidaviy), 5 savol, sabablar, kun kitobi | ✅ |
+| 7–9 | Mini App, admin panel, deploy | 🗺 |
 
 Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (har bir sprint hisoboti shu yerda).
 
@@ -86,6 +87,10 @@ Bot oqimlari Telegram serverisiz, foydalanuvchi kabi tugmalarni matni bo‘yicha
 | `RATE_LIMIT_EVENTS`, `RATE_LIMIT_WINDOW_SECONDS` | | Standart: 10 soniyada 20 so‘rov |
 | `INIT_DATA_TTL_SECONDS` | | Mini App initData muddati (standart: 24 soat) |
 | `API_CORS_ORIGINS` | | Mini App domeni(lar)i |
+| `BOT_USERNAME` | | API’dagi taklif havolalari uchun |
+| `AI_PROVIDER` | | `anthropic` yoki `none` (standart) — kalitsiz ham qoidaviy tavsiyalar ishlaydi |
+| `ANTHROPIC_API_KEY` | AI uchun | Faqat serverda saqlanadi |
+| `AI_MODEL`, `AI_TIMEOUT_SECONDS`, `AI_DAILY_LIMIT` | | Standart: `claude-opus-5-5`, 45 s, kuniga 10 ta AI tavsiya |
 | `ENVIRONMENT`, `LOG_LEVEL`, `LOG_JSON` | | `production`da `/docs` o‘chadi; JSON loglar |
 
 `.env` fayli `.gitignore`da — maxfiy kalitlar hech qachon repozitoriyaga tushmaydi.

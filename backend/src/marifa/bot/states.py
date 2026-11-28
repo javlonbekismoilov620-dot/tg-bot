@@ -38,3 +38,7 @@ class GoalSG(StatesGroup):
 
 class ReviewSG(StatesGroup):
     text = State()
+
+
+class RecommendSG(StatesGroup):
+    topic = State()

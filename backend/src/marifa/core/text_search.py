@@ -61,3 +61,12 @@ def normalize(text: str) -> str:
 
 def slugify(text: str) -> str:
     return normalize(text).replace(" ", "-")
+
+
+_OG_RE = re.compile(r"([OoGg])['`ʻʼ’]")
+
+
+def uz_typography(text: str) -> str:
+    """O‘zbek lotin tipografiyasi: o'/g' → o‘/g‘, qolgan apostroflar → tutuq belgisi ’."""
+    value = _OG_RE.sub(lambda m: m.group(1) + "‘", text)
+    return re.sub(r"(?<=\w)['`ʼ](?=\w)", "’", value)

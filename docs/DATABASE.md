@@ -189,6 +189,13 @@ Statistika va maqsad progressi shu ikki jadvaldan Toshkent vaqti bo‘yicha hiso
 
 `users`ga `referral_code` (UNIQUE), `referred_by_id`, `referral_rewarded_at` qo‘shildi.
 
+### AI tavsiyalari (Sprint 6)
+
+| Jadval | Vazifasi | Cheklovlar |
+|---|---|---|
+| `recommendation_requests` | So‘rov: javoblar (JSONB), provayder (`anthropic`/`rules`), model, kechikish, zaxira sababi | indeks (user, created_at DESC) — kunlik AI limiti va tarix uchun |
+| `recommendation_items` | Tavsiya qilingan kitoblar va sabablar | PK(request, position); kitob o‘chirilsa — CASCADE |
+
 ### Muhim cheklovlar
 
 | Cheklov | Maqsadi |
@@ -207,7 +214,6 @@ Statistika va maqsad progressi shu ikki jadvaldan Toshkent vaqti bo‘yicha hiso
 
 | Sprint | Jadvallar |
 |---|---|
-| 6 — AI | `recommendation_requests`, `recommendation_items` (sabab bilan), `ai_provider_usage` |
 | 8 — Admin | `editions` (nashrlar: til, nashriyot, ISBN), `broadcasts`, `broadcast_deliveries`, `admin_sessions` (audit), `feature_flags` |
 
 Har bir yangi jadval alohida Alembic migratsiyasi bilan qo‘shiladi; testlar migratsiyadan keyin

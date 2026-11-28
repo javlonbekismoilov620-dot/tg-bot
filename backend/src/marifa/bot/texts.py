@@ -256,11 +256,6 @@ UPCOMING = (
 )
 
 UPCOMING_FEATURES: dict[str, tuple[str, ...]] = {
-    "recommend": (
-        "Qiziqishlaringiz va o‘qigan kitoblaringiz tahlili",
-        "3–5 ta mos kitob va har birini tanlash sababi",
-        "Kayfiyat va hajmga qarab tavsiya",
-    ),
     "goals": (
         "Kunlik, haftalik, oylik va yillik marralar",
         "Har bir marra uchun progress paneli",
@@ -716,6 +711,7 @@ REWARD_GOAL_SMALL = "🎯 Marra bajarildi: {goal}! Tanga mukofoti kattaroq marra
 REWARD_ACHIEVEMENT = "🏆 Yangi yutuq: {emoji} {title}!"
 REWARD_QUIZ = "🧩 Viktorina yakunlandi:"
 REWARD_MARATHON = "🏃 Marafon marrasi bajarildi: {title}!"
+REWARD_RECOMMENDED = "🧠 Tavsiya qilingan kitob o‘qildi:"
 REWARD_LEVEL_UP = "⬆️ Yangi daraja: {emoji} {title}!"
 REWARD_CAPPED = "ℹ️ Bugungi tanga chegarasiga ({cap} 🪙) yetdingiz — ertaga davom etamiz!"
 
@@ -991,3 +987,91 @@ BTN_MOD_KEEP = "✅ Qoldirish"
 BTN_MOD_HIDE = "🚫 Yashirish"
 BTN_MOD_BAN = "⛔️ Yashirish va bloklash"
 MODERATED = "✅ Qaror saqlandi"
+
+# ───────────────────────────── 🧠 Kitob tavsiyasi ─────────────────────────────
+
+REC_INTRO = (
+    "🧠 <b>Kitob tavsiyasi</b>\n\n"
+    "5 ta qisqa savolga javob bering — qiziqishlaringiz, sevimli janrlaringiz va o‘qigan "
+    "kitoblaringizni hisobga olib, sizga mos 3–5 ta kitob tanlab beraman. Har birining nega "
+    "mosligini ham yozaman.\n\n"
+    "{provider}\n\n"
+    "📖 <b>Kun kitobi</b> — har kuni siz uchun alohida tanlanadigan bitta kitob.\n\n"
+    "{bonus}"
+)
+REC_PROVIDER_AI = "✨ Tavsiyalarni sun’iy intellekt tanlaydi — faqat katalogimizdagi kitoblardan."
+REC_PROVIDER_RULES = (
+    "📚 Tavsiyalar javoblaringiz, profilingiz va kitobxonlar baholari asosida tanlanadi."
+)
+REC_BONUS = (
+    "🪙 Tavsiya qilingan kitobni {days} kun ichida o‘qib tugatsangiz — <b>+{coins}</b> tanga va "
+    "<b>+{xp}</b> XP bonus (o‘qishni javonda qayd etib boring)."
+)
+
+REC_STEP = "🧠 <b>Kitob tavsiyasi</b>  ·  {step}/5\n\n{question}"
+REC_Q_WANT = "Bugun nima o‘qishni xohlaysiz?"
+REC_Q_GENRE = "Qaysi janr yoqadi?\n\n<i>⭐ — sevimli janrlaringiz</i>"
+REC_Q_TOPIC = "Qaysi mavzu qiziqtiradi?"
+REC_Q_LENGTH = "Kitob hajmi qanday bo‘lsin?"
+REC_Q_MOOD = "Hozir qanday kayfiyatdasiz?"
+REC_TOPIC_PROMPT = (
+    "🧠 <b>Kitob tavsiyasi</b>  ·  3/5\n\n"
+    "✍️ Qaysi mavzu haqida o‘qimoqchisiz? Bir-ikki so‘z bilan yozing.\n\n"
+    "<i>Masalan: do‘stlik, sabr, vatan, koinot</i>"
+)
+REC_TOPIC_INVALID = "Mavzuni {min}–{max} belgi oralig‘ida, oddiy so‘zlar bilan yozing."
+
+REC_WANT_OPTIONS = {
+    "f": "📖 Badiiy asar",
+    "k": "🔬 Bilim beruvchi kitob",
+    "g": "🌱 O‘zini rivojlantirish",
+}
+REC_TOPIC_OPTIONS = {
+    "l": "❤️ Muhabbat va oila",
+    "h": "🏛 Tarix",
+    "p": "🧠 Inson ruhiyati",
+    "m": "💰 Pul va muvaffaqiyat",
+    "s": "🔭 Ilm va koinot",
+}
+REC_LENGTH_OPTIONS = {
+    "s": "📄 Qisqa (200 sahifagacha)",
+    "m": "📘 O‘rtacha (200–450 sahifa)",
+    "l": "📚 Katta (450 sahifadan ko‘p)",
+}
+REC_MOOD_OPTIONS = {
+    "l": "☀️ Yengil, iliq narsa",
+    "d": "🌊 Chuqur o‘ylantiradigan",
+    "v": "🗺 Hayajonli, sarguzashtli",
+    "u": "🔥 Ruhlantiradigan",
+}
+BTN_ANY = "🤷 Farqi yo‘q"
+BTN_REC_OWN_TOPIC = "✍️ O‘zim yozaman"
+
+REC_LOADING = (
+    "⏳ <b>Sizga mos kitoblarni tanlayapman…</b>\n\nBu bir necha soniya vaqt olishi mumkin."
+)
+REC_RESULT = "🧠 <b>Siz uchun tanlangan kitoblar</b>\n\n{items}\n\n{note}\n\n{bonus}"
+REC_ITEM = "{n}. <b>{title}</b>{authors}\n<i>{reason}</i>"
+REC_NOTE_AI = "✨ Sun’iy intellekt javoblaringiz va profilingiz asosida tanladi."
+REC_NOTE_RULES = "📚 Javoblaringiz, sevimli janrlaringiz va kitobxonlar baholari asosida tanlandi."
+REC_NOTE_FALLBACK = (
+    "📚 Sun’iy intellekt hozir javob bermadi, shuning uchun javoblaringiz va profilingiz "
+    "asosida tanlandi."
+)
+REC_NOTE_LIMIT = (
+    "📚 Bugungi AI tavsiyalar chegarasi tugadi, shu sababli bu safar javoblaringiz va "
+    "profilingiz asosida tanlandi. Ertaga AI yana ishlaydi."
+)
+REC_EMPTY = (
+    "🧠 <b>Kitob tavsiyasi</b>\n\n"
+    "Hozircha tavsiya qiladigan yangi kitob qolmadi: mos kitoblarning barchasi javoningizda "
+    "yoki yaqinda tavsiya qilingan. Javoblarni o‘zgartirib ko‘ring."
+)
+REC_NOT_FOUND = "Bu tavsiya topilmadi — savollarni qaytadan boshlaymiz."
+REC_DAILY_NOTICE = "📖 <b>Kun kitobi</b> — bugun siz uchun tanlandi. Ertaga yangisi bo‘ladi."
+REC_DAILY_EMPTY = "Hozircha kun kitobini tanlab bo‘lmadi: katalogdagi kitoblar javoningizda."
+BTN_REC_START = "▶️ Savollarni boshlash"
+BTN_REC_DAILY = "📖 Kun kitobi"
+BTN_REC_LAST = "🕘 Oxirgi tavsiyalar"
+BTN_REC_MORE = "🔄 Boshqa variantlar"
+BTN_REC_RESTART = "🧠 Qaytadan tanlash"

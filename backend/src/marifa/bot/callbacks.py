@@ -130,6 +130,16 @@ class QuizCb(CallbackData, prefix="qz"):
     v: int = 0
 
 
+class RecCb(CallbackData, prefix="rc"):
+    """Kitob tavsiyasi: `home`, `q` (savollar — s: javob kodlari, c: janr; −1 — hali tanlanmagan),
+    `tx` (mavzuni o‘zi yozadi), `show` (id — saqlangan tavsiya), `more` (id), `daily` (kun kitobi)."""
+
+    a: str
+    s: str = ""
+    c: int = -1
+    id: int = 0
+
+
 class ModCb(CallbackData, prefix="md"):
     a: str
     id: int = 0

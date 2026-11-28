@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 from functools import lru_cache
-from typing import Annotated
+from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
 
 from pydantic import Field, SecretStr, field_validator
@@ -54,6 +54,15 @@ class Settings(BaseSettings):
     rate_limit_events: int = 20
     rate_limit_window_seconds: int = 10
     init_data_ttl_seconds: int = 60 * 60 * 24
+
+    # --- AI tavsiyachi ---
+    #: `anthropic` — Claude orqali; `none` — faqat qoidaviy tavsiyalar (API kalitisiz ham ishlaydi).
+    ai_provider: Literal["anthropic", "none"] = "none"
+    anthropic_api_key: SecretStr | None = None
+    ai_model: str = "claude-opus-5-5"
+    ai_timeout_seconds: float = 45.0
+    #: Bir foydalanuvchiga kuniga AI tavsiyalari soni (xarajatni nazorat qilish); keyin — qoidaviy.
+    ai_daily_limit: int = 10
 
     # --- API ---
     api_cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)

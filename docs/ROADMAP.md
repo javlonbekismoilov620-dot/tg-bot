@@ -17,10 +17,59 @@
 | 3 | Javon va statistika | 5 bo‘limli shaxsiy javon, o‘qish jurnali (sahifa/daqiqa), tugatilgan kitobni baholash (1–5), “Ko‘p o‘qilganlar” va “Eng yuqori baholanganlar” saralashlari, haftalik/oylik/yillik statistika, profilda real ko‘rsatkichlar | ✅ Tayyor |
 | 4 | Marra, tangalar, yutuqlar | “Marralarim” (bir nechta parallel maqsad, progress paneli), davr yakunida mukofot, streak, 10 ta yutuq va badge, XP, kunlik vazifalar, kunlik ishlab topish chegarasi, tanga do‘koni | ✅ Tayyor |
 | 5 | Reyting, viktorina, hamjamiyat | Rozilik asosidagi reytinglar, sharhlar va ovozlar, viktorinalar, klublar, marafonlar, shikoyat va moderatsiya, referral tizimi | ✅ Tayyor |
-| 6 | AI tavsiyachi | Provider-agnostik adapter (API kalitlari faqat serverda), 5 savollik suhbat, 3–5 tavsiya + sabab; API bo‘lmasa qoidaviy tavsiyalar | ⏭ Keyingi |
-| 7 | Premium Mini App | React + TS + Tailwind + Framer Motion, “Liquid Glass” dizayn tizimi, qorong‘i/yorug‘ rejim, Telegram tema ranglari bilan moslashuv; katalog, javon, profil, statistika grafiklari | |
+| 6 | AI tavsiyachi | Provider-agnostik adapter (API kalitlari faqat serverda), 5 savollik suhbat, 3–5 tavsiya + sabab; API bo‘lmasa qoidaviy tavsiyalar | ✅ Tayyor |
+| 7 | Premium Mini App | React + TS + Tailwind + Framer Motion, “Liquid Glass” dizayn tizimi, qorong‘i/yorug‘ rejim, Telegram tema ranglari bilan moslashuv; katalog, javon, profil, statistika grafiklari | ⏭ Keyingi |
 | 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova yuklash, nashrlar va “O‘zbek tilidagi kitoblar” katalogi, foydalanuvchilar, tangalar, yutuqlar, viktorinalar, marafonlar, shikoyatlar, xabar tarqatish; Sentry; kesh | |
 | 9 | Testlar, deploy, production | Webhook rejimi, zaxira nusxa va tiklash, yuklama testi, monitoring, deploy qo‘llanmasi | |
+
+---
+
+## Sprint 6 hisoboti — 2026-yil 28-noyabr
+
+### Bajarildi
+* **🧠 «Menga kitob tavsiya qil»:** 5 ta savol — nima o‘qish (badiiy / bilim / o‘zini
+  rivojlantirish), janr (⭐ sevimlilar belgilangan), mavzu (tayyor variantlar yoki
+  «✍️ O‘zim yozaman»), hajm, kayfiyat. Har savolda «🤷 Farqi yo‘q» va «← Orqaga».
+  Javoblar callback ichida saqlanadi — bot qayta ishga tushsa ham tugmalar ishlaydi.
+* **Natija:** 3–5 ta kitob, har biri uchun sabab; kitob kartochkasidan «Orqaga» tavsiyalarga
+  qaytaradi. «🔄 Boshqa variantlar» — yaqinda (6 soat) xuddi shu javoblar bilan berilgan
+  kitoblar takrorlanmaydi. «🕘 Oxirgi tavsiyalar» va «🧠 Qaytadan tanlash».
+* **Provayder almashtiriladigan arxitektura** (`services/recommender/`):
+  * `Recommender` protokoli; `ClaudeRecommender` (Anthropic SDK, strukturali chiqish —
+    Pydantic sxema) va `RuleBasedRecommender`.
+  * API kaliti faqat server muhitida (`ANTHROPIC_API_KEY`), frontendga hech qachon chiqmaydi.
+  * AI’ga faqat oldindan saralangan 25 ta katalog nomzodi yuboriladi; javobdagi har bir ID
+    nomzodlar ro‘yxati bilan tekshiriladi — AI katalogda yo‘q kitobni «o‘ylab topa olmaydi».
+  * AI rad etsa, vaqti o‘tsa, limitga tushsa yoki noto‘g‘ri javob bersa — avtomatik ravishda
+    qoidaviy tavsiyaga o‘tiladi, sababi jurnalga yoziladi (`fallback_reason`), foydalanuvchiga
+    halol izoh ko‘rsatiladi. AI 3 tadan kam tanlasa — qoidaviy natijalar bilan to‘ldiriladi.
+  * Xarajat nazorati: bir foydalanuvchiga kuniga `AI_DAILY_LIMIT` ta AI urinishi (standart 10;
+    muvaffaqiyatsiz urinishlar ham hisoblanadi).
+  * AI javobini kutish paytida DB ulanishi bo‘shatiladi (ulanishlar pulini band qilmaslik).
+* **Qoidaviy tavsiyachi** (API kalitisiz ham to‘liq ishlaydi): janr, istak, mavzu, kayfiyat,
+  hajm, sevimli janrlar, qiziqishlar va kitobxonlar baholari bo‘yicha ball. Sabablar faqat
+  haqiqiy moslik signallaridan yig‘iladi; bir muallifdan bitta kitob.
+* **📖 Kun kitobi:** profilga eng mos 5 ta kitobdan sana bo‘yicha bittasi (kun davomida
+  o‘zgarmaydi, javondagilar chiqarib tashlanadi).
+* **Rag‘bat:** tavsiya qilingan kitobni 90 kun ichida tasdiqlangan holda o‘qib tugatish —
+  +10 🪙 va +20 XP (bir kitobga bir marta).
+* **Jurnal:** `recommendation_requests` (javoblar, provayder, model, kechikish, zaxira sababi)
+  va `recommendation_items` (tartib, kitob, sabab).
+* **API:** `POST /api/v1/recommendations`, `GET /api/v1/recommendations/{id}` (faqat egasi),
+  `GET /api/v1/recommendations/daily`.
+* Migratsiya `0006`, 253 ta test (+32). Testlarda haqiqiy API chaqirilmaydi — soxta provayder
+  va soxta Anthropic mijozi ishlatiladi.
+
+### Testlar topgan va tuzatilgan xatolar
+* Kalit so‘zlar qism-satr sifatida qidirilgani uchun yolg‘on sabablar chiqardi: «ona» —
+  «zamonaviy» ichida, «boy» — «bo‘yicha» ichida. Endi moslik so‘z boshidan, qisqa kalit so‘zlar
+  esa faqat butun so‘z sifatida tekshiriladi.
+* Sabab «…» qo‘shtirnog‘i bilan boshlansa, birinchi harf kichik qolardi — tuzatildi.
+
+### Cheklovlar
+* Katalogdagi kitoblarning sahifa soni hali kiritilmagan, shuning uchun «hajm» savoli faqat
+  sahifa soni ma’lum kitoblarga ta’sir qiladi (noma’lum hajm jarimaga sabab bo‘lmaydi).
+  Nashrlar ma’lumoti admin panelda to‘ldiriladi (Sprint 8).
 
 ---
 

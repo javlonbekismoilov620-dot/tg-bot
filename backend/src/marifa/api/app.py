@@ -9,10 +9,20 @@ from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from marifa import __version__
-from marifa.api.routers import admin, catalog, community, gamification, health, me, reading
+from marifa.api.routers import (
+    admin,
+    catalog,
+    community,
+    gamification,
+    health,
+    me,
+    reading,
+    recommendations,
+)
 from marifa.config import Settings, get_settings
 from marifa.db.session import create_engine, create_sessionmaker
 from marifa.logging import setup_logging
+from marifa.services import recommender
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -38,6 +48,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         openapi_url=None if settings.is_production else "/openapi.json",
     )
 
+    # AI tavsiyachi (kalit bo‘lmasa — None va faqat qoidaviy tavsiyalar). Testlarda almashtiriladi.
+    app.state.ai_recommender = recommender.ai_provider(settings)
+
     if settings.api_cors_origins:
         app.add_middleware(
             CORSMiddleware,
@@ -61,5 +74,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(reading.router)
     app.include_router(gamification.router)
     app.include_router(community.router)
+    app.include_router(recommendations.router)
     app.include_router(admin.router)
     return app

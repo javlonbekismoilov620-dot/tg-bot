@@ -22,11 +22,7 @@ router.callback_query.filter(OnboardedFilter())
 
 #: Keyingi sprintlarda ishga tushadigan bo‘limlar. Bo‘lim tayyor bo‘lgach shu ro‘yxatdan
 #: olib tashlanadi va o‘z routeri ulanadi.
-UPCOMING_SECTIONS = frozenset(
-    {
-        Section.RECOMMEND,
-    }
-)
+UPCOMING_SECTIONS: frozenset[Section] = frozenset()
 
 
 @router.message(Command("menu"))

@@ -12,7 +12,7 @@ from enum import StrEnum
 
 from aiogram.filters.callback_data import CallbackData
 
-from marifa.bot.callbacks import AuthorCb, BookCb, LibCb, SearchCb, StatsCb
+from marifa.bot.callbacks import AuthorCb, BookCb, LibCb, RecCb, SearchCb, StatsCb
 
 
 class OriginKind(StrEnum):
@@ -29,6 +29,7 @@ class OriginKind(StrEnum):
     BOOK = "book"
     SHELF = "shelf"  # id — javon bo‘limi indeksi
     STATS = "stats"
+    REC = "rec"  # id — saqlangan tavsiya (0 — kun kitobi, tavsiya bo‘limi bosh sahifasi)
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,5 +73,7 @@ class Origin:
                 return LibCb(v="sh", id=self.id, p=self.page)
             case OriginKind.STATS:
                 return StatsCb()
+            case OriginKind.REC:
+                return RecCb(a="show", id=self.id) if self.id else RecCb(a="home")
             case _:
                 return LibCb(v="home")

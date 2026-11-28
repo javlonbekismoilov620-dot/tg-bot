@@ -37,6 +37,9 @@ Development rejimida interaktiv hujjat: `http://localhost:8000/docs` (production
 | GET | `/api/v1/clubs`, POST `/clubs/{id}/membership` | foydalanuvchi | Klublar, a’zolik |
 | GET | `/api/v1/marathons`, POST `/marathons/{id}/join` | foydalanuvchi | Marafonlar va progress |
 | GET | `/api/v1/me/referral` | foydalanuvchi | Taklif kodi, havola, statistika |
+| POST | `/api/v1/recommendations` | foydalanuvchi | Javoblar (`want`, `category_id`, `topic`, `topic_text`, `length`, `mood`, `exclude_recent`) → 3–5 kitob + sabab; `source`: `ai` yoki `rules` |
+| GET | `/api/v1/recommendations/{id}` | foydalanuvchi | Saqlangan tavsiya (faqat egasi, aks holda 404) |
+| GET | `/api/v1/recommendations/daily` | foydalanuvchi | Kun kitobi (yoki `null`) |
 | GET | `/api/v1/admin/stats` | admin+ | Platforma ko‘rsatkichlari |
 
 Xatolar: `401` — initData yo‘q, imzo noto‘g‘ri yoki muddati o‘tgan; `403` — hisob cheklangan
@@ -47,7 +50,6 @@ yoki rol yetarli emas.
 | Sprint | Endpointlar |
 |---|---|
 | 1→3 | `PATCH /me` (ism, qiziqishlar, janrlar, maxfiylik), `POST /me/onboarding`, `DELETE /me` |
-| 6 | `POST /recommendations` (javoblar → 3–5 kitob + sabab) |
 | 8 | `/admin/books` (CRUD + muqova yuklash), `/admin/categories`, `/admin/users` (cheklash, rol), `/admin/coins/adjust`, `/admin/achievements`, `/admin/quizzes`, `/admin/tasks`, `/admin/marathons`, `/admin/reports`, `/admin/broadcasts`, `/admin/audit` |
 
 Tamoyillar: kursor asosidagi sahifalash, Pydantic orqali kirish validatsiyasi, har bir yozish

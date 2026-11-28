@@ -53,7 +53,7 @@ flowchart LR
     SVC --> PG[(PostgreSQL)]
     BOT --> RD[(Redis<br/>FSM, rate limit)]
     API --> RD
-    SVC -.->|Sprint 6| AI[AI provider adapteri]
+    SVC -->|faqat server, kalit .env’da| AI[AI provayder adapteri<br/>Claude · qoidaviy zaxira]
 ```
 
 ### Qatlamlar
@@ -65,7 +65,8 @@ flowchart LR
 | `services/` | Use-case’lar: ro‘yxatga olish, onboarding, tangalar, maqsadlar, statistika | Bot ham, API ham shu qatlamni chaqiradi |
 | `bot/` | Telegram taqdimoti: handlerlar, klaviaturalar, ekranlar, matnlar | Handler yupqa; ekranlar (`views/`) sof funksiyalar |
 | `api/` | HTTP taqdimoti: routerlar, sxemalar, initData autentifikatsiyasi | Hech qachon frontend yuborgan ID’ga ishonmaydi |
-| `infra/` | Redis, rate limiting; keyin — fayl saqlash, AI providerlar | Interfeys orqali almashtiriladi |
+| `infra/` | Redis, rate limiting; keyin — fayl saqlash | Interfeys orqali almashtiriladi |
+| `services/recommender/` | `Recommender` protokoli: `ClaudeRecommender`, `RuleBasedRecommender` | Provayder almashtiriladi; AI javobi katalog nomzodlari bilan tekshiriladi |
 
 ### So‘rovning hayot sikli (bot)
 
@@ -179,6 +180,7 @@ tg-bot/
 | Guruhlarda suiiste’mol | Bot faqat shaxsiy chatlarda javob beradi | ✅ |
 | Ruxsatsiz kontent | Fayl manbasi litsenziya izohisiz saqlanmaydi; havolalar faqat `https` (DB CHECK) | ✅ |
 | Boshqa foydalanuvchi ma’lumotiga kirish | Qidiruv natijalari faqat egasiga ochiladi; ID bo‘yicha boshqasini ochib bo‘lmaydi | ✅ |
+| AI kaliti va xarajati | Kalit faqat serverda (`SecretStr`), kunlik limit, AI faqat katalogdagi nomzodlardan tanlaydi (ID tekshiruvi), rad etish/xatoda qoidaviy zaxira | ✅ |
 | Kontent moderatsiyasi, shikoyatlar | Spam filtri, kunlik limit, 3 shikoyatda avtomatik yashirish, `/moderation` navbati, audit | ✅ |
 | Zaxira nusxalar | `pg_dump` cron + saqlash siyosati, tiklash mashqi | ⏳ Sprint 9 |
 | Xatolarni kuzatish | Sentry (ixtiyoriy `SENTRY_DSN`) | ⏳ Sprint 8 |
@@ -197,6 +199,25 @@ tg-bot/
   chegaralangan (10 000) va izoh majburiy; barcha admin amallari audit jurnalida.
 * **Shaffoflik.** Foydalanuvchiga tangalar real pul emasligi, naqd pulga almashtirilmasligi va
   qoidalar “📘 Qoidalar” bo‘limida aniq ko‘rsatiladi.
+
+## 7.1. AI tavsiyachi oqimi
+
+```mermaid
+flowchart LR
+    Q[5 savol javoblari] --> C[Nomzodlar: javondagi kitoblarsiz,<br/>≤400 ta, qoidaviy ball]
+    C --> L{AI sozlanganmi va<br/>kunlik limit qoldimi?}
+    L -->|ha| AI[Claude: top-25 nomzod →<br/>strukturali JSON]
+    L -->|yo‘q| R[Qoidaviy tavsiyachi]
+    AI -->|ID tekshiruvi, takrorlar olib tashlanadi| V[3–5 kitob + sabab]
+    AI -->|rad etish / xato / vaqt| R
+    R --> V
+    V --> J[(recommendation_requests<br/>recommendation_items)]
+```
+
+* Model `AI_MODEL` (standart `claude-opus-5-5`), strukturali chiqish Pydantic sxemasi bilan.
+  Sabablar o‘zbek lotin tipografiyasiga keltiriladi (‘ va ’).
+* Prompt’da foydalanuvchi ma’lumoti faqat ma’lumot sifatida (`<reader_answers>`,
+  `<candidates>` teglari) beriladi; javobdan faqat nomzodlar ro‘yxatidagi ID’lar olinadi.
 
 ## 8. Mualliflik huquqi siyosati
 
