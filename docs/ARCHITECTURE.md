@@ -174,7 +174,7 @@ tg-bot/
 | Tahdid | Himoya | Holat |
 |---|---|---|
 | SQL injection | Faqat SQLAlchemy parametrlangan so‘rovlari, xom SQL’da foydalanuvchi qiymati yo‘q; qidiruvda `%`/`_` ekranlanadi | ✅ |
-| Flood / spam | Foydalanuvchi bo‘yicha fixed-window rate limit (Redis), limitdan oshgan so‘rov qayta ishlanmaydi | ✅ |
+| Flood / spam | Bot va API’da foydalanuvchi bo‘yicha fixed-window rate limit (Redis), oshsa — e’tiborsiz / `429` | ✅ |
 | Soxta Mini App foydalanuvchisi | initData HMAC + muddat tekshiruvi | ✅ |
 | Huquqsiz admin kirishi | RBAC (`user < moderator < admin < superadmin`), bot va API’da server tomonida | ✅ |
 | Takroriy / poyga mukofotlari | `SELECT … FOR UPDATE` + UNIQUE `idempotency_key` + `CHECK (balance >= 0)` | ✅ |
@@ -191,7 +191,8 @@ tg-bot/
 | Kontent moderatsiyasi, shikoyatlar | Spam filtri, kunlik limit, 3 shikoyatda avtomatik yashirish, `/moderation` navbati, audit | ✅ |
 | Zaxira nusxalar | `pg_dump` cron + saqlash siyosati, tiklash mashqi | ⏳ Sprint 9 |
 | Mini App sahifasi | Qat’iy CSP (skript — faqat o‘zimiz va telegram.org), `frame-ancestors` — faqat Telegram, frontendda maxfiy kalit yo‘q (test) | ✅ |
-| Xatolarni kuzatish | Sentry (ixtiyoriy `SENTRY_DSN`) | ⏳ Sprint 8 |
+| Xatolarni kuzatish | Sentry (ixtiyoriy `SENTRY_DSN`); sarlavhalar, cookie, so‘rov tanasi va foydalanuvchi ma’lumoti yuborilmaydi | ✅ |
+| Admin amallari | Server tomonida RBAC, o‘ziga/yuqori rolga amal taqiqlangan, tanga tuzatishda `Idempotency-Key`, har amal auditda | ✅ |
 | Webhook | `secret_token` sarlavhasi tekshiruvi | ⏳ Sprint 9 |
 
 ## 7. Kitob tangalari iqtisodiyoti

@@ -32,3 +32,24 @@ export type StatsRange = "week" | "month" | "year" | "all";
 export type BookSort = "new" | "popular" | "trending" | "most_read" | "top_rated";
 export type Metric = "pages" | "books" | "active" | "reviews";
 export type Period = "week" | "month" | "year";
+
+// ───────────────────────────── Admin ─────────────────────────────
+export type PlatformStats = S["PlatformStatsOut"];
+export type AdminMeta = S["AdminMetaOut"];
+export type AdminBookPage = S["AdminBookPage"];
+export type AdminBook = S["AdminBookOut"];
+export type BookForm = S["BookForm"];
+export type SourceForm = S["SourceIn"];
+export type AdminAuthor = S["AdminAuthorOut"];
+export type AdminCategory = S["AdminCategoryOut"];
+export type AdminUserPage = S["AdminUserPage"];
+export type AdminUserDetail = S["AdminUserDetail"];
+export type Reports = S["ReportsOut"];
+export type Broadcasts = S["BroadcastsOut"];
+export type BroadcastItem = S["BroadcastOut"];
+export type AuditPage = S["AuditPage"];
+export type QuizPage = S["QuizPage"];
+export type QuizForm = S["QuizForm"];
+export type ClubForm = S["ClubForm"];
+export type MarathonForm = S["MarathonForm"];
+export type Role = "user" | "moderator" | "admin" | "superadmin";

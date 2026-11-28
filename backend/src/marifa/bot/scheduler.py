@@ -1,4 +1,4 @@
-"""Fon vazifalari: o‘qish eslatmalari.
+"""Fon vazifalari: o‘qish eslatmalari va ommaviy xabarlar.
 
 Har daqiqada vaqti kelgan foydalanuvchilar atomar `UPDATE … RETURNING` bilan “band qilinadi” —
 bot bir nechta nusxada ishlasa ham eslatma ikki marta yuborilmaydi. Bugun o‘qigan foydalanuvchiga
@@ -20,9 +20,9 @@ from marifa.bot.callbacks import LibCb, LogCb
 from marifa.bot.keyboards.common import builder, button
 from marifa.config import Settings
 from marifa.core.timeutils import to_local, utcnow
-from marifa.db.models import User
+from marifa.db.models import BroadcastStatus, User
 from marifa.logging import get_logger
-from marifa.services import reading_stats, shelf
+from marifa.services import broadcasts, reading_stats, shelf
 
 log = get_logger(__name__)
 
@@ -113,3 +113,64 @@ async def reminder_loop(
         except Exception:
             log.exception("reminder_loop_failed")
         await asyncio.sleep(60 - utcnow().second)
+
+
+# ───────────────────────────── Ommaviy xabarlar ─────────────────────────────
+
+BROADCAST_BATCH = 25
+BROADCAST_IDLE_SECONDS = 5
+
+
+async def send_broadcast_batch(
+    bot: Bot, sessionmaker: async_sessionmaker[AsyncSession], *, batch: int = BROADCAST_BATCH
+) -> bool:
+    """Bitta bosqich: navbatdagi `batch` ta kitobxonga yuboradi. Ish bo‘lsa — `True`."""
+    async with sessionmaker() as session:
+        claimed = await broadcasts.claim(session, batch)
+        if claimed is None:
+            return False
+        broadcast, users = claimed
+        if not users:
+            await broadcasts.finish(session, broadcast)
+            await session.commit()
+            log.info(
+                "broadcast_done", id=broadcast.id, sent=broadcast.sent, failed=broadcast.failed
+            )
+            return True
+        if broadcast.status == BroadcastStatus.PENDING:
+            broadcast.status = BroadcastStatus.SENDING.value
+            broadcast.started_at = utcnow()
+        for user in users:
+            for attempt in range(2):
+                try:
+                    await bot.send_message(user.telegram_id, broadcast.text, parse_mode=None)
+                    broadcast.sent += 1
+                    break
+                except TelegramRetryAfter as exc:
+                    if attempt:
+                        broadcast.failed += 1
+                    else:
+                        await asyncio.sleep(exc.retry_after)
+                except TelegramForbiddenError:
+                    user.bot_blocked_at = utcnow()
+                    broadcast.failed += 1
+                    break
+                except TelegramAPIError as exc:
+                    log.warning("broadcast_send_failed", user_id=user.id, error=str(exc))
+                    broadcast.failed += 1
+                    break
+            broadcast.cursor_user_id = user.id
+            await asyncio.sleep(SEND_DELAY_SECONDS)
+        await session.commit()
+        return True
+
+
+async def broadcast_loop(bot: Bot, sessionmaker: async_sessionmaker[AsyncSession]) -> None:
+    while True:
+        try:
+            busy = await send_broadcast_batch(bot, sessionmaker)
+        except Exception:
+            log.exception("broadcast_loop_failed")
+            busy = False
+        if not busy:
+            await asyncio.sleep(BROADCAST_IDLE_SECONDS)

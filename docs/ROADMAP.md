@@ -19,8 +19,53 @@
 | 5 | Reyting, viktorina, hamjamiyat | Rozilik asosidagi reytinglar, sharhlar va ovozlar, viktorinalar, klublar, marafonlar, shikoyat va moderatsiya, referral tizimi | ✅ Tayyor |
 | 6 | AI tavsiyachi | Provider-agnostik adapter (API kalitlari faqat serverda), 5 savollik suhbat, 3–5 tavsiya + sabab; API bo‘lmasa qoidaviy tavsiyalar | ✅ Tayyor |
 | 7 | Premium Mini App | React + TS + Tailwind + Framer Motion, “Liquid Glass” dizayn tizimi, qorong‘i/yorug‘ rejim, Telegram tema ranglari bilan moslashuv; katalog, javon, profil, statistika grafiklari | ✅ Tayyor |
-| 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova yuklash, nashrlar va “O‘zbek tilidagi kitoblar” katalogi, foydalanuvchilar, tangalar, yutuqlar, viktorinalar, marafonlar, shikoyatlar, xabar tarqatish; Sentry; kesh | ⏭ Keyingi |
-| 9 | Testlar, deploy, production | Webhook rejimi, zaxira nusxa va tiklash, yuklama testi, monitoring, deploy qo‘llanmasi | |
+| 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova, foydalanuvchilar, tangalar, viktorinalar, klub va marafonlar, shikoyatlar, ommaviy xabarlar, audit; API rate limit; Sentry | ✅ Tayyor |
+| 9 | Testlar, deploy, production | Webhook rejimi, zaxira nusxa va tiklash, yuklama testi, monitoring, deploy qo‘llanmasi | ⏭ Keyingi |
+
+---
+
+## Sprint 8 hisoboti — 2026-yil 28-noyabr
+
+### Bajarildi
+* **🛡 Admin panel (Mini App → Profil → «Admin panel»)** — alohida yuklanadigan bo‘lak (11 KB gzip):
+  oddiy kitobxonlar bu kodni umuman yuklab olmaydi. Himoya serverda (RBAC), interfeysdagi
+  yashirish — faqat qulaylik.
+  * **Boshqaruv paneli:** foydalanuvchilar, faollik, kitoblar, berilgan tangalar, ochiq shikoyatlar,
+    qidiruv va natijasiz qidiruvlar.
+  * **Kitoblar:** qidiruv (nashr qilinmaganlari ham), yaratish va tahrirlash — mualliflar (qidirish
+    yoki yangisini qo‘shish), 1–5 janr, teglar, til, yil, sahifalar, ISBN (nazorat raqami), muqova
+    (faqat https, oldindan ko‘rish), nashr holati, qonuniy manbalar (fayl uchun litsenziya izohi
+    majburiy).
+  * **Janrlar:** nom, emoji, faollik.
+  * **Foydalanuvchilar:** ism, @username yoki Telegram ID bo‘yicha qidiruv; tafsilot (tangalar,
+    o‘qilgan kitoblar, tranzaksiyalar, admin amallari tarixi); cheklash (sabab majburiy) va
+    cheklovni olish; rollar (faqat superadmin, superadmin roli faqat `ADMIN_IDS` orqali);
+    tanga tuzatish — izoh majburiy, ±10 000, `Idempotency-Key` bilan ikki marta bosish xavfsiz.
+  * **Shikoyatlar (moderator+):** navbat, qoldirish / yashirish / yashirish va bloklash.
+  * **📣 Ommaviy xabar:** oddiy matn (HTML talqin qilinmaydi), qabul qiluvchilar soni, tasdiqlash,
+    progress (har 4 soniyada yangilanadi), to‘xtatish. Bot jarayoni 25 tadan, ~20 xabar/soniya
+    tezlikda yuboradi; to‘xtab qolsa `cursor_user_id`dan davom etadi; botni bloklaganlar
+    belgilanadi; bir vaqtda faqat bitta xabar.
+  * **Hamjamiyat:** klub (faqat `https://t.me/` havola), marafon (sanalar tartibi, mukofot
+    0–1000), viktorina savoli (4 ta har xil variant) va savollarni yoqish/o‘chirish.
+  * **Audit jurnali:** kim, nima, qachon — barcha admin amallari.
+* **Xavfsizlik:** API’da foydalanuvchi bo‘yicha so‘rovlar chegarasi (Redis yoki xotira, `429` +
+  `Retry-After`); ixtiyoriy Sentry (`SENTRY_DSN`) — sarlavhalar (initData), cookie, so‘rov tanasi va
+  foydalanuvchi ma’lumoti yuborilmaydi.
+* **Optimallashtirish:** admin kodi alohida bo‘lakda; faol ommaviy xabarlar uchun qisman indeks.
+* Migratsiya `0007`, 277 ta test (+14): RBAC, rollar ierarxiyasi, katalog validatsiyasi (http
+  muqova, ISBN, til, litsenziyasiz fayl, takroriy ISBN), cheklash, idempotent tangalar,
+  moderatsiya, ommaviy xabar yuborish (jumladan botni bloklagan foydalanuvchi), to‘xtatish,
+  viktorina/klub/marafon validatsiyasi, rate limit, Sentry tozalagichi.
+
+### Testlar topgan va tuzatilgan xatolar
+* Audit jurnalida ismini kiritmagan admin “noma’lum” ko‘rinardi — Telegram ismi ishlatiladi.
+* Admin testlari sessiya bo‘yi yuklanadigan katalogni o‘zgartirib, boshqa testlarga ta’sir qilardi —
+  har testdan keyin yangi yozuvlar tozalanadi.
+
+### Cheklovlar
+* Muqova hozircha havola orqali (fayl yuklash uchun obyekt saqlash xizmati kerak).
+* Bir asarning turli nashrlari (til, nashriyot, ISBN) alohida jadvalda emas — keyingi bosqich.
 
 ---
 

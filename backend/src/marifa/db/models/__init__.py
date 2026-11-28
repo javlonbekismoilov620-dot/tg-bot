@@ -1,6 +1,7 @@
 """Barcha modellar shu yerda import qilinadi — Alembic metadata’ni to‘liq ko‘rishi uchun."""
 
 from marifa.db.models.audit import AuditLog
+from marifa.db.models.broadcast import Broadcast, BroadcastStatus
 from marifa.db.models.catalog import (
     Author,
     Book,
@@ -51,6 +52,8 @@ __all__ = [
     "BookSource",
     "BookTag",
     "BookView",
+    "Broadcast",
+    "BroadcastStatus",
     "Category",
     "Club",
     "ClubMember",

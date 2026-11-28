@@ -196,6 +196,12 @@ Statistika va maqsad progressi shu ikki jadvaldan Toshkent vaqti bo‘yicha hiso
 | `recommendation_requests` | So‘rov: javoblar (JSONB), provayder (`anthropic`/`rules`), model, kechikish, zaxira sababi | indeks (user, created_at DESC) — kunlik AI limiti va tarix uchun |
 | `recommendation_items` | Tavsiya qilingan kitoblar va sabablar | PK(request, position); kitob o‘chirilsa — CASCADE |
 
+### Admin (Sprint 8)
+
+| Jadval | Vazifasi | Cheklovlar |
+|---|---|---|
+| `broadcasts` | Ommaviy xabarlar navbati: matn, holat, `cursor_user_id` (to‘xtasa — davom etadi), hisoblagichlar | holat ro‘yxati, matn 1–4096, hisoblagichlar ≥ 0, faol xabarlar uchun qisman indeks |
+
 ### Muhim cheklovlar
 
 | Cheklov | Maqsadi |
@@ -214,7 +220,7 @@ Statistika va maqsad progressi shu ikki jadvaldan Toshkent vaqti bo‘yicha hiso
 
 | Sprint | Jadvallar |
 |---|---|
-| 8 — Admin | `editions` (nashrlar: til, nashriyot, ISBN), `broadcasts`, `broadcast_deliveries`, `admin_sessions` (audit), `feature_flags` |
+| Keyingi | `editions` (bir asarning turli nashrlari: til, nashriyot, ISBN), `feature_flags` |
 
 Har bir yangi jadval alohida Alembic migratsiyasi bilan qo‘shiladi; testlar migratsiyadan keyin
 model va sxema o‘rtasida farq yo‘qligini tekshiradi (`test_migrations_match_models`).

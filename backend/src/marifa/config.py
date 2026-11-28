@@ -64,7 +64,15 @@ class Settings(BaseSettings):
     #: Bir foydalanuvchiga kuniga AI tavsiyalari soni (xarajatni nazorat qilish); keyin — qoidaviy.
     ai_daily_limit: int = 10
 
+    # --- Kuzatuv ---
+    #: Sentry DSN (ixtiyoriy). Shaxsiy ma’lumotlar yuborilmaydi (`infra/observability.py`).
+    sentry_dsn: SecretStr | None = None
+    sentry_traces_sample_rate: float = Field(default=0.0, ge=0.0, le=1.0)
+
     # --- API ---
+    #: Bitta foydalanuvchidan API so‘rovlari chegarasi (oynada).
+    api_rate_limit_requests: int = 120
+    api_rate_limit_window_seconds: int = 60
     api_cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
 
     # --- Telegram Mini App ---
@@ -90,7 +98,7 @@ class Settings(BaseSettings):
             return [part.strip() for part in value.split(",") if part.strip()]
         return value
 
-    @field_validator("miniapp_url", "miniapp_dir", mode="before")
+    @field_validator("miniapp_url", "miniapp_dir", "sentry_dsn", mode="before")
     @classmethod
     def _empty_to_none(cls, value: object) -> object:
         return None if isinstance(value, str) and not value.strip() else value

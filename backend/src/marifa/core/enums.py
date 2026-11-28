@@ -85,6 +85,13 @@ class AuditAction(StrEnum):
     BOOK_CREATED = "book.created"
     BOOK_UPDATED = "book.updated"
     BROADCAST_SENT = "broadcast.sent"
+    BROADCAST_CREATED = "broadcast.created"
+    BROADCAST_CANCELLED = "broadcast.cancelled"
+    AUTHOR_CREATED = "author.created"
+    CATEGORY_SAVED = "category.saved"
+    CLUB_CREATED = "club.created"
+    MARATHON_CREATED = "marathon.created"
+    QUIZ_SAVED = "quiz.saved"
 
 
 class OnboardingStep(IntEnum):

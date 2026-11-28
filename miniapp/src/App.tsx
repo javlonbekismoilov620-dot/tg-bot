@@ -1,5 +1,5 @@
 import { AnimatePresence } from "framer-motion";
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
 import { ApiError } from "./api/client";
@@ -17,6 +17,9 @@ import { ProfilePage } from "./pages/Profile";
 import { RecommendPage } from "./pages/Recommend";
 import { ShelfPage } from "./pages/Shelf";
 import { StatsPage } from "./pages/Stats";
+
+// Admin panel alohida bo‘lakda: oddiy kitobxonlar bu kodni umuman yuklab olmaydi.
+const AdminApp = lazy(() => import("./pages/admin"));
 import { T } from "./texts";
 import { Centered, ErrorState, Toasts } from "./ui/feedback";
 import { TAB_ROOTS, TabBar } from "./ui/layout";
@@ -90,6 +93,14 @@ export function App() {
             <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route path="/coins" element={<CoinsPage />} />
             <Route path="/recommend" element={<RecommendPage />} />
+            <Route
+              path="/admin/*"
+              element={
+                <Suspense fallback={<Splash />}>
+                  <AdminApp />
+                </Suspense>
+              }
+            />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </AnimatePresence>

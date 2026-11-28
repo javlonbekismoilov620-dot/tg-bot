@@ -15,6 +15,7 @@ from typing import Any
 
 from aiogram import Bot, Dispatcher
 from aiogram.client.session.base import BaseSession
+from aiogram.exceptions import TelegramForbiddenError
 from aiogram.methods import (
     AnswerCallbackQuery,
     DeleteMessage,
@@ -65,6 +66,8 @@ class FakeTelegramSession(BaseSession):
         self.chats: dict[int, ChatLog] = {}
         self._ids = itertools.count(10_000)
         self._callback_chat: dict[str, int] = {}
+        #: Botni bloklagan foydalanuvchilar — ularga yuborish `TelegramForbiddenError` beradi.
+        self.blocked: set[int] = set()
 
     def chat(self, chat_id: int) -> ChatLog:
         return self.chats.setdefault(chat_id, ChatLog())
@@ -85,6 +88,10 @@ class FakeTelegramSession(BaseSession):
         timeout: int | None = None,  # noqa: ASYNC109
     ) -> Any:
         self.requests.append(method)
+        if isinstance(method, SendMessage) and int(method.chat_id) in self.blocked:
+            raise TelegramForbiddenError(
+                method=method, message="Forbidden: bot was blocked by the user"
+            )
         if isinstance(method, SendMessage):
             chat_id = int(method.chat_id)
             message_id = next(self._ids)

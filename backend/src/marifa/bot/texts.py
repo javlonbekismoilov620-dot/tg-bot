@@ -513,6 +513,18 @@ SOURCE_BUTTONS = {
     "licensed_file": "⬇️ Yuklab olish — {label}",
 }
 
+SOURCE_KIND_NAMES = {
+    "read_online": "Rasmiy onlayn o‘qish",
+    "buy": "Do‘kon yoki nashriyot",
+    "public_domain_file": "Jamoat mulki fayli",
+    "licensed_file": "Huquq egasi ruxsati bilan fayl",
+}
+QUIZ_TOPIC_NAMES = {
+    "authors": "Mualliflar",
+    "content": "Asarlar mazmuni",
+    "history": "Adabiyot tarixi",
+}
+
 LANGUAGE_NAMES = {
     "uz": "o‘zbek tili",
     "ru": "rus tili",

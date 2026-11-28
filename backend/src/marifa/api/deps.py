@@ -48,7 +48,20 @@ def _unauthorized(detail: str) -> HTTPException:
     )
 
 
+async def _check_rate_limit(request: Request, telegram_id: int) -> None:
+    limiter = getattr(request.app.state, "rate_limiter", None)
+    if limiter is None:
+        return
+    if await limiter.hit(f"api:{telegram_id}") > limiter.limit:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="too many requests",
+            headers={"Retry-After": str(request.app.state.settings.api_rate_limit_window_seconds)},
+        )
+
+
 async def get_current_user(
+    request: Request,
     settings: SettingsDep,
     session: SessionDep,
     authorization: Annotated[str | None, Header()] = None,
@@ -69,6 +82,7 @@ async def get_current_user(
         raise _unauthorized("invalid init data") from exc
 
     tg = init_data.user
+    await _check_rate_limit(request, tg.id)
     result = await sync_telegram_user(
         session,
         TelegramProfile(
@@ -89,6 +103,7 @@ CurrentUserDep = Annotated[CurrentUser, Depends(get_current_user)]
 
 
 async def get_optional_user(
+    request: Request,
     settings: SettingsDep,
     session: SessionDep,
     authorization: Annotated[str | None, Header()] = None,
@@ -96,7 +111,7 @@ async def get_optional_user(
     """Ochiq endpointlar uchun: sarlavha yo‘q bo‘lsa — mehmon; noto‘g‘ri bo‘lsa — 401."""
     if not authorization:
         return None
-    return await get_current_user(settings, session, authorization)
+    return await get_current_user(request, settings, session, authorization)
 
 
 OptionalUserDep = Annotated[CurrentUser | None, Depends(get_optional_user)]

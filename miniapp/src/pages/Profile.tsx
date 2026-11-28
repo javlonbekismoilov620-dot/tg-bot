@@ -5,7 +5,7 @@ import { formatDate, formatNumber } from "../lib/format";
 import { push } from "../lib/notices";
 import { haptic } from "../lib/telegram";
 import { T } from "../texts";
-import { ChevronRight, CoinIcon, MedalIcon, TargetIcon } from "../ui/Icons";
+import { ChevronRight, CoinIcon, MedalIcon, ShieldIcon, TargetIcon } from "../ui/Icons";
 import { Page } from "../ui/layout";
 import { Card, ProgressBar, SectionTitle, Stat, cx } from "../ui/primitives";
 
@@ -76,10 +76,12 @@ export function ProfilePage() {
       onError: () => push(T.errorText, "error"),
     });
 
+  const staff = ["moderator", "admin", "superadmin"].includes(me.role);
   const links = [
     { to: "/coins", label: T.profile.coins, value: formatNumber(me.coin_balance), Icon: CoinIcon },
     { to: "/achievements", label: T.profile.achievements, value: `${unlocked}/${achievements?.length ?? 0}`, Icon: MedalIcon },
     { to: "/goals", label: T.profile.goals, value: "", Icon: TargetIcon },
+    ...(staff ? [{ to: "/admin", label: T.profile.admin, value: "", Icon: ShieldIcon }] : []),
   ];
 
   return (

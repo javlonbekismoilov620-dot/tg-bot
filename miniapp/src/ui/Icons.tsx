@@ -150,3 +150,10 @@ export const TrashIcon = (p: Props) => (
     <path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" />
   </Icon>
 );
+
+export const ShieldIcon = (p: Props) => (
+  <Icon {...p}>
+    <path d="M12 3.5 19 6v5.5c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6z" />
+    <path d="m9 12 2 2 4-4" />
+  </Icon>
+);

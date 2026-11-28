@@ -28,6 +28,7 @@ interface WebApp {
   disableVerticalSwipes?(): void;
   openLink(url: string, options?: { try_instant_view?: boolean }): void;
   openTelegramLink(url: string): void;
+  showConfirm?(message: string, callback: (ok: boolean) => void): void;
   onEvent(event: string, cb: () => void): void;
   offEvent(event: string, cb: () => void): void;
   BackButton: BackButton;
@@ -104,4 +105,12 @@ export function bindBackButton(visible: boolean, onBack: () => void): () => void
   else tg.BackButton.hide();
   tg.BackButton.onClick(onBack);
   return () => tg.BackButton.offClick(onBack);
+}
+
+/** Tasdiqlash oynasi (Telegram’ning tizim dialogi, bo‘lmasa — brauzer). */
+export function confirmDialog(message: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (tg?.showConfirm && tg.isVersionAtLeast("6.2")) tg.showConfirm(message, resolve);
+    else resolve(window.confirm(message));
+  });
 }

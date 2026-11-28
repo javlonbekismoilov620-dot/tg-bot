@@ -18,7 +18,8 @@ AI tavsiyachi va kitobxonlar hamjamiyati — barchasi Telegram ichida, to‘liq 
 | 5 | Reytinglar, sharhlar va moderatsiya, viktorinalar, klublar, marafonlar, referral | ✅ |
 | 6 | AI kitob tavsiyachisi (Claude yoki kalitsiz qoidaviy), 5 savol, sabablar, kun kitobi | ✅ |
 | 7 | Premium Telegram Mini App: “Liquid Glass” dizayn, 12 ta sahifa, Telegram mavzusiga moslashuv | ✅ |
-| 8–9 | Admin panel, deploy | 🗺 |
+| 8 | Mini App ichidagi RBAC admin panel, ommaviy xabarlar, API rate limit, Sentry | ✅ |
+| 9 | Deploy va production | 🗺 |
 
 Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (har bir sprint hisoboti shu yerda).
 
@@ -58,7 +59,7 @@ make bot           # bot (polling)
 make api           # API: http://localhost:8000/docs
 ```
 
-Botga `/start` yuboring. Admin statistikasi: `/admin`.
+Botga `/start` yuboring. Admin statistikasi: `/admin`; to‘liq admin panel — Mini App → Profil → «Admin panel» (rol: moderator/admin/superadmin, `ADMIN_IDS` — superadmin).
 
 ### 4. Telegram Mini App
 ```bash
@@ -101,6 +102,8 @@ Bot oqimlari Telegram serverisiz, foydalanuvchi kabi tugmalarni matni bo‘yicha
 | `API_CORS_ORIGINS` | | Boshqa domendagi frontendlar (Mini App API bilan bir domenda — kerak emas) |
 | `MINIAPP_URL` | | Mini App’ning HTTPS manzili — bot tugmalari uchun |
 | `MINIAPP_DIR` | | Yig‘ilgan Mini App (`miniapp/dist`); Docker’da avtomatik |
+| `SENTRY_DSN`, `SENTRY_TRACES_SAMPLE_RATE` | | Xatolarni kuzatish (ixtiyoriy, shaxsiy ma’lumotsiz) |
+| `API_RATE_LIMIT_REQUESTS`, `API_RATE_LIMIT_WINDOW_SECONDS` | | Foydalanuvchi bo‘yicha API chegarasi (standart: 60 soniyada 120) |
 | `BOT_USERNAME` | | API’dagi taklif havolalari uchun |
 | `AI_PROVIDER` | | `anthropic` yoki `none` (standart) — kalitsiz ham qoidaviy tavsiyalar ishlaydi |
 | `ANTHROPIC_API_KEY` | AI uchun | Faqat serverda saqlanadi |

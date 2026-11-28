@@ -1,0 +1,215 @@
+/** Admin panel matnlari (faqat admin bo‘limi yuklanganda kerak — alohida bo‘lakda). */
+import { ApiError } from "../../api/client";
+
+export const A = {
+  title: "Admin panel",
+  roles: { user: "Foydalanuvchi", moderator: "Moderator", admin: "Admin", superadmin: "Superadmin" } as Record<
+    string,
+    string
+  >,
+  sections: {
+    books: "Kitoblar",
+    users: "Foydalanuvchilar",
+    reports: "Shikoyatlar",
+    broadcast: "Ommaviy xabar",
+    community: "Hamjamiyat va viktorina",
+    categories: "Janrlar",
+    audit: "Audit jurnali",
+  },
+  stats: {
+    users: "Foydalanuvchilar",
+    onboarded: "Ro‘yxatdan o‘tgan",
+    today: "Bugun yangi",
+    active: "7 kunda faol",
+    blocked: "Cheklangan",
+    coins: "Berilgan tangalar",
+    books: "Kitoblar",
+    authors: "Mualliflar",
+    searches: "7 kunda qidiruv",
+    zero: "Natijasiz qidiruv",
+    reports: "Ochiq shikoyatlar",
+  },
+  search: "Qidirish…",
+  empty: "Hech narsa topilmadi.",
+  saved: "✅ Saqlandi",
+  save: "Saqlash",
+  create: "Yaratish",
+  add: "Qo‘shish",
+  remove: "Olib tashlash",
+  published: "Nashr qilingan",
+  draft: "Qoralama",
+  books: {
+    new: "Yangi kitob",
+    edit: "Kitobni tahrirlash",
+    title: "Nomi",
+    originalTitle: "Asl nomi",
+    description: "Tavsif",
+    language: "Til",
+    noLanguage: "Ko‘rsatilmagan",
+    year: "Nashr yili (miloddan avval — manfiy)",
+    pages: "Sahifalar soni",
+    isbn: "ISBN",
+    cover: "Muqova havolasi (https://…)",
+    isPublished: "Katalogda ko‘rinadi",
+    authors: "Mualliflar",
+    authorSearch: "Muallifni izlash…",
+    newAuthor: "Yangi muallif qo‘shish",
+    categories: "Janrlar (1–5 ta)",
+    tags: "Teglar (vergul bilan)",
+    sources: "Qonuniy manbalar",
+    sourceLabel: "Tugma nomi",
+    sourceUrl: "Havola (https://…)",
+    license: "Litsenziya izohi (fayl uchun majburiy)",
+    addSource: "Manba qo‘shish",
+    copyright:
+      "Faqat qonuniy manbalar: jamoat mulkidagi asar, huquq egasi ruxsati bilan fayl, rasmiy o‘qish yoki do‘kon sahifasi.",
+  },
+  users: {
+    telegramId: "Telegram ID",
+    balance: "Tangalar",
+    finished: "O‘qilgan kitoblar",
+    joined: "Qo‘shilgan",
+    blocked: "Cheklangan",
+    botBlocked: "Botni bloklagan",
+    notOnboarded: "Ro‘yxatdan o‘tmagan",
+    block: "Cheklash",
+    unblock: "Cheklovni olish",
+    blockReason: "Cheklash sababi",
+    role: "Rol",
+    roleHint: "Rollarni faqat superadmin beradi.",
+    coins: "Tanga tuzatish",
+    amount: "Miqdor (manfiy — ayirish)",
+    note: "Izoh (majburiy, auditda saqlanadi)",
+    apply: "Qo‘llash",
+    transactions: "So‘nggi tranzaksiyalar",
+    history: "Admin amallari",
+  },
+  reports: {
+    empty: "Ochiq shikoyatlar yo‘q. 👌",
+    keep: "Qoldirish",
+    hide: "Yashirish",
+    ban: "Yashirish va bloklash",
+    banConfirm: "Sharh yashiriladi va muallif bloklanadi. Davom etamizmi?",
+    count: (n: number) => `${n} ta shikoyat`,
+    reasons: { spam: "spam", abuse: "haqorat", spoiler: "spoyler", other: "boshqa" } as Record<string, string>,
+  },
+  broadcast: {
+    text: "Xabar matni (oddiy matn, 4000 belgigacha)",
+    audience: (n: string) => `Qabul qiluvchilar: ${n} kitobxon`,
+    send: "Yuborish",
+    confirm: (n: string) => `Xabar ${n} kitobxonga yuboriladi. Tasdiqlaysizmi?`,
+    cancel: "To‘xtatish",
+    history: "Yuborilganlar",
+    status: { pending: "Navbatda", sending: "Yuborilmoqda", done: "Yuborildi", cancelled: "To‘xtatildi" } as Record<
+      string,
+      string
+    >,
+    progress: (sent: string, failed: string, total: string) => `${sent} yuborildi · ${failed} xato · jami ${total}`,
+    busy: "Hozir boshqa xabar yuborilmoqda — tugashini kuting.",
+  },
+  community: {
+    club: "Yangi klub",
+    clubName: "Klub nomi",
+    clubDescription: "Tavsif",
+    clubLink: "Telegram guruh havolasi (https://t.me/…)",
+    marathon: "Yangi marafon",
+    marathonTitle: "Marafon nomi",
+    unit: "Marra birligi",
+    units: { pages: "Sahifalar", books: "Kitoblar" } as Record<string, string>,
+    target: "Marra",
+    starts: "Boshlanishi",
+    ends: "Tugashi",
+    reward: "Mukofot (0–1000 tanga)",
+    quiz: "Viktorina savoli",
+    topic: "Mavzu",
+    question: "Savol",
+    option: (n: number) => `${n}-variant`,
+    correct: "To‘g‘ri javob",
+    explanation: "Izoh (javobdan keyin ko‘rsatiladi)",
+    questions: "Savollar bazasi",
+    active: "Faol",
+  },
+  categories: {
+    new: "Yangi janr",
+    name: "Nomi",
+    emoji: "Emoji",
+    order: "Tartib",
+    active: "Faol",
+  },
+  audit: {
+    actions: {
+      "user.role_granted": "Rol berildi",
+      "user.account_deleted": "Hisob o‘chirildi",
+      "coins.adjusted": "Tanga tuzatildi",
+      "content.moderated": "Sharh moderatsiyasi",
+      "user.blocked": "Foydalanuvchi cheklandi",
+      "user.unblocked": "Cheklov olindi",
+      "book.created": "Kitob qo‘shildi",
+      "book.updated": "Kitob tahrirlandi",
+      "author.created": "Muallif qo‘shildi",
+      "category.saved": "Janr saqlandi",
+      "broadcast.created": "Ommaviy xabar yaratildi",
+      "broadcast.sent": "Ommaviy xabar yuborildi",
+      "broadcast.cancelled": "Ommaviy xabar to‘xtatildi",
+      "club.created": "Klub yaratildi",
+      "marathon.created": "Marafon yaratildi",
+      "quiz.saved": "Viktorina savoli saqlandi",
+    } as Record<string, string>,
+    system: "Tizim",
+  },
+};
+
+const FIELD_NAMES: Record<string, string> = {
+  title: "nomi",
+  cover_url: "muqova havolasi",
+  isbn: "ISBN",
+  language: "til",
+  publication_year: "nashr yili",
+  page_count: "sahifalar soni",
+  author_ids: "mualliflar",
+  category_ids: "janrlar",
+  sources: "manbalar",
+  url: "havola",
+  label: "tugma nomi",
+  license_note: "litsenziya izohi",
+  telegram_url: "guruh havolasi",
+  options: "variantlar",
+  question: "savol",
+  ends_on: "sanalar",
+  reward_coins: "mukofot",
+  target: "marra",
+  amount: "miqdor",
+  note: "izoh",
+  reason: "sabab",
+  name: "nomi",
+  text: "matn",
+};
+
+const KNOWN: Record<string, string> = {
+  "isbn already exists": "Bu ISBN boshqa kitobda bor.",
+  "unknown author": "Muallif topilmadi.",
+  "unknown category": "Janr topilmadi.",
+  "balance would be negative": "Balans manfiy bo‘lib qoladi.",
+  "adjustment exceeds limit": "Bir martalik tuzatish chegarasidan oshdi.",
+  "cannot act on yourself": "O‘zingizga bu amalni qo‘llab bo‘lmaydi.",
+  "target role is not lower": "Bu foydalanuvchi rolingizdan past emas.",
+  "only superadmin grants roles": "Rollarni faqat superadmin beradi.",
+  "another broadcast is in progress": A.broadcast.busy,
+  forbidden: "Bu amal uchun huquq yetarli emas.",
+};
+
+/** Server xatosini o‘zbekcha tushunarli matnga aylantiradi. */
+export function errorText(error: unknown): string {
+  if (!(error instanceof ApiError)) return "Internet aloqasini tekshirib, qayta urinib ko‘ring.";
+  const detail = error.detail;
+  if (typeof detail === "string") return KNOWN[detail] ?? `Xato: ${detail}`;
+  if (Array.isArray(detail) && detail.length > 0) {
+    const fields = detail
+      .map((item: { loc?: (string | number)[] }) => item.loc?.filter((part) => typeof part === "string").at(-1))
+      .filter((field): field is string => Boolean(field) && field !== "body")
+      .map((field) => FIELD_NAMES[field] ?? field);
+    return `Ma’lumotlarni tekshiring: ${[...new Set(fields)].join(", ") || "noto‘g‘ri qiymat"}.`;
+  }
+  if (error.status === 403) return KNOWN.forbidden!;
+  return "Xato yuz berdi, qayta urinib ko‘ring.";
+}

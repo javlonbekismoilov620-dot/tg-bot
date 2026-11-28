@@ -209,6 +209,7 @@ export const T = {
     coins: "Kitob tangalari",
     achievements: "Yutuqlar",
     goals: "Marralar",
+    admin: "Admin panel",
     editInBot: "Ism, qiziqish va janrlarni botdagi «⚙️ Sozlamalar» bo‘limida o‘zgartirish mumkin.",
   },
 

@@ -40,12 +40,27 @@ Development rejimida interaktiv hujjat: `http://localhost:8000/docs` (production
 | POST | `/api/v1/recommendations` | foydalanuvchi | Javoblar (`want`, `category_id`, `topic`, `topic_text`, `length`, `mood`, `exclude_recent`) → 3–5 kitob + sabab; `source`: `ai` yoki `rules` |
 | GET | `/api/v1/recommendations/{id}` | foydalanuvchi | Saqlangan tavsiya (faqat egasi, aks holda 404) |
 | GET | `/api/v1/recommendations/daily` | foydalanuvchi | Kun kitobi (yoki `null`) |
-| GET | `/api/v1/admin/stats` | admin+ | Platforma ko‘rsatkichlari |
+| GET | `/api/v1/admin/stats` | admin+ | Platforma ko‘rsatkichlari (+ ochiq shikoyatlar) |
+| GET | `/api/v1/admin/meta` | moderator+ | Formalar uchun ro‘yxatlar: tillar, manba turlari, viktorina mavzulari |
+| GET/POST | `/api/v1/admin/books`, GET/PUT `/admin/books/{id}` | admin+ | Kitoblar (nashr qilinmaganlari ham): mualliflar, janrlar, teglar, qonuniy manbalar, muqova (https) |
+| GET/POST | `/api/v1/admin/authors` | admin+ | Muallif qidirish va qo‘shish |
+| GET/POST | `/api/v1/admin/categories`, PUT `/{id}` | admin+ | Janrlar (faollik, tartib) |
+| GET | `/api/v1/admin/users`, `/admin/users/{id}` | admin+ | Qidiruv (ism, @username, Telegram ID), tafsilot, tranzaksiyalar, audit |
+| POST | `/api/v1/admin/users/{id}/block`, `/unblock` | admin+ | Cheklash (sabab majburiy); o‘ziga va teng/yuqori rolga — 403 |
+| PUT | `/api/v1/admin/users/{id}/role` | superadmin | `user`/`moderator`/`admin` (superadmin — faqat `ADMIN_IDS`) |
+| POST | `/api/v1/admin/users/{id}/coins` | admin+ | Tanga tuzatish; `Idempotency-Key` sarlavhasi majburiy, izoh majburiy, ±10 000 |
+| GET | `/api/v1/admin/reports`, POST `/admin/reports/{review_id}` | moderator+ | Shikoyatlar navbati; qaror `keep`/`hide`/`ban` |
+| GET/POST | `/api/v1/admin/broadcasts`, POST `/{id}/cancel` | admin+ | Ommaviy xabar (oddiy matn, bir vaqtda bittasi — 409), progress, to‘xtatish |
+| POST | `/api/v1/admin/clubs`, `/admin/marathons` | admin+ | Klub (faqat `https://t.me/`), marafon (mukofot 0–1000) |
+| GET/POST | `/api/v1/admin/quiz`, PATCH `/{id}` | admin+ | Viktorina savollari (4 xil variant), faollik |
+| GET | `/api/v1/admin/audit` | admin+ | Audit jurnali (kim, nima, qachon) |
 
 Mini App: `GET /app/` — yig‘ilgan React ilovasi (`MINIAPP_DIR` berilganda), qat’iy CSP bilan.
 
 Shartnoma: `miniapp/openapi.json` — Mini App TypeScript turlari shu fayldan yasaladi
 (`make openapi`); backend testi uning joriy API bilan mosligini tekshiradi.
+
+Chegaralar: foydalanuvchi bo‘yicha `API_RATE_LIMIT_REQUESTS` so‘rov / oyna (oshsa — `429` va `Retry-After`).
 
 Xatolar: `401` — initData yo‘q, imzo noto‘g‘ri yoki muddati o‘tgan; `403` — hisob cheklangan
 yoki rol yetarli emas.
@@ -55,7 +70,6 @@ yoki rol yetarli emas.
 | Sprint | Endpointlar |
 |---|---|
 | 1→3 | `PATCH /me` (ism, qiziqishlar, janrlar, maxfiylik), `POST /me/onboarding`, `DELETE /me` |
-| 8 | `/admin/books` (CRUD + muqova yuklash), `/admin/categories`, `/admin/users` (cheklash, rol), `/admin/coins/adjust`, `/admin/achievements`, `/admin/quizzes`, `/admin/tasks`, `/admin/marathons`, `/admin/reports`, `/admin/broadcasts`, `/admin/audit` |
 
 Tamoyillar: kursor asosidagi sahifalash, Pydantic orqali kirish validatsiyasi, har bir yozish
 amali uchun idempotentlik (`Idempotency-Key` sarlavhasi — tanga va xarid amallarida majburiy),
