@@ -117,10 +117,10 @@ tg-bot/
 │   │   ├── config.py           # pydantic-settings (.env)
 │   │   ├── logging.py
 │   │   ├── cli.py              # boshqaruv buyruqlari: import-catalog
-│   │   ├── data/               # catalog_seed.json — boshlang‘ich katalog
+│   │   ├── data/               # catalog_seed.json, quiz_seed.json — boshlang‘ich kontent
 │   │   ├── core/               # enums, economy, goals, levels, validation, security, text_search, isbn
 │   │   ├── db/                 # base.py, session.py, models/ (user, goal, coin, audit, category, catalog)
-│   │   ├── services/           # users, onboarding, coins, goals, audit, stats, catalog, catalog_import, shelf, reading_stats, events, rewards, xp, achievements, daily_tasks, shop
+│   │   ├── services/           # users, onboarding, coins, goals, audit, stats, catalog, catalog_import, shelf, reading_stats, events, rewards, xp, achievements, daily_tasks, shop, reviews, leaderboard, quiz, clubs, referral, readers
 │   │   ├── infra/              # ratelimit (Redis / xotira)
 │   │   ├── bot/
 │   │   │   ├── app.py          # Bot + Dispatcher yig‘ish, polling
@@ -130,7 +130,7 @@ tg-bot/
 │   │   │   ├── ui.py           # ekranni ko‘rsatish (tahrirlash / yangi xabar, muqova)
 │   │   │   ├── nav.py          # “Orqaga” manbasini callback ichida kodlash
 │   │   │   ├── scheduler.py    # fon vazifalari: o‘qish eslatmalari
-│   │   │   ├── handlers/       # start, onboarding, menu, library, shelf, reading_log, stats, search, profile, coins, settings, admin, fallback, errors
+│   │   │   ├── handlers/       # start, onboarding, menu, library, shelf, reading_log, stats, goals, achievements, readers, reviews, quiz, moderation, search, profile, coins, settings, admin, fallback, errors
 │   │   │   ├── keyboards/      # umumiy va qayta ishlatiladigan tanlov klaviaturalari
 │   │   │   ├── middlewares/    # throttling, db, user
 │   │   │   ├── filters/        # OnboardedFilter, RoleFilter (RBAC)
@@ -141,7 +141,7 @@ tg-bot/
 │   │       ├── deps.py         # sessiya, joriy foydalanuvchi, require_role
 │   │       ├── schemas.py
 │   │       └── routers/        # health, me, catalog, admin
-│   └── tests/                  # 201 ta test: unit, servis (PostgreSQL), bot e2e, API
+│   └── tests/                  # 221 ta test: unit, servis (PostgreSQL), bot e2e, API
 └── miniapp/                    # (Sprint 7’da yaratiladi) React + TS + Tailwind + Framer Motion
 ```
 
@@ -179,7 +179,7 @@ tg-bot/
 | Guruhlarda suiiste’mol | Bot faqat shaxsiy chatlarda javob beradi | ✅ |
 | Ruxsatsiz kontent | Fayl manbasi litsenziya izohisiz saqlanmaydi; havolalar faqat `https` (DB CHECK) | ✅ |
 | Boshqa foydalanuvchi ma’lumotiga kirish | Qidiruv natijalari faqat egasiga ochiladi; ID bo‘yicha boshqasini ochib bo‘lmaydi | ✅ |
-| Kontent moderatsiyasi, shikoyatlar | `reports` jadvali, moderator navbati, avtomatik spam filtri | ⏳ Sprint 5 |
+| Kontent moderatsiyasi, shikoyatlar | Spam filtri, kunlik limit, 3 shikoyatda avtomatik yashirish, `/moderation` navbati, audit | ✅ |
 | Zaxira nusxalar | `pg_dump` cron + saqlash siyosati, tiklash mashqi | ⏳ Sprint 9 |
 | Xatolarni kuzatish | Sentry (ixtiyoriy `SENTRY_DSN`) | ⏳ Sprint 8 |
 | Webhook | `secret_token` sarlavhasi tekshiruvi | ⏳ Sprint 9 |

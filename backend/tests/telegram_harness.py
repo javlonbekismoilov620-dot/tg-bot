@@ -20,10 +20,11 @@ from aiogram.methods import (
     DeleteMessage,
     EditMessageReplyMarkup,
     EditMessageText,
+    GetMe,
     SendMessage,
     TelegramMethod,
 )
-from aiogram.types import InlineKeyboardMarkup, Message, Update
+from aiogram.types import InlineKeyboardMarkup, Message, Update, User
 
 BOT_USER = {"id": 42, "is_bot": True, "first_name": "Marifa", "username": "marifa_bot"}
 
@@ -114,6 +115,8 @@ class FakeTelegramSession(BaseSession):
             if method.message_id in log.order:
                 log.order.remove(method.message_id)
             return True
+        if isinstance(method, GetMe):
+            return User.model_validate(BOT_USER)
         if isinstance(method, AnswerCallbackQuery):
             chat_id = self._callback_chat.get(method.callback_query_id)
             if chat_id is not None:

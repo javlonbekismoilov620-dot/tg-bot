@@ -11,7 +11,15 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from marifa.core.achievements import ACHIEVEMENTS, Achievement, Metric
-from marifa.db.models import GoalCompletion, ReadingLog, ShelfEntry, ShelfStatus, UserAchievement
+from marifa.db.models import (
+    GoalCompletion,
+    ReadingLog,
+    Review,
+    ReviewStatus,
+    ShelfEntry,
+    ShelfStatus,
+    UserAchievement,
+)
 from marifa.services import reading_stats
 
 
@@ -42,13 +50,10 @@ async def metrics(session: AsyncSession, user_id: int, today: date) -> dict[Metr
 
 
 async def _reviews(session: AsyncSession, user_id: int) -> int:
-    # Ommaviy sharhlar jadvali Sprint 5’da qo‘shiladi; mavjud bo‘lsa — hisoblaymiz.
-    try:
-        from marifa.db.models.community import Review
-    except ImportError:
-        return 0
     value = await session.scalar(
-        select(func.count(Review.id)).where(Review.user_id == user_id, Review.is_visible)
+        select(func.count(Review.id)).where(
+            Review.user_id == user_id, Review.status == ReviewStatus.PUBLISHED
+        )
     )
     return int(value or 0)
 

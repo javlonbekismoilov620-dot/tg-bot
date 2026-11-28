@@ -1,0 +1,492 @@
+{
+  "questions": [
+    {
+      "slug": "author-otkan-kunlar",
+      "topic": "authors",
+      "question": "«O‘tkan kunlar» romanining muallifi kim?",
+      "options": [
+        "Cho‘lpon",
+        "Abdulla Qodiriy",
+        "Oybek",
+        "Abdulla Qahhor"
+      ],
+      "correct_index": 1,
+      "explanation": "«O‘tkan kunlar» — Abdulla Qodiriy qalamiga mansub, o‘zbek adabiyotidagi birinchi roman.",
+      "book": "otkan-kunlar"
+    },
+    {
+      "slug": "author-kecha-va-kunduz",
+      "topic": "authors",
+      "question": "«Kecha va kunduz» romanini kim yozgan?",
+      "options": [
+        "Oybek",
+        "Abdulla Qodiriy",
+        "Cho‘lpon",
+        "G‘afur G‘ulom"
+      ],
+      "correct_index": 2,
+      "explanation": "Roman muallifi — Cho‘lpon (Abdulhamid Sulaymon o‘g‘li).",
+      "book": "kecha-va-kunduz"
+    },
+    {
+      "slug": "author-sarob",
+      "topic": "authors",
+      "question": "«Sarob» romanining muallifi kim?",
+      "options": [
+        "Abdulla Qahhor",
+        "Oybek",
+        "Cho‘lpon",
+        "Pirimqul Qodirov"
+      ],
+      "correct_index": 0,
+      "explanation": "«Sarob» — Abdulla Qahhorning romani.",
+      "book": "sarob"
+    },
+    {
+      "slug": "author-shum-bola",
+      "topic": "authors",
+      "question": "«Shum bola» qissasini kim yozgan?",
+      "options": [
+        "Abdulla Qahhor",
+        "Xudoyberdi To‘xtaboyev",
+        "Oybek",
+        "G‘afur G‘ulom"
+      ],
+      "correct_index": 3,
+      "explanation": "«Shum bola» — G‘afur G‘ulom qissasi.",
+      "book": "shum-bola"
+    },
+    {
+      "slug": "author-dunyoning-ishlari",
+      "topic": "authors",
+      "question": "«Dunyoning ishlari» qissasining muallifi kim?",
+      "options": [
+        "Tog‘ay Murod",
+        "O‘tkir Hoshimov",
+        "Odil Yoqubov",
+        "Said Ahmad"
+      ],
+      "correct_index": 1,
+      "explanation": "«Dunyoning ishlari» — O‘tkir Hoshimovning ona haqidagi qissasi.",
+      "book": "dunyoning-ishlari"
+    },
+    {
+      "slug": "author-yulduzli-tunlar",
+      "topic": "authors",
+      "question": "«Yulduzli tunlar» romanini kim yozgan?",
+      "options": [
+        "Odil Yoqubov",
+        "Oybek",
+        "Pirimqul Qodirov",
+        "Abdulla Qodiriy"
+      ],
+      "correct_index": 2,
+      "explanation": "«Yulduzli tunlar» — Pirimqul Qodirovning Bobur haqidagi romani.",
+      "book": "yulduzli-tunlar"
+    },
+    {
+      "slug": "author-ulugbek-xazinasi",
+      "topic": "authors",
+      "question": "«Ulug‘bek xazinasi» romanining muallifi kim?",
+      "options": [
+        "Pirimqul Qodirov",
+        "Odil Yoqubov",
+        "O‘tkir Hoshimov",
+        "Oybek"
+      ],
+      "correct_index": 1,
+      "explanation": "«Ulug‘bek xazinasi» — Odil Yoqubov romani.",
+      "book": "ulugbek-xazinasi"
+    },
+    {
+      "slug": "author-qutlug-qon",
+      "topic": "authors",
+      "question": "«Qutlug‘ qon» romanini kim yozgan?",
+      "options": [
+        "Cho‘lpon",
+        "Abdulla Qahhor",
+        "Oybek",
+        "G‘afur G‘ulom"
+      ],
+      "correct_index": 2,
+      "explanation": "«Qutlug‘ qon» — Oybek romani.",
+      "book": "qutlug-qon"
+    },
+    {
+      "slug": "author-sariq-dev",
+      "topic": "authors",
+      "question": "«Sariq devni minib» asarining muallifi kim?",
+      "options": [
+        "G‘afur G‘ulom",
+        "Anvar Obidjon",
+        "Xudoyberdi To‘xtaboyev",
+        "O‘tkir Hoshimov"
+      ],
+      "correct_index": 2,
+      "explanation": "«Sariq devni minib» — Xudoyberdi To‘xtaboyevning bolalar uchun romani.",
+      "book": "sariq-devni-minib"
+    },
+    {
+      "slug": "author-jinoyat-va-jazo",
+      "topic": "authors",
+      "question": "«Jinoyat va jazo» romanining muallifi kim?",
+      "options": [
+        "Lev Tolstoy",
+        "Fyodor Dostoyevskiy",
+        "Anton Chexov",
+        "Ivan Turgenev"
+      ],
+      "correct_index": 1,
+      "explanation": "«Jinoyat va jazo» — Fyodor Dostoyevskiyning 1866-yilgi romani.",
+      "book": "jinoyat-va-jazo"
+    },
+    {
+      "slug": "author-urush-va-tinchlik",
+      "topic": "authors",
+      "question": "«Urush va tinchlik» epopeyasini kim yozgan?",
+      "options": [
+        "Fyodor Dostoyevskiy",
+        "Aleksandr Pushkin",
+        "Lev Tolstoy",
+        "Nikolay Gogol"
+      ],
+      "correct_index": 2,
+      "explanation": "«Urush va tinchlik» — Lev Tolstoy asari.",
+      "book": "urush-va-tinchlik"
+    },
+    {
+      "slug": "author-kichkina-shahzoda",
+      "topic": "authors",
+      "question": "«Kichkina shahzoda» asarining muallifi kim?",
+      "options": [
+        "Viktor Gyugo",
+        "Antuan de Sent-Ekzyuperi",
+        "Jyul Vern",
+        "Aleksandr Dyuma"
+      ],
+      "correct_index": 1,
+      "explanation": "«Kichkina shahzoda» — fransuz yozuvchisi va uchuvchisi Antuan de Sent-Ekzyuperi asari.",
+      "book": "kichkina-shahzoda"
+    },
+    {
+      "slug": "author-chol-va-dengiz",
+      "topic": "authors",
+      "question": "«Chol va dengiz» qissasini kim yozgan?",
+      "options": [
+        "Jek London",
+        "Mark Tven",
+        "Ernest Xeminguey",
+        "Jon Steynbek"
+      ],
+      "correct_index": 2,
+      "explanation": "«Chol va dengiz» — Ernest Xeminguey qissasi.",
+      "book": "chol-va-dengiz"
+    },
+    {
+      "slug": "author-alkimyogar",
+      "topic": "authors",
+      "question": "«Alkimyogar» asarining muallifi kim?",
+      "options": [
+        "Gabriel Garsia Markes",
+        "Paulo Koelo",
+        "Xorxe Amadu",
+        "Isabel Alyende"
+      ],
+      "correct_index": 1,
+      "explanation": "«Alkimyogar» — braziliyalik yozuvchi Paulo Koelo asari.",
+      "book": "alkimyogar"
+    },
+    {
+      "slug": "author-1984",
+      "topic": "authors",
+      "question": "«1984» antiutopiyasining muallifi kim?",
+      "options": [
+        "Oldos Xaksli",
+        "Rey Bredberi",
+        "Jorj Oruell",
+        "Gerbert Uells"
+      ],
+      "correct_index": 2,
+      "explanation": "«1984» — Jorj Oruellning 1949-yilda nashr etilgan romani.",
+      "book": "oruell-1984"
+    },
+    {
+      "slug": "author-asrni-qaritgan-kun",
+      "topic": "authors",
+      "question": "«Asrni qaritgan kun» romanini kim yozgan?",
+      "options": [
+        "Muxtor Avezov",
+        "Chingiz Aytmatov",
+        "O‘tkir Hoshimov",
+        "Rasul Hamzatov"
+      ],
+      "correct_index": 1,
+      "explanation": "«Asrni qaritgan kun» — Chingiz Aytmatov romani.",
+      "book": "asrni-qaritgan-kun"
+    },
+    {
+      "slug": "history-xamsa-count",
+      "topic": "history",
+      "question": "Alisher Navoiyning «Xamsa» asari nechta dostondan iborat?",
+      "options": [
+        "3 ta",
+        "4 ta",
+        "5 ta",
+        "7 ta"
+      ],
+      "correct_index": 2,
+      "explanation": "«Xamsa» — «beshlik» degani: besh dostondan iborat.",
+      "book": "xamsa"
+    },
+    {
+      "slug": "history-boburnoma",
+      "topic": "history",
+      "question": "«Boburnoma» asarining muallifi kim?",
+      "options": [
+        "Alisher Navoiy",
+        "Zahiriddin Muhammad Bobur",
+        "Mirzo Ulug‘bek",
+        "Amir Temur"
+      ],
+      "correct_index": 1,
+      "explanation": "«Boburnoma» — Zahiriddin Muhammad Boburning memuar asari.",
+      "book": "boburnoma"
+    },
+    {
+      "slug": "history-navoiy-birthplace",
+      "topic": "history",
+      "question": "Alisher Navoiy qaysi shaharda tug‘ilgan?",
+      "options": [
+        "Samarqand",
+        "Buxoro",
+        "Hirot",
+        "Toshkent"
+      ],
+      "correct_index": 2,
+      "explanation": "Alisher Navoiy 1441-yilda Hirotda tug‘ilgan."
+    },
+    {
+      "slug": "history-algebra",
+      "topic": "history",
+      "question": "«Algebra» so‘zi qaysi olimning asari nomidan kelib chiqqan?",
+      "options": [
+        "Abu Ali ibn Sino",
+        "Abu Rayhon Beruniy",
+        "Muhammad al-Xorazmiy",
+        "Mirzo Ulug‘bek"
+      ],
+      "correct_index": 2,
+      "explanation": "Al-Xorazmiyning «Al-jabr val-muqobala» asari nomidan.",
+      "book": "al-jabr-val-muqobala"
+    },
+    {
+      "slug": "history-farobiy-title",
+      "topic": "history",
+      "question": "Abu Nasr Forobiy qaysi nom bilan mashhur?",
+      "options": [
+        "«Shayx ur-rais»",
+        "«Ikkinchi muallim»",
+        "«Birinchi muallim»",
+        "«Hujjat ul-islom»"
+      ],
+      "correct_index": 1,
+      "explanation": "Forobiy Arastudan keyin «Ikkinchi muallim» deb atalgan.",
+      "book": "fozil-odamlar-shahri"
+    },
+    {
+      "slug": "history-hemingway-nobel",
+      "topic": "history",
+      "question": "Ernest Xeminguey qaysi yili adabiyot bo‘yicha Nobel mukofotini olgan?",
+      "options": [
+        "1938",
+        "1949",
+        "1954",
+        "1961"
+      ],
+      "correct_index": 2,
+      "explanation": "Xeminguey 1954-yilda Nobel mukofotiga sazovor bo‘lgan."
+    },
+    {
+      "slug": "history-navoiy-prose",
+      "topic": "history",
+      "question": "Alisher Navoiyning jamiyat va axloq haqidagi nasriy asari qaysi?",
+      "options": [
+        "«Farhod va Shirin»",
+        "«Layli va Majnun»",
+        "«Mahbub ul-qulub»",
+        "«Saddi Iskandariy»"
+      ],
+      "correct_index": 2,
+      "explanation": "«Mahbub ul-qulub» — Navoiyning nasriy asari; qolganlari «Xamsa» dostonlari.",
+      "book": "mahbub-ul-qulub"
+    },
+    {
+      "slug": "history-yulduzli-tunlar-hero",
+      "topic": "history",
+      "question": "«Yulduzli tunlar» romani kimning hayoti haqida?",
+      "options": [
+        "Alisher Navoiy",
+        "Zahiriddin Muhammad Bobur",
+        "Mirzo Ulug‘bek",
+        "Amir Temur"
+      ],
+      "correct_index": 1,
+      "explanation": "Roman Bobur hayoti va kurashlariga bag‘ishlangan.",
+      "book": "yulduzli-tunlar"
+    },
+    {
+      "slug": "history-ulugbek-hero",
+      "topic": "history",
+      "question": "«Ulug‘bek xazinasi» romani kim haqida?",
+      "options": [
+        "Mirzo Ulug‘bek",
+        "Alisher Navoiy",
+        "Zahiriddin Muhammad Bobur",
+        "Husayn Boyqaro"
+      ],
+      "correct_index": 0,
+      "explanation": "Roman Mirzo Ulug‘bekning so‘nggi kunlari haqida.",
+      "book": "ulugbek-xazinasi"
+    },
+    {
+      "slug": "content-otkan-kunlar-heroes",
+      "topic": "content",
+      "question": "«O‘tkan kunlar» romanining bosh qahramonlari kimlar?",
+      "options": [
+        "Anvar va Ra’no",
+        "Otabek va Kumush",
+        "Yo‘lchi va Gulnor",
+        "Farhod va Shirin"
+      ],
+      "correct_index": 1,
+      "explanation": "Roman Otabek va Kumushning muhabbati haqida.",
+      "book": "otkan-kunlar"
+    },
+    {
+      "slug": "content-mehrob-heroes",
+      "topic": "content",
+      "question": "«Mehrobdan chayon» romanining bosh qahramonlari kimlar?",
+      "options": [
+        "Otabek va Kumush",
+        "Anvar va Ra’no",
+        "Layli va Majnun",
+        "Yo‘lchi va Gulnor"
+      ],
+      "correct_index": 1,
+      "explanation": "Roman qahramonlari — Anvar va Ra’no.",
+      "book": "mehrobdan-chayon"
+    },
+    {
+      "slug": "content-kecha-heroine",
+      "topic": "content",
+      "question": "«Kecha va kunduz» romanining bosh qahramoni kim?",
+      "options": [
+        "Kumush",
+        "Ra’no",
+        "Zebi",
+        "Gulnor"
+      ],
+      "correct_index": 2,
+      "explanation": "Romanning bosh qahramoni — Zebi.",
+      "book": "kecha-va-kunduz"
+    },
+    {
+      "slug": "content-sarob-hero",
+      "topic": "content",
+      "question": "«Sarob» romanining bosh qahramoni kim?",
+      "options": [
+        "Otabek",
+        "Anvar",
+        "Saidiy",
+        "Yo‘lchi"
+      ],
+      "correct_index": 2,
+      "explanation": "«Sarob»ning bosh qahramoni — ziyoli Saidiy.",
+      "book": "sarob"
+    },
+    {
+      "slug": "content-qutlug-qon-heroes",
+      "topic": "content",
+      "question": "«Qutlug‘ qon» romanining bosh qahramonlari kimlar?",
+      "options": [
+        "Yo‘lchi va Gulnor",
+        "Otabek va Kumush",
+        "Anvar va Ra’no",
+        "Farhod va Shirin"
+      ],
+      "correct_index": 0,
+      "explanation": "Roman Yo‘lchi va Gulnor taqdiri haqida.",
+      "book": "qutlug-qon"
+    },
+    {
+      "slug": "content-don-quixote",
+      "topic": "content",
+      "question": "Don Kixotning sodiq yordamchisi kim?",
+      "options": [
+        "Dulsineya",
+        "Sancho Pansa",
+        "Rosinant",
+        "Samson Karrasko"
+      ],
+      "correct_index": 1,
+      "explanation": "Sancho Pansa — Don Kixotning yordamchisi; Rosinant — uning oti, Dulsineya — orzusidagi xonim.",
+      "book": "don-kixot"
+    },
+    {
+      "slug": "content-monte-cristo",
+      "topic": "content",
+      "question": "«Graf Monte-Kristo» romanining bosh qahramoni kim?",
+      "options": [
+        "Fernan Mondego",
+        "Edmon Dantes",
+        "Abbat Faria",
+        "Danglar"
+      ],
+      "correct_index": 1,
+      "explanation": "Nohaq qamalgan dengizchi Edmon Dantes keyinchalik graf Monte-Kristoga aylanadi.",
+      "book": "graf-monte-kristo"
+    },
+    {
+      "slug": "content-crime-hero",
+      "topic": "content",
+      "question": "«Jinoyat va jazo» romanining bosh qahramoni kim?",
+      "options": [
+        "Pyer Bezuxov",
+        "Rodion Raskolnikov",
+        "Knyaz Mishkin",
+        "Yevgeniy Onegin"
+      ],
+      "correct_index": 1,
+      "explanation": "Bosh qahramon — talaba Rodion Raskolnikov.",
+      "book": "jinoyat-va-jazo"
+    },
+    {
+      "slug": "content-alchemist-hero",
+      "topic": "content",
+      "question": "«Alkimyogar» asaridagi cho‘pon yigitning ismi nima?",
+      "options": [
+        "Santyago",
+        "Melkisedek",
+        "Fotima",
+        "Ingliz"
+      ],
+      "correct_index": 0,
+      "explanation": "Bosh qahramon — andalusiyalik cho‘pon Santyago.",
+      "book": "alkimyogar"
+    },
+    {
+      "slug": "content-sariq-dev-hero",
+      "topic": "content",
+      "question": "«Sariq devni minib» asarining bosh qahramoni kim?",
+      "options": [
+        "Hoshimjon",
+        "Shum bola",
+        "Buratino",
+        "Otabek"
+      ],
+      "correct_index": 0,
+      "explanation": "Sehrli qalpoqcha topib olgan Hoshimjon.",
+      "book": "sariq-devni-minib"
+    }
+  ]
+}

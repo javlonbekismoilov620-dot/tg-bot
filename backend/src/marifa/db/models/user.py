@@ -80,6 +80,13 @@ class User(TimestampMixin, Base):
     #: Foydalanuvchi botni bloklagan bo‘lsa — xabar yuborilmaydi (eslatma, tarqatma).
     bot_blocked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
+    # Do‘stlarni taklif qilish
+    referral_code: Mapped[str | None] = mapped_column(String(16), unique=True)
+    referred_by_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), index=True
+    )
+    referral_rewarded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
     # Do‘kondan olingan bezaklar (kodlar `core/shop.py`da)
     profile_frame: Mapped[str | None] = mapped_column(String(32))
     profile_badge: Mapped[str | None] = mapped_column(String(32))

@@ -28,6 +28,15 @@ Development rejimida interaktiv hujjat: `http://localhost:8000/docs` (production
 | GET | `/api/v1/shop` | foydalanuvchi | Buyumlar: olingan / taqilgan |
 | POST | `/api/v1/shop/{code}/buy`, `/equip` | foydalanuvchi | Xarid (409 — tanga yetmaydi), taqish/yechish |
 | PATCH | `/api/v1/me/settings` | foydalanuvchi | Ism, eslatma vaqti (`HH:MM` / `off`), maxfiylik |
+| GET | `/api/v1/leaderboards/{pages\|books\|active\|reviews}?period=` | foydalanuvchi | Top-10 va o‘z o‘rni (faqat rozilik berganlar) |
+| GET | `/api/v1/readers/{id}` | foydalanuvchi | Ommaviy profil (yopiq — 404) |
+| GET/POST/DELETE | `/api/v1/books/{id}/reviews` | foydalanuvchi | Sharhlar; yozish (422 — spam filtri/javonda yo‘q) |
+| POST | `/api/v1/reviews/{id}/vote`, `/report` | foydalanuvchi | Foydali ovoz (toggle), shikoyat |
+| GET | `/api/v1/quiz/{daily\|weekly}` | foydalanuvchi | Joriy savol yoki natija |
+| POST | `/api/v1/quiz/{kind}/answer` | foydalanuvchi | `{index, option}` (409 — eskirgan javob) |
+| GET | `/api/v1/clubs`, POST `/clubs/{id}/membership` | foydalanuvchi | Klublar, a’zolik |
+| GET | `/api/v1/marathons`, POST `/marathons/{id}/join` | foydalanuvchi | Marafonlar va progress |
+| GET | `/api/v1/me/referral` | foydalanuvchi | Taklif kodi, havola, statistika |
 | GET | `/api/v1/admin/stats` | admin+ | Platforma ko‘rsatkichlari |
 
 Xatolar: `401` — initData yo‘q, imzo noto‘g‘ri yoki muddati o‘tgan; `403` — hisob cheklangan
@@ -38,7 +47,6 @@ yoki rol yetarli emas.
 | Sprint | Endpointlar |
 |---|---|
 | 1→3 | `PATCH /me` (ism, qiziqishlar, janrlar, maxfiylik), `POST /me/onboarding`, `DELETE /me` |
-| 5 | `GET /leaderboards/{period}/{metric}`, `GET/POST /books/{id}/reviews`, `POST /reviews/{id}/vote`, `POST /reports`, `GET /quizzes/today`, `POST /quizzes/{id}/attempts`, `GET/POST /clubs`, `POST /clubs/{id}/join` |
 | 6 | `POST /recommendations` (javoblar → 3–5 kitob + sabab) |
 | 8 | `/admin/books` (CRUD + muqova yuklash), `/admin/categories`, `/admin/users` (cheklash, rol), `/admin/coins/adjust`, `/admin/achievements`, `/admin/quizzes`, `/admin/tasks`, `/admin/marathons`, `/admin/reports`, `/admin/broadcasts`, `/admin/audit` |
 

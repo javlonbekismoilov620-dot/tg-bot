@@ -15,7 +15,7 @@ from marifa.bot.views import library as views
 from marifa.config import Settings
 from marifa.core.timeutils import local_today
 from marifa.db.models import User
-from marifa.services import catalog, rewards, shelf, users
+from marifa.services import catalog, reviews, rewards, shelf, users
 from marifa.services.catalog import BookSort
 from marifa.services.events import BookViewed
 
@@ -112,6 +112,7 @@ async def show_book(
         origin=origin,
         entry=await shelf.get_entry(session, user.id, book.id),
         readers=await shelf.book_reader_stats(session, book.id),
+        reviews_count=await reviews.count_for_book(session, book.id),
     )
     await ui.render(event, ui.with_notice(screen, notice) if notice else screen)
 

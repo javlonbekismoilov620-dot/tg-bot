@@ -34,3 +34,7 @@ class GoalSG(StatesGroup):
     period = State()
     unit = State()
     target = State()
+
+
+class ReviewSG(StatesGroup):
+    text = State()

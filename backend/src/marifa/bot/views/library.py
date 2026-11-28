@@ -8,7 +8,7 @@ from aiogram.filters.callback_data import CallbackData
 from aiogram.types import InlineKeyboardButton
 
 from marifa.bot import texts
-from marifa.bot.callbacks import AuthorCb, BookCb, LibCb, NavCb, SearchCb, Section
+from marifa.bot.callbacks import AuthorCb, BookCb, LibCb, NavCb, RevCb, SearchCb, Section
 from marifa.bot.keyboards.common import builder, button, nav_row
 from marifa.bot.nav import Origin, OriginKind
 from marifa.bot.views.format import e, format_number
@@ -194,6 +194,7 @@ def book_card(
     origin: Origin,
     entry: ShelfEntry | None = None,
     readers: BookReaderStats | None = None,
+    reviews_count: int = 0,
 ) -> Screen:
     from marifa.bot.views.reading import readers_line, shelf_block, shelf_buttons
 
@@ -240,6 +241,12 @@ def book_card(
     kb = builder()
     for row in shelf_buttons(book, entry, origin):
         kb.row(*row)
+    kb.row(
+        button(
+            texts.BTN_REVIEWS.format(count=reviews_count),
+            RevCb(a="list", b=book.id, o=origin.encode()),
+        )
+    )
     for source in sources:
         template = texts.SOURCE_BUTTONS.get(source.kind, "{label}")
         kb.row(

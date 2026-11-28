@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 
 os.environ.update(
@@ -34,9 +35,10 @@ from alembic.config import Config
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
-from marifa.cli import DEFAULT_CATALOG
+from marifa.cli import DEFAULT_CATALOG, DEFAULT_QUIZ
 from marifa.config import Settings, get_settings
 from marifa.db.session import create_engine, create_sessionmaker
+from marifa.services import quiz
 from marifa.services.catalog_import import import_catalog, load_catalog_file
 
 get_settings.cache_clear()
@@ -69,6 +71,7 @@ async def engine(settings: Settings) -> AsyncIterator[AsyncEngine]:
     # Boshlang‘ich katalog — botdagi kutubxona va qidiruv real ma’lumot bilan sinaladi.
     async with create_sessionmaker(engine)() as session:
         await import_catalog(session, load_catalog_file(DEFAULT_CATALOG))
+        await quiz.import_questions(session, json.loads(DEFAULT_QUIZ.read_text(encoding="utf-8")))
         await session.commit()
     yield engine
     await engine.dispose()

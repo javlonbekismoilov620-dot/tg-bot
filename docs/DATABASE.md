@@ -175,6 +175,20 @@ Statistika va maqsad progressi shu ikki jadvaldan Toshkent vaqti bo‘yicha hiso
 `shelf_entries.verified` — tugatish o‘qish dalili bilanmi (mukofot va marra uchun). `users`ga
 `reminder_time`, `last_reminder_on`, `bot_blocked_at`, `profile_frame`, `profile_badge` qo‘shildi.
 
+### Hamjamiyat (Sprint 5)
+
+| Jadval | Vazifasi | Cheklovlar |
+|---|---|---|
+| `reviews` | Ommaviy sharhlar | UNIQUE(user, book), holat `published`/`hidden`, hisoblagichlar ≥ 0 |
+| `review_votes` | «Foydali» ovozlar | PK(review, user) |
+| `reports` | Shikoyatlar va moderatsiya | UNIQUE(reporter, target), holat `open`/`resolved`/`dismissed` |
+| `quiz_questions` | Savollar bazasi | 4 ta variant (CHECK), to‘g‘ri indeks 0–3 |
+| `quiz_attempts` | Urinishlar va javoblar | UNIQUE(user, quiz_key) — bitta viktorina, bitta urinish |
+| `clubs`, `club_members` | Klublar va a’zolik | Guruh havolasi faqat `https://t.me/` |
+| `marathons`, `marathon_participants` | Marafonlar | sanalar tartibi, mukofot 0–1000 |
+
+`users`ga `referral_code` (UNIQUE), `referred_by_id`, `referral_rewarded_at` qo‘shildi.
+
 ### Muhim cheklovlar
 
 | Cheklov | Maqsadi |
@@ -193,7 +207,6 @@ Statistika va maqsad progressi shu ikki jadvaldan Toshkent vaqti bo‘yicha hiso
 
 | Sprint | Jadvallar |
 |---|---|
-| 5 — Hamjamiyat | `reviews`, `review_votes`, `quizzes`, `quiz_questions`, `quiz_options`, `quiz_attempts`, `clubs`, `club_members`, `marathons`, `marathon_participants`, `reports`, `moderation_actions`, `referrals` |
 | 6 — AI | `recommendation_requests`, `recommendation_items` (sabab bilan), `ai_provider_usage` |
 | 8 — Admin | `editions` (nashrlar: til, nashriyot, ISBN), `broadcasts`, `broadcast_deliveries`, `admin_sessions` (audit), `feature_flags` |
 

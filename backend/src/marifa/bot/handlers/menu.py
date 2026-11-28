@@ -25,7 +25,6 @@ router.callback_query.filter(OnboardedFilter())
 UPCOMING_SECTIONS = frozenset(
     {
         Section.RECOMMEND,
-        Section.READERS,
     }
 )
 

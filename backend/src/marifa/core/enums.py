@@ -79,6 +79,12 @@ class AuditAction(StrEnum):
     ROLE_GRANTED = "user.role_granted"
     ACCOUNT_DELETED = "user.account_deleted"
     COINS_ADJUSTED = "coins.adjusted"
+    CONTENT_MODERATED = "content.moderated"
+    USER_BLOCKED = "user.blocked"
+    USER_UNBLOCKED = "user.unblocked"
+    BOOK_CREATED = "book.created"
+    BOOK_UPDATED = "book.updated"
+    BROADCAST_SENT = "broadcast.sent"
 
 
 class OnboardingStep(IntEnum):

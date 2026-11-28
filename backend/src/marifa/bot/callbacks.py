@@ -100,6 +100,41 @@ class StatsCb(CallbackData, prefix="st"):
     r: str = "week"
 
 
+class CommCb(CallbackData, prefix="cm"):
+    """Kitobxonlar bo‘limi: `home`, `lb` (v=metric, p=period), `user` (id), `invite`, `clubs`,
+    `club` (id), `club_join` (id), `marathons`, `mar` (id), `mar_join` (id)."""
+
+    a: str
+    id: int = 0
+    v: str = ""
+    p: str = ""
+
+
+class RevCb(CallbackData, prefix="rv"):
+    """Sharhlar: `list` (b, p), `write` (b), `del` (b), `vote` (id), `rep` (id), `repr` (id, v=sabab)."""
+
+    a: str
+    b: int = 0
+    id: int = 0
+    p: int = 0
+    v: str = ""
+    o: str = ""
+
+
+class QuizCb(CallbackData, prefix="qz"):
+    """Viktorina: `home`, `start` (k), `ans` (k, i — savol raqami, v — variant), `next` (k)."""
+
+    a: str
+    k: str = "daily"
+    i: int = 0
+    v: int = 0
+
+
+class ModCb(CallbackData, prefix="md"):
+    a: str
+    id: int = 0
+
+
 class Act(StrEnum):
     """Onboarding va sozlamalardagi umumiy harakatlar."""
 

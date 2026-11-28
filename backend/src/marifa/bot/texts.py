@@ -319,10 +319,9 @@ COINS_HISTORY_FOOTER = "\n\n<i>So‘nggi {n} ta tranzaksiya ko‘rsatildi.</i>"
 
 COINS_RULES = (
     "📘 <b>Kitob tangalari qoidalari</b>\n\n"
-    "<b>Hozir qanday olish mumkin</b>\n"
+    "<b>Qanday olish mumkin</b>\n"
     "{active}\n\n"
-    "<b>Tez orada</b>\n"
-    "{upcoming}\n\n"
+    "{upcoming}"
     "<b>Muhim</b>\n"
     "• Kitob tangalari — {app} ichidagi rag‘bat ballari. Ular real pul emas, naqd pulga "
     "almashtirilmaydi va boshqa foydalanuvchilarga sotilmaydi.\n"
@@ -333,6 +332,9 @@ COINS_RULES = (
     "• Qoidalarni aylanib o‘tishga urinish (soxta faollik, bir nechta hisob) "
     "tangalarning bekor qilinishiga olib keladi."
 )
+
+COINS_RULES_UPCOMING = "<b>Tez orada</b>\n{items}\n\n"
+RULE_AMOUNT_VARIES = "marafon shartiga ko‘ra"
 
 COIN_REASONS: dict[CoinReason, str] = {
     CoinReason.SIGNUP_BONUS: "Ro‘yxatdan o‘tish bonusi",
@@ -713,6 +715,7 @@ REWARD_GOAL = "🎯 Marra bajarildi: {goal}!"
 REWARD_GOAL_SMALL = "🎯 Marra bajarildi: {goal}! Tanga mukofoti kattaroq marralar uchun beriladi."
 REWARD_ACHIEVEMENT = "🏆 Yangi yutuq: {emoji} {title}!"
 REWARD_QUIZ = "🧩 Viktorina yakunlandi:"
+REWARD_MARATHON = "🏃 Marafon marrasi bajarildi: {title}!"
 REWARD_LEVEL_UP = "⬆️ Yangi daraja: {emoji} {title}!"
 REWARD_CAPPED = "ℹ️ Bugungi tanga chegarasiga ({cap} 🪙) yetdingiz — ertaga davom etamiz!"
 
@@ -809,3 +812,182 @@ REMINDER_STREAK = " Uzluksiz o‘qish seriyangiz — <b>{days}</b> kun, uni saql
 SETTINGS_REMINDER_LINE = "🔔 Eslatma: {value}\n"
 SETTINGS_GOALS_LINE = "🎯 Marralar: {count} ta faol\n"
 OFF = "o‘chiq"
+
+# ───────────────────────────── 👥 Kitobxonlar ─────────────────────────────
+
+READERS = (
+    "👥 <b>Kitobxonlar</b>\n\n"
+    "Reytinglar, sharhlar, klublar va marafonlar — kitobxonlar hamjamiyati shu yerda.\n"
+    "{privacy_hint}"
+)
+READERS_PRIVATE_HINT = "\n<i>Profilingiz yopiq — reytinglarda ko‘rinmaysiz. Buni ⚙️ Sozlamalarda o‘zgartirish mumkin.</i>"
+BTN_LEADERBOARD = "🏆 Reytinglar"
+BTN_CLUBS = "👥 Klublar"
+BTN_MARATHONS = "🏃 Marafonlar"
+BTN_QUIZ = "🧩 Viktorina"
+BTN_INVITE = "🤝 Do‘stni taklif qilish"
+BTN_READERS = "👥 Kitobxonlar"
+
+LEADERBOARD = "🏆 <b>Reyting</b>  ·  {metric}  ·  {period}\n\n{rows}{me}"
+LEADERBOARD_ROW = "{place} {name} — <b>{value}</b>"
+LEADERBOARD_EMPTY = "Bu davrda hali hech kim yo‘q — birinchi bo‘ling!"
+LEADERBOARD_ME = "\n\n<b>Sizning o‘rningiz:</b> {rank}-o‘rin — {value}"
+LEADERBOARD_ME_NONE = "\n\n<i>Siz bu reytingda hali yo‘qsiz.</i>"
+LEADERBOARD_ME_HIDDEN = "\n\n<i>Reytingda ishtirok etmaysiz (⚙️ Sozlamalar).</i>"
+LEADERBOARD_METRICS = {
+    "pages": "📄 Sahifalar",
+    "books": "📚 Kitoblar",
+    "active": "🔥 Faollik",
+    "reviews": "💬 Foydali sharhlar",
+}
+LEADERBOARD_UNITS = {"pages": "sahifa", "books": "kitob", "active": "kun", "reviews": "ovoz"}
+LEADERBOARD_PERIODS = {"week": "Hafta", "month": "Oy", "year": "Yil"}
+MEDALS = {1: "🥇", 2: "🥈", 3: "🥉"}
+
+PUBLIC_PROFILE = (
+    "👤 <b>{name}</b>\n"
+    "{level_emoji} {level_title}  ·  {level_number}-daraja\n\n"
+    "📚 O‘qilgan kitoblar: <b>{books}</b>\n"
+    "📄 Sahifalar: <b>{pages}</b>\n"
+    "🏆 Yutuqlar: <b>{achievements}</b>\n"
+    "💬 Sharhlar: <b>{reviews}</b>"
+    "{recent}"
+)
+PUBLIC_PROFILE_RECENT = "\n\n<b>So‘nggi o‘qilganlar:</b>\n{items}"
+PROFILE_IS_PRIVATE = "🔒 Bu kitobxonning profili yopiq."
+
+# ───────────────────────────── 💬 Sharhlar ─────────────────────────────
+
+BTN_REVIEWS = "💬 Sharhlar ({count})"
+BTN_WRITE_REVIEW = "✍️ Sharh yozish"
+BTN_EDIT_REVIEW = "✏️ Sharhimni tahrirlash"
+BTN_DELETE_REVIEW = "🗑 Sharhimni o‘chirish"
+REVIEWS = "💬 <b>«{title}» haqida sharhlar</b>{page}\n\n{items}"
+REVIEWS_EMPTY = "💬 <b>«{title}» haqida sharhlar</b>\n\nHali sharh yo‘q. Birinchi bo‘ling!"
+REVIEW_ITEM = "<b>{n}.</b> {author}{stars}\n<blockquote expandable>{text}</blockquote>👍 {helpful}"
+REVIEW_STARS = " · {stars}"
+BTN_HELPFUL = "👍 {n}-sharh foydali"
+BTN_HELPFUL_ON = "✅ {n}-sharh foydali"
+BTN_REPORT = "⚠️ {n}"
+REVIEW_PROMPT = (
+    "✍️ <b>«{title}» haqida sharh</b>\n\n"
+    "Kitob sizga nimasi bilan yoqdi yoki yoqmadi? Kimga tavsiya qilasiz?\n"
+    "<i>Kamida {min} belgi. Havola va reklama mumkin emas. Sharh ismingiz bilan ommaga ko‘rinadi.</i>"
+    "{current}"
+)
+REVIEW_REJECTED = {
+    "too_short": "⚠️ Sharh juda qisqa — kamida {min} belgi va bir nechta jumla yozing.",
+    "too_long": "⚠️ Sharh juda uzun — ko‘pi bilan {max} belgi.",
+    "links": "⚠️ Sharhda havola, @username yoki reklama bo‘lishi mumkin emas.",
+    "spam": "⚠️ Sharh spamga o‘xshaydi. Iltimos, oddiy matn yozing.",
+    "caps": "⚠️ Iltimos, faqat bosh harflarda yozmang.",
+    "not_on_shelf": "⚠️ Sharh yozish uchun kitobni avval javoningizga qo‘shing.",
+    "daily_limit": "⚠️ Bugun ko‘p sharh yozdingiz. Ertaga davom eting!",
+    "hidden": "⚠️ Sharhingiz moderatsiya tufayli yashirilgan va tahrirlab bo‘lmaydi.",
+    "book": "⚠️ Kitob topilmadi.",
+}
+REVIEW_PUBLISHED = "✅ Sharhingiz e’lon qilindi"
+REVIEW_UPDATED = "✅ Sharhingiz yangilandi"
+REVIEW_DELETED = "Sharhingiz o‘chirildi"
+REVIEW_OWN_VOTE = "O‘z sharhingizga ovoz bera olmaysiz"
+REPORT_PROMPT = "⚠️ <b>Shikoyat sababi</b>\n\nNima uchun bu sharh qoidalarga zid?"
+REPORT_REASONS = {
+    "spam": "Spam yoki reklama",
+    "abuse": "Haqorat",
+    "spoiler": "Spoyler",
+    "other": "Boshqa",
+}
+REPORT_SENT = "✅ Shikoyatingiz moderatorlarga yuborildi"
+REPORT_DUPLICATE = "Siz bu sharh haqida allaqachon xabar bergansiz"
+ANONYMOUS_READER = "Kitobxon"
+
+# ───────────────────────────── 🧩 Viktorina ─────────────────────────────
+
+QUIZ_HOME = (
+    "🧩 <b>Viktorina</b>\n\n"
+    "Kunlik — 5 savol, haftalik — 10 savol. Har bir viktorinani bir marta ishlash mumkin; "
+    "{min} va undan ko‘p to‘g‘ri javob uchun +{coins} 🪙.\n\n"
+    "📈 Sizning natijangiz: <b>{correct}</b>/{answered} to‘g‘ri javob, {finished} ta viktorina."
+)
+BTN_QUIZ_DAILY = "☀️ Kunlik viktorina"
+BTN_QUIZ_WEEKLY = "📅 Haftalik viktorina"
+QUIZ_DONE_MARK = " ✅"
+QUIZ_QUESTION = "🧩 <b>Savol {n}/{total}</b>\n\n{question}"
+QUIZ_FEEDBACK_RIGHT = "✅ <b>To‘g‘ri!</b>"
+QUIZ_FEEDBACK_WRONG = "❌ <b>Noto‘g‘ri.</b> To‘g‘ri javob: <b>{answer}</b>"
+QUIZ_EXPLANATION = "\n<i>{text}</i>"
+BTN_QUIZ_NEXT = "Keyingi savol →"
+BTN_QUIZ_RESULT = "Natijani ko‘rish →"
+QUIZ_RESULT = (
+    "🧩 <b>Viktorina yakunlandi</b>\n\nNatija: <b>{correct}/{total}</b> to‘g‘ri javob.{verdict}"
+)
+QUIZ_VERDICT_GREAT = "\n\n🌟 Ajoyib bilim!"
+QUIZ_VERDICT_OK = "\n\n👍 Yaxshi natija!"
+QUIZ_VERDICT_LOW = "\n\n📚 Kitoblar sizni kutmoqda — keyingi safar albatta yaxshiroq bo‘ladi!"
+QUIZ_ALREADY = "Bu viktorinani allaqachon ishlagansiz. Natija: {correct}/{total}."
+QUIZ_EMPTY = "Hozircha savollar yo‘q."
+
+# ───────────────────────────── 👥 Klublar va 🏃 Marafonlar ─────────────────────────────
+
+CLUBS = "👥 <b>Kitobxonlik klublari</b>\n\n{items}"
+CLUBS_EMPTY = (
+    "👥 <b>Kitobxonlik klublari</b>\n\n"
+    "Hozircha ochiq klublar yo‘q. Klublar jamoamiz tomonidan Telegram guruhlari bilan birga ochiladi."
+)
+CLUB_ITEM = "• <b>{name}</b> — {members} a’zo"
+CLUB_CARD = "👥 <b>{name}</b>\n\n{description}👤 A’zolar: <b>{members}</b>{book}{member}"
+CLUB_BOOK = "\n📖 Hozir o‘qilayotgan kitob: <b>{title}</b>"
+CLUB_MEMBER = "\n\n✅ Siz bu klub a’zosisiz"
+BTN_CLUB_JOIN = "➕ Klubga qo‘shilish"
+BTN_CLUB_LEAVE = "🚪 Klubdan chiqish"
+BTN_CLUB_CHAT = "💬 Klub guruhi"
+BTN_CLUB_BOOK = "📖 Kitobni ochish"
+
+MARATHONS = "🏃 <b>Kitobxonlik marafonlari</b>\n\n{items}"
+MARATHONS_EMPTY = (
+    "🏃 <b>Kitobxonlik marafonlari</b>\n\n"
+    "Hozircha faol marafon yo‘q. Yangi marafonlar e’lon qilinganda shu yerda paydo bo‘ladi."
+)
+MARATHON_ITEM = "• <b>{title}</b> — {dates}"
+MARATHON_CARD = (
+    "🏃 <b>{title}</b>\n\n{description}"
+    "🎯 Marra: <b>{target}</b>\n"
+    "📅 Muddat: {dates}\n"
+    "🎁 Mukofot: <b>+{reward} 🪙</b>\n"
+    "👤 Ishtirokchilar: <b>{participants}</b>"
+    "{progress}{standings}"
+)
+MARATHON_PROGRESS = "\n\n<b>Sizning natijangiz:</b> {current}/{target}\n{bar}{done}"
+MARATHON_DONE = " ✅ bajarildi!"
+MARATHON_UPCOMING = "\n\n<i>Marafon {start} kuni boshlanadi — oldindan qo‘shilishingiz mumkin.</i>"
+MARATHON_STANDINGS = "\n\n<b>Yetakchilar:</b>\n{rows}"
+BTN_MARATHON_JOIN = "🏁 Qatnashaman"
+MARATHON_JOINED = "✅ Marafonga qo‘shildingiz. Omad!"
+MARATHON_UNITS = {"pages": "{n} sahifa", "books": "{n} ta kitob"}
+
+# ───────────────────────────── 🤝 Taklif ─────────────────────────────
+
+INVITE = (
+    "🤝 <b>Do‘stni taklif qilish</b>\n\n"
+    "Kitob sevar do‘stlaringizni {app}ga taklif qiling. Do‘stingiz qo‘shilib, birinchi marta "
+    "o‘qishni qayd etganida sizga <b>+{coins} 🪙</b> beriladi (oyiga {limit} tagacha).\n\n"
+    "Sizning havolangiz:\n<code>{link}</code>\n\n"
+    "👥 Taklif qilganlaringiz: <b>{invited}</b>  ·  faol: <b>{active}</b>\n"
+    "🪙 Topilgan tangalar: <b>{earned}</b>"
+)
+BTN_SHARE = "📤 Ulashish"
+SHARE_TEXT = "📚 {app} — kitobxonlar uchun raqamli makon. Men shu yerda kitob o‘qiyapman, qo‘shil!"
+
+# ───────────────────────────── 🛡 Moderatsiya ─────────────────────────────
+
+MODERATION = "🛡 <b>Moderatsiya</b>  ·  ochiq shikoyatlar: {open}\n\n{item}"
+MODERATION_EMPTY = "🛡 <b>Moderatsiya</b>\n\nOchiq shikoyatlar yo‘q. 👌"
+MODERATION_ITEM = (
+    "📖 <b>{book}</b>\n👤 {author}\n⚠️ Shikoyatlar: <b>{reports}</b> ({reasons})\n"
+    "Holat: {status}\n\n<blockquote expandable>{text}</blockquote>"
+)
+MODERATION_STATUS = {"published": "ko‘rinadi", "hidden": "yashirilgan"}
+BTN_MOD_KEEP = "✅ Qoldirish"
+BTN_MOD_HIDE = "🚫 Yashirish"
+BTN_MOD_BAN = "⛔️ Yashirish va bloklash"
+MODERATED = "✅ Qaror saqlandi"

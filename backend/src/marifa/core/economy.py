@@ -75,23 +75,24 @@ def goal_is_rewardable(period: GoalPeriod, unit: GoalUnit, target: int) -> bool:
 @dataclass(frozen=True, slots=True)
 class EarningRule:
     reason: CoinReason
-    amount: int
+    amount: str  # ko‘rsatiladigan miqdor: “30”, “2–5”, “marafon shartiga ko‘ra”
     active: bool
 
 
 #: Foydalanuvchiga ko‘rsatiladigan tanga olish qoidalari (`active=False` — hali ishlamaydi).
 EARNING_RULES: tuple[EarningRule, ...] = (
-    EarningRule(CoinReason.SIGNUP_BONUS, SIGNUP_BONUS, active=True),
-    EarningRule(CoinReason.BOOK_FINISHED, BOOK_FINISHED_COINS, active=True),
-    EarningRule(CoinReason.DAILY_GOAL, GOAL_REWARDS[GoalPeriod.DAY].coins, active=True),
-    EarningRule(CoinReason.WEEKLY_GOAL, GOAL_REWARDS[GoalPeriod.WEEK].coins, active=True),
-    EarningRule(CoinReason.MONTHLY_GOAL, GOAL_REWARDS[GoalPeriod.MONTH].coins, active=True),
-    EarningRule(CoinReason.YEARLY_GOAL, GOAL_REWARDS[GoalPeriod.YEAR].coins, active=True),
-    EarningRule(CoinReason.DAILY_TASK, 2, active=True),
-    EarningRule(CoinReason.ACHIEVEMENT, 20, active=True),
-    EarningRule(CoinReason.QUALITY_REVIEW, REVIEW_COINS, active=False),
-    EarningRule(CoinReason.QUIZ, QUIZ_COINS, active=False),
-    EarningRule(CoinReason.REFERRAL, REFERRAL_COINS, active=False),
+    EarningRule(CoinReason.SIGNUP_BONUS, str(SIGNUP_BONUS), active=True),
+    EarningRule(CoinReason.BOOK_FINISHED, str(BOOK_FINISHED_COINS), active=True),
+    EarningRule(CoinReason.DAILY_GOAL, str(GOAL_REWARDS[GoalPeriod.DAY].coins), active=True),
+    EarningRule(CoinReason.WEEKLY_GOAL, str(GOAL_REWARDS[GoalPeriod.WEEK].coins), active=True),
+    EarningRule(CoinReason.MONTHLY_GOAL, str(GOAL_REWARDS[GoalPeriod.MONTH].coins), active=True),
+    EarningRule(CoinReason.YEARLY_GOAL, str(GOAL_REWARDS[GoalPeriod.YEAR].coins), active=True),
+    EarningRule(CoinReason.DAILY_TASK, "2–5", active=True),
+    EarningRule(CoinReason.ACHIEVEMENT, "20–250", active=True),
+    EarningRule(CoinReason.QUALITY_REVIEW, str(REVIEW_COINS), active=True),
+    EarningRule(CoinReason.QUIZ, str(QUIZ_COINS), active=True),
+    EarningRule(CoinReason.REFERRAL, str(REFERRAL_COINS), active=True),
+    EarningRule(CoinReason.MARATHON, "", active=True),
 )
 
 

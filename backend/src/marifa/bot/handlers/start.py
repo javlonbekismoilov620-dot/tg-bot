@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from aiogram import Router
-from aiogram.filters import Command, CommandStart
+from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.types import Message
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -15,15 +15,25 @@ from marifa.bot.views import screens
 from marifa.bot.views.format import e
 from marifa.config import Settings
 from marifa.db.models import User
+from marifa.services import referral
 
 router = Router(name="start")
 
 
 @router.message(CommandStart())
 async def cmd_start(
-    message: Message, state: FSMContext, user: User, session: AsyncSession, settings: Settings
+    message: Message,
+    command: CommandObject,
+    state: FSMContext,
+    user: User,
+    session: AsyncSession,
+    settings: Settings,
+    user_created: bool = False,
 ) -> None:
     await state.clear()
+    if user_created and command.args:
+        # Taklif havolasi: t.me/<bot>?start=ref_KOD — faqat yangi foydalanuvchi uchun.
+        await referral.attach(session, user, command.args)
     if user.is_onboarded:
         await show_main_menu(message, user, session, settings)
         return

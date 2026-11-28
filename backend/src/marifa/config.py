@@ -42,6 +42,8 @@ class Settings(BaseSettings):
     bot_token: SecretStr
     admin_ids: Annotated[list[int], NoDecode] = Field(default_factory=list)
     support_username: str | None = None
+    #: Taklif havolalari uchun (API); bot o‘zi `getMe` orqali biladi.
+    bot_username: str | None = None
 
     # --- Ma’lumotlar bazasi va kesh ---
     database_url: str = "postgresql+asyncpg://marifa:marifa@localhost:5432/marifa"

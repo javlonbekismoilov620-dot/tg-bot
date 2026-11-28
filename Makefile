@@ -19,8 +19,9 @@ test:  ## Testlar (PostgreSQL kerak: TEST_DATABASE_URL)
 migrate:  ## Migratsiyalarni qo‘llash
 	$(BACKEND) uv run alembic upgrade head
 
-seed:  ## Boshlang‘ich katalogni yuklash (faqat yangi yozuvlar)
+seed:  ## Boshlang‘ich katalog va viktorina savollarini yuklash (faqat yangi yozuvlar)
 	$(BACKEND) uv run python -m marifa.cli import-catalog
+	$(BACKEND) uv run python -m marifa.cli import-quiz
 
 import:  ## O‘z katalogingizni yuklash: make import f=../katalog.json [u=1 — mavjudlarini yangilash]
 	$(BACKEND) uv run python -m marifa.cli import-catalog $(f) $(if $(u),--update,)

@@ -16,11 +16,59 @@
 | 2 | Kutubxona va qidiruv | Kitoblar, mualliflar, nashriyotlar, teglar; lotin/kirill qidiruvi (pg_trgm); saralashlar; kitob va muallif sahifalari; huquqiy manbalar modeli; boshlang‘ich katalog | ✅ Tayyor |
 | 3 | Javon va statistika | 5 bo‘limli shaxsiy javon, o‘qish jurnali (sahifa/daqiqa), tugatilgan kitobni baholash (1–5), “Ko‘p o‘qilganlar” va “Eng yuqori baholanganlar” saralashlari, haftalik/oylik/yillik statistika, profilda real ko‘rsatkichlar | ✅ Tayyor |
 | 4 | Marra, tangalar, yutuqlar | “Marralarim” (bir nechta parallel maqsad, progress paneli), davr yakunida mukofot, streak, 10 ta yutuq va badge, XP, kunlik vazifalar, kunlik ishlab topish chegarasi, tanga do‘koni | ✅ Tayyor |
-| 5 | Reyting, viktorina, hamjamiyat | Rozilik asosidagi reytinglar, sharhlar va ovozlar, viktorinalar, klublar, marafonlar, shikoyat va moderatsiya, referral tizimi | ⏭ Keyingi |
-| 6 | AI tavsiyachi | Provider-agnostik adapter (API kalitlari faqat serverda), 5 savollik suhbat, 3–5 tavsiya + sabab; API bo‘lmasa qoidaviy tavsiyalar | |
+| 5 | Reyting, viktorina, hamjamiyat | Rozilik asosidagi reytinglar, sharhlar va ovozlar, viktorinalar, klublar, marafonlar, shikoyat va moderatsiya, referral tizimi | ✅ Tayyor |
+| 6 | AI tavsiyachi | Provider-agnostik adapter (API kalitlari faqat serverda), 5 savollik suhbat, 3–5 tavsiya + sabab; API bo‘lmasa qoidaviy tavsiyalar | ⏭ Keyingi |
 | 7 | Premium Mini App | React + TS + Tailwind + Framer Motion, “Liquid Glass” dizayn tizimi, qorong‘i/yorug‘ rejim, Telegram tema ranglari bilan moslashuv; katalog, javon, profil, statistika grafiklari | |
 | 8 | Admin panel va optimallashtirish | Mini App ichidagi himoyalangan admin: kitoblar CRUD, muqova yuklash, nashrlar va “O‘zbek tilidagi kitoblar” katalogi, foydalanuvchilar, tangalar, yutuqlar, viktorinalar, marafonlar, shikoyatlar, xabar tarqatish; Sentry; kesh | |
 | 9 | Testlar, deploy, production | Webhook rejimi, zaxira nusxa va tiklash, yuklama testi, monitoring, deploy qo‘llanmasi | |
+
+---
+
+## Sprint 5 hisoboti — 2026-yil 28-noyabr
+
+### Bajarildi
+* **👥 Kitobxonlar bo‘limi:** reytinglar, viktorina, klublar, marafonlar, do‘stni taklif qilish.
+* **🏆 Reytinglar:** sahifalar, kitoblar, faollik (o‘qilgan kunlar), foydali sharhlar ovozlari —
+  hafta, oy va yil kesimida. Faqat ommaviy profilli va reytingga rozilik bergan kitobxonlar
+  ko‘rinadi. Kitobxon o‘z o‘rnini ko‘radi, ommaviy profillarni ochish mumkin.
+  Firibgarlikka qarshi: kuniga ko‘pi bilan 1000 sahifa hisoblanadi, kitoblar faqat
+  tasdiqlangan tugatishlar.
+* **💬 Ommaviy sharhlar:** kitob kartochkasida «💬 Sharhlar (N)».
+  * Sharhni faqat javondagi kitobga yozish mumkin; bitta kitobga bitta sharh, tahrirlash va
+    o‘chirish mumkin.
+  * Spam filtri: havola, @username, faqat bosh harflar, takroriy belgilar; minimal uzunlik;
+    kuniga 5 ta sharh.
+  * 👍 Foydali ovoz — 3 ta ovozdan keyin muallifga bir marta +15 🪙. O‘z sharhiga ovoz berib
+    bo‘lmaydi.
+* **⚠️ Shikoyat va 🛡 moderatsiya:**
+  * Shikoyat sababi tanlanadi, takroriy shikoyat hisoblanmaydi.
+  * 3 ta shikoyatdan keyin sharh avtomatik yashiriladi.
+  * `/moderation` (moderator+) buyrug‘i bilan qaror qabul qilinadi: qoldirish, yashirish yoki
+    yashirish va bloklash. Har bir qaror audit jurnaliga yoziladi.
+* **🧩 Viktorinalar:**
+  * Kunlik viktorina 5 savoldan, haftalik 10 savoldan iborat; shu kuni yoki haftada hamma bir xil
+    savollarni oladi.
+  * Har bir viktorinani bir marta ishlash mumkin; holat bazada saqlanadi, eski tugma bosilsa
+    himoya ishlaydi.
+  * Har javobdan keyin izoh ko‘rsatiladi. 3 va undan ko‘p to‘g‘ri javob uchun +10 🪙, kunlik
+    vazifa ham hisoblanadi.
+  * 35 ta tekshirilgan savol: mualliflar, adabiyot tarixi, asarlar mazmuni (`import-quiz`).
+* **👥 Klublar:** a’zo bo‘lish yoki chiqish, klubning Telegram guruhiga havola, hozir
+  o‘qilayotgan kitob.
+* **🏃 Marafonlar:**
+  * Muddatli marafon: sahifa yoki kitob marrasi, shaxsiy progress va yetakchilar.
+  * Marra bajarilganda bir marta mukofot beriladi; tugagan marafonga qo‘shilib bo‘lmaydi.
+* **🤝 Referral:** shaxsiy havola (`t.me/<bot>?start=ref_KOD`) va ulashish tugmasi.
+  Taklif qilgan kitobxon mukofotni do‘sti **birinchi marta o‘qishni qayd etganda** oladi
+  (ro‘yxatdan o‘tishning o‘zi yetmaydi), oyiga ko‘pi bilan 10 ta; o‘zini-o‘zi taklif qilib
+  bo‘lmaydi.
+* **API:** `/leaderboards/{metric}`, `/readers/{id}`, `/books/{id}/reviews`, `/reviews/{id}/vote|report`,
+  `/quiz/{kind}` + `/answer`, `/clubs`, `/marathons`, `/me/referral`.
+* Migratsiya `0005`, 221 ta test (+20).
+
+### Ochiq masala
+* Klub va marafonlarni yaratish — admin panelda (Sprint 8); hozircha bo‘limlar halol bo‘sh holatni
+  ko‘rsatadi.
 
 ---
 

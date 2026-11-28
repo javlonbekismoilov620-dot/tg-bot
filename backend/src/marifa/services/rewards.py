@@ -21,7 +21,17 @@ from marifa.core.enums import CoinReason, GoalPeriod, GoalUnit
 from marifa.core.levels import level_for_xp
 from marifa.core.tasks import ALL_TASKS_BONUS, DAILY_PAGES_TASK, DAILY_TASKS, TASKS_BY_CODE
 from marifa.db.models import GoalCompletion, User
-from marifa.services import achievements, coins, daily_tasks, goals, reading_stats, shelf, xp
+from marifa.services import (
+    achievements,
+    clubs,
+    coins,
+    daily_tasks,
+    goals,
+    reading_stats,
+    referral,
+    shelf,
+    xp,
+)
 from marifa.services.events import (
     BookFinished,
     BookViewed,
@@ -185,6 +195,20 @@ class _Engine:
                 _reward_line(self.texts.REWARD_GOAL.format(goal=title), rule.coins, rule.xp)
             )
 
+    async def evaluate_marathons(self) -> None:
+        for marathon in await clubs.completed_now(self.session, self.user.id, self.today, self.tz):
+            await self.give(
+                coins_amount=marathon.reward_coins, xp_amount=100, reason=CoinReason.MARATHON,
+                key=f"marathon:{marathon.id}:{self.user.id}", label=marathon.title,
+            )  # fmt: skip
+            self.out.notices.append(
+                _reward_line(
+                    self.texts.REWARD_MARATHON.format(title=marathon.title),
+                    marathon.reward_coins,
+                    100,
+                )
+            )
+
     async def evaluate_achievements(self) -> None:
         for achievement in await achievements.unlock_new(self.session, self.user.id, self.today):
             reward_coins, reward_xp = TIER_REWARDS[achievement.tier]
@@ -262,6 +286,9 @@ async def process(
 
     if goals_changed:
         await engine.evaluate_goals()
+        await engine.evaluate_marathons()
+        # Taklif qilgan do‘stga mukofot — bu foydalanuvchi haqiqatan o‘qishni boshlaganda.
+        await referral.maybe_reward(session, user)
     await engine.evaluate_achievements()
 
     level_after = level_for_xp(user.xp).level

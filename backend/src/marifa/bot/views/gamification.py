@@ -6,7 +6,7 @@ from collections.abc import Collection, Sequence
 from zoneinfo import ZoneInfo
 
 from marifa.bot import texts
-from marifa.bot.callbacks import Act, CoinCb, GoalCb, NavCb, Section
+from marifa.bot.callbacks import Act, CoinCb, GoalCb, NavCb, QuizCb, Section
 from marifa.bot.keyboards import pickers
 from marifa.bot.keyboards.common import builder, button, nav_row
 from marifa.bot.views.format import e, format_number, goal_text, progress_bar
@@ -99,8 +99,9 @@ def tasks_screen(states: Sequence[TaskState]) -> Screen:
     kb = builder()
     kb.row(
         button(texts.MENU_LIBRARY, NavCb(to=Section.LIBRARY)),
-        button(texts.MENU_GOALS, NavCb(to=Section.GOALS)),
+        button(texts.BTN_QUIZ, QuizCb(a="home")),
     )
+    kb.row(button(texts.MENU_GOALS, NavCb(to=Section.GOALS)))
     kb.row(*nav_row())
     return Screen(
         texts.TASKS.format(items=items, done=done, total=len(states), bonus=bonus), kb.as_markup()

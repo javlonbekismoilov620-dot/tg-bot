@@ -336,7 +336,8 @@ def _reason_label(tx: CoinTransaction) -> str:
 
 def coins_rules() -> Screen:
     active = "\n".join(
-        f"• {texts.COIN_REASONS[rule.reason]} — +{rule.amount} 🪙"
+        f"• {texts.COIN_REASONS[rule.reason]} — "
+        + (f"+{rule.amount} 🪙" if rule.amount else texts.RULE_AMOUNT_VARIES)
         for rule in EARNING_RULES
         if rule.active
     )
@@ -346,7 +347,14 @@ def coins_rules() -> Screen:
     kb = builder()
     kb.row(*nav_row(NavCb(to=Section.COINS)))
     return Screen(
-        texts.fmt(texts.COINS_RULES, active=active, upcoming=upcoming_rules, cap=DAILY_EARN_CAP),
+        texts.fmt(
+            texts.COINS_RULES,
+            active=active,
+            upcoming=texts.COINS_RULES_UPCOMING.format(items=upcoming_rules)
+            if upcoming_rules
+            else "",
+            cap=DAILY_EARN_CAP,
+        ),
         kb.as_markup(),
     )
 
