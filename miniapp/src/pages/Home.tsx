@@ -142,7 +142,7 @@ function ReadingNow() {
       <SectionTitle>{T.home.reading}</SectionTitle>
       {items.length === 0 ? (
         <Card className="p-4 text-[14px] leading-relaxed text-muted">
-          {T.home.readingEmpty}
+          <p>{T.home.readingEmpty}</p>
           <Button size="sm" variant="glass" className="mt-3" onClick={() => navigate("/library", { replace: true })}>
             {T.tabs.library}
           </Button>
