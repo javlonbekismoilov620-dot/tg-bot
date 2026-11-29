@@ -41,6 +41,8 @@ from marifa.db.session import create_engine, create_sessionmaker
 from marifa.services import quiz
 from marifa.services.catalog_import import import_catalog, load_catalog_file
 
+# Testlar dasturchining `.env` faylidan (haqiqiy token, Redis va h.k.) butunlay ajratilgan.
+Settings.model_config["env_file"] = None
 get_settings.cache_clear()
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]

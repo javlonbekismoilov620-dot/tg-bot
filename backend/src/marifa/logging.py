@@ -10,6 +10,8 @@ import sys
 
 import structlog
 
+from marifa.infra.redact import redact_processor
+
 
 def setup_logging(level: str = "INFO", json: bool = False) -> None:
     timestamper = structlog.processors.TimeStamper(fmt="iso", utc=True)
@@ -40,6 +42,8 @@ def setup_logging(level: str = "INFO", json: bool = False) -> None:
         processors=[
             structlog.stdlib.ProcessorFormatter.remove_processors_meta,
             structlog.processors.format_exc_info,
+            # Traceback ham matnga aylangandan keyin — bot tokeni hech qachon logga chiqmaydi.
+            redact_processor,
             renderer,
         ],
     )

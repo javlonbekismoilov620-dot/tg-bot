@@ -471,3 +471,40 @@ def test_sentry_disabled_without_dsn(settings: Settings, dsn: str | None) -> Non
     from marifa.infra.observability import init_sentry
 
     assert init_sentry(settings.model_copy(update={"sentry_dsn": dsn or None}), "test") is False
+
+
+FAKE_TOKEN = "123456789:" + "A" * 35  # soxta, token ko‘rinishidagi qiymat
+
+
+def test_bot_token_is_redacted_from_sentry_events() -> None:
+    event = {
+        "exception": {
+            "values": [
+                {"value": f"Cannot connect to https://api.telegram.org/bot{FAKE_TOKEN}/getMe"}
+            ]
+        },
+        "breadcrumbs": {
+            "values": [{"data": {"url": f"https://api.telegram.org/bot{FAKE_TOKEN}/sendMessage"}}]
+        },
+    }
+    cleaned = scrub(event)
+    assert FAKE_TOKEN not in str(cleaned)
+    assert "[REDACTED]" in cleaned["exception"]["values"][0]["value"]
+
+
+def test_bot_token_is_redacted_from_logs(capsys: pytest.CaptureFixture[str]) -> None:
+    import logging
+
+    from marifa.logging import get_logger, setup_logging
+
+    setup_logging("INFO", json=True)
+    get_logger("test").warning(
+        "telegram_error", url=f"https://api.telegram.org/bot{FAKE_TOKEN}/getMe"
+    )
+    try:
+        raise RuntimeError(f"request failed: /bot{FAKE_TOKEN}/getUpdates")
+    except RuntimeError:
+        logging.getLogger("aiogram").exception("polling failed")
+    output = capsys.readouterr().err
+    assert "telegram_error" in output and "polling failed" in output
+    assert FAKE_TOKEN not in output and "[REDACTED]" in output
